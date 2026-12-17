@@ -18,5 +18,6 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    implementation(libs.appcompat)
     annotationProcessor(libs.dagger.compiler)
 }

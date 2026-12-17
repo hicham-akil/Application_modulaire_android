@@ -6,7 +6,9 @@ import com.example.projectstudy.core.NoteRepository;
 import java.util.ArrayList;
 import java.util.List;
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
+@Singleton
 public class InMemoryNoteRepository implements NoteRepository {
     private final List<Note> notes = new ArrayList<>();
     private long nextId = 1;

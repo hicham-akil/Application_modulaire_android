@@ -1,0 +1,22 @@
+package com.example.projectstudy;
+
+import android.content.Context;
+
+import com.example.projectstudy.data.DataModule;
+import com.example.projectstudy.notes.NotesComponent;
+
+import javax.inject.Singleton;
+
+import dagger.BindsInstance;
+import dagger.Component;
+
+@Singleton
+@Component(modules = DataModule.class)
+public interface AppComponent {
+    @Component.Factory
+    interface Factory {
+        AppComponent create(@BindsInstance Context context);
+    }
+
+    NotesComponent.Factory notesComponentFactory();
+}
