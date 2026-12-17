@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="notes_title">Mes Notes</string>
+    <string name="button_add">Ajouter</string>
+    <string name="hint_enter_title">Entrez un titre</string>
+    <string name="error_invalid_title">Titre invalide</string>
 </resources>

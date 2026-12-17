@@ -19,5 +19,8 @@ android {
 dependencies {
     implementation(project(":core"))
     implementation(libs.appcompat)
+    implementation(libs.lifecycle.viewmodel)
+    implementation(libs.lifecycle.livedata)
+    implementation(libs.recyclerview)
     annotationProcessor(libs.dagger.compiler)
 }
