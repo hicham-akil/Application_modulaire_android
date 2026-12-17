@@ -33,6 +33,10 @@ android {
 }
 
 dependencies {
+    implementation(project(":feature-notes"))
+    implementation(project(":data"))
+    implementation(project(":core"))
+    annotationProcessor(libs.dagger.compiler)
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)

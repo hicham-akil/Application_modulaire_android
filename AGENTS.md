@@ -1,9 +1,44 @@
-The project already exists (module :app). Read the namespace in app/build.gradle.kts and call it BASE. Add three modules and NOTHING else:
-- :core, a plain java-library (java-library plugin only: no Android plugin, no Kotlin plugin, no AndroidManifest, no Room)
-- :data, an Android library, namespace BASE.data
-- :feature-notes, an Android library, namespace BASE.notes
+# AGENTS.md - StudyHub
 
-Dependencies: :app -> :feature-notes, :data, :core; :data -> :core; :feature-notes -> :core. :feature-notes must NOT depend on :data.
-:core exposes dagger with `api`. :data, :feature-notes and :app use `annotationProcessor` with dagger-compiler (version 2.60.1, defined in gradle/libs.versions.toml). Use the same Java version everywhere. Register the modules in settings.gradle.kts.
+## Project
+StudyHub is a small student app (notes, later tasks) built to demonstrate modular
+architecture and dependency injection with Dagger. Base package: com.example.projectstudy
 
-Strict limits: do NOT create any .java or .xml files (except the manifests an Android library needs, if any). Do NOT add Room, ViewBinding, Fragments or any extra library. Do NOT modify MainActivity or any existing layout. Then list the files changed.
+## Language and tools
+- Java source only. XML layouts with findViewById. No Kotlin, no Compose, no ViewBinding, no Fragments.
+- Java version 11 in every module.
+- Dagger 2.60.1 with annotationProcessor. No Hilt, kapt or KSP.
+- Plain Dagger only: @Component, @Subcomponent, @Module, @Binds, @Inject, @Scope. No multibindings.
+- Tests: JUnit4. Unit tests must not need Dagger or an emulator.
+
+## Modules and dependency rules
+- :app -> :feature-notes, :data, :core
+- :feature-notes -> :core
+- :data -> :core
+- :core -> nothing (except dagger via api)
+- :feature-tasks is added later (task T5), with the same rules as :feature-notes. Do not create it before.
+- Features never depend on each other and never depend on :data.
+- Only :app knows every module. It assembles Dagger (AppComponent).
+- Nothing else may be added to these dependencies.
+
+## Module contents
+- :core: pure Java library (java-library plugin). Holds the models (Note), the repository
+  interfaces (NoteRepository) and scope annotations (@ActivityScope). No Android, no Room.
+- :data: Android library. Repository implementations, DataModule. Room is allowed only here (and only from task T6).
+- :feature-notes: Android library. Activities, ViewModel, adapter, layouts, NotesComponent.
+  It only sees interfaces from :core.
+- :app: Application class, AppComponent, home screen, manifest.
+
+## Build rules
+- All dependency versions go in gradle/libs.versions.toml. Do not upgrade existing ones.
+- Use `annotationProcessor` for dagger-compiler in :app, :data and :feature-notes.
+- Each Android library has its own namespace: com.example.projectstudy.data, com.example.projectstudy.notes.
+
+## UI rules
+- All UI text in French, in strings.xml of the module that uses it. No hardcoded strings in layouts or code.
+
+## Working rules
+- Do ONLY the requested task. Do not create classes, modules or libraries that were not asked for.
+- Do not refactor or modify files unrelated to the task.
+- Do not delete existing files unless the task says so.
+- After finishing, list every file created or modified.
