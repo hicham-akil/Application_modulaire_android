@@ -19,4 +19,5 @@ android {
 dependencies {
     implementation(project(":core"))
     annotationProcessor(libs.dagger.compiler)
+    testImplementation(libs.junit)
 }
