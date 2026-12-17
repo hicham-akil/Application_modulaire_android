@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.projectstudy.data.InMemoryNoteRepositoryTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-17T17:42:24.986Z" hostname="HICHAMDES1" time="0.033">
+  <properties/>
+  <testcase name="testCopySafety" classname="com.example.projectstudy.data.InMemoryNoteRepositoryTest" time="0.006"/>
+  <testcase name="testAddNote" classname="com.example.projectstudy.data.InMemoryNoteRepositoryTest" time="0.001"/>
+  <testcase name="testBlankTitleRejected" classname="com.example.projectstudy.data.InMemoryNoteRepositoryTest" time="0.003"/>
+  <testcase name="testDeleteNote" classname="com.example.projectstudy.data.InMemoryNoteRepositoryTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
