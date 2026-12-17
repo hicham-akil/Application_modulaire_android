@@ -1,0 +1,8 @@
+- Java source only. XML views. No Compose, no Room, no Fragments.
+- Dagger 2.60.1 with annotationProcessor. No Hilt, kapt or KSP.
+- Base package: com.example.studyhub
+- Project dependencies: app → feature-notes, data, core; data → core; feature-notes → core. Nothing else.
+- :core is a pure Java library (no Android, no Room).
+- Versions go in gradle/libs.versions.toml. Don't upgrade existing ones.
+- UI text in French, in strings.xml.
+- Do only the requested task, then list the files changed.
