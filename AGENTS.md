@@ -16,7 +16,8 @@ architecture and dependency injection with Dagger. Base package: com.example.pro
 - :feature-notes -> :core
 - :data -> :core
 - :core -> nothing (except dagger via api)
-- :feature-tasks is added later (task T5), with the same rules as :feature-notes. Do not create it before.
+- :feature-tasks is added in task T5b, with the same rules as :feature-notes. Do not create it before.
+- :core also holds the Task model and the TaskRepository interface (added in T5a).
 - Features never depend on each other and never depend on :data.
 - Only :app knows every module. It assembles Dagger (AppComponent).
 - Nothing else may be added to these dependencies.
