@@ -1,0 +1,9 @@
+com.example.projectstudy.data-pngs-0 C:\Users\hicha\AndroidStudioProjects\projectstudy\data\build\generated\res\pngs\debug
+com.example.projectstudy.data-updated_navigation_xml-1 C:\Users\hicha\AndroidStudioProjects\projectstudy\data\build\generated\updated_navigation_xml\debug
+com.example.projectstudy.data-mergeDebugResources-2 C:\Users\hicha\AndroidStudioProjects\projectstudy\data\build\intermediates\incremental\debug\mergeDebugResources\merged.dir
+com.example.projectstudy.data-mergeDebugResources-3 C:\Users\hicha\AndroidStudioProjects\projectstudy\data\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir
+com.example.projectstudy.data-debug-4 C:\Users\hicha\AndroidStudioProjects\projectstudy\data\build\intermediates\merged_res\debug\mergeDebugResources
+com.example.projectstudy.data-debug-5 C:\Users\hicha\AndroidStudioProjects\projectstudy\data\build\intermediates\packaged_res\debug\packageDebugResources
+com.example.projectstudy.data-debug-6 C:\Users\hicha\AndroidStudioProjects\projectstudy\data\src\debug\res
+com.example.projectstudy.data-main-7 C:\Users\hicha\AndroidStudioProjects\projectstudy\data\src\main\res
+gradleHome-0 C:\Users\hicha\.gradle
