@@ -48,3 +48,12 @@ architecture and dependency injection with Dagger. Base package: com.example.pro
 - Do not refactor or modify files unrelated to the task.
 - Do not delete existing files unless the task says so.
 - After finishing, list every file created or modified.
+
+## Modularity guard (never break these, whatever the task)
+- :core is pure Java: no android.*, androidx.* or Room imports in it.
+- :feature-notes and :feature-tasks never import com.example.projectstudy.data, and never import each other.
+- Room (androidx.room) appears only in :data.
+- Features get their dependencies only through Dagger, from interfaces in :core. They never call `new` on a repository.
+- Only :app knows every module and assembles Dagger.
+- Every new feature goes inside the module of its feature. Never put feature code in :app, except the home screen.
+- If a request would break one of these rules, do not do it. Stop and explain why.
