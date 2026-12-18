@@ -9,6 +9,16 @@
     android:padding="24dp">
 
     <TextView
+        android:id="@+id/text_timer_mode"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="@string/timer_mode_focus"
+        android:textAppearance="?attr/textAppearanceTitleLarge"
+        android:textColor="?attr/colorPrimary"
+        android:textStyle="bold" />
+
+    <TextView
         android:id="@+id/text_countdown"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

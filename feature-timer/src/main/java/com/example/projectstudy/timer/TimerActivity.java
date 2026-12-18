@@ -64,6 +64,7 @@ public class TimerActivity extends AppCompatActivity {
 
         viewModel = new ViewModelProvider(this, factory).get(TimerViewModel.class);
 
+        TextView textTimerMode = findViewById(R.id.text_timer_mode);
         TextView textCountdown = findViewById(R.id.text_countdown);
         TextView textCompletedSessions = findViewById(R.id.text_completed_sessions);
         Button buttonStart = findViewById(R.id.button_start);
@@ -73,6 +74,18 @@ public class TimerActivity extends AppCompatActivity {
         buttonStart.setOnClickListener(v -> viewModel.start());
         buttonPause.setOnClickListener(v -> viewModel.pause());
         buttonReset.setOnClickListener(v -> viewModel.reset());
+
+        viewModel.getMode().observe(this, mode -> {
+            if (mode == TimerViewModel.TimerMode.BREAK) {
+                if (textTimerMode != null) {
+                    textTimerMode.setText(R.string.timer_mode_break);
+                }
+            } else {
+                if (textTimerMode != null) {
+                    textTimerMode.setText(R.string.timer_mode_focus);
+                }
+            }
+        });
 
         viewModel.getRemainingSeconds().observe(this, totalSeconds -> {
             if (totalSeconds != null) {
@@ -106,11 +119,14 @@ public class TimerActivity extends AppCompatActivity {
             }
         });
 
-        viewModel.getFinishEvent().observe(this, finished -> {
-            if (finished != null && finished) {
+        viewModel.getFinishEvent().observe(this, eventType -> {
+            if (eventType == null || eventType == TimerViewModel.FinishEventType.NONE) return;
+            if (eventType == TimerViewModel.FinishEventType.FOCUS) {
                 Toast.makeText(this, R.string.session_finished_toast, Toast.LENGTH_SHORT).show();
-                viewModel.clearFinishEvent();
+            } else if (eventType == TimerViewModel.FinishEventType.BREAK) {
+                Toast.makeText(this, R.string.break_finished_toast, Toast.LENGTH_SHORT).show();
             }
+            viewModel.clearFinishEvent();
         });
     }
 

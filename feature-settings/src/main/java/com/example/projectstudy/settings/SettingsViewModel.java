@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel;
 
 import com.example.projectstudy.core.NoteSort;
 import com.example.projectstudy.core.SettingsRepository;
+import com.example.projectstudy.core.ThemeMode;
 
 import javax.inject.Inject;
 
@@ -38,5 +39,29 @@ public class SettingsViewModel extends ViewModel {
 
     public void setSessionMinutes(int minutes) {
         repository.setSessionMinutes(minutes);
+    }
+
+    public ThemeMode getThemeMode() {
+        return repository.getThemeMode();
+    }
+
+    public void setThemeMode(ThemeMode mode) {
+        repository.setThemeMode(mode);
+    }
+
+    public int getDailyGoalMinutes() {
+        return repository.getDailyGoalMinutes();
+    }
+
+    public void setDailyGoalMinutes(int minutes) {
+        repository.setDailyGoalMinutes(minutes);
+    }
+
+    public int getBreakMinutes() {
+        return repository.getBreakMinutes();
+    }
+
+    public void setBreakMinutes(int minutes) {
+        repository.setBreakMinutes(minutes);
     }
 }

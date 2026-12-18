@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_title">Statistiques</string>
+    <string name="card_today_title">Aujourd\'hui</string>
+    <string name="today_progress_text">%1$d / %2$d min</string>
+    <string name="card_7days_title">7 derniers jours</string>
+    <string name="card_totals_title">Bilan des 7 derniers jours</string>
+    <string name="total_minutes_text">Temps total : %d min</string>
+    <string name="total_sessions_text">Sessions totales : %d</string>
+    <string name="best_day_text">Meilleur jour : %1$s (%2$d min)</string>
+    <string name="best_day_none">Meilleur jour : Aucun</string>
+    <string name="empty_stats_message">Aucune session pour l\'instant. Lance le minuteur !</string>
+</resources>

@@ -8,4 +8,12 @@
     <string name="hide_done_tasks">Masquer les tâches terminées</string>
     <string name="session_duration_label">Durée de session (minutes)</string>
     <string name="session_duration_value">Durée : %d min</string>
+    <string name="theme_title">Thème</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="daily_goal_label">Objectif quotidien (minutes)</string>
+    <string name="daily_goal_value">Objectif : %d min</string>
+    <string name="break_duration_label">Durée de pause (minutes)</string>
+    <string name="break_duration_value">Pause : %d min</string>
 </resources>

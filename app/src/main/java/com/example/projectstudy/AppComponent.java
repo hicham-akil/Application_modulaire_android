@@ -2,6 +2,7 @@ package com.example.projectstudy;
 
 import android.content.Context;
 
+import com.example.projectstudy.core.SettingsRepository;
 import com.example.projectstudy.data.DataModule;
 import com.example.projectstudy.notes.NotesComponent;
 import com.example.projectstudy.settings.SettingsComponent;
@@ -22,6 +23,8 @@ public interface AppComponent {
     }
 
     void inject(HomeActivity activity);
+
+    SettingsRepository settingsRepository();
 
     NotesComponent.Factory notesComponentFactory();
     TasksComponent.Factory tasksComponentFactory();

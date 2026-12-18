@@ -2,6 +2,9 @@ package com.example.projectstudy;
 
 import android.app.Application;
 
+import androidx.appcompat.app.AppCompatDelegate;
+
+import com.example.projectstudy.core.ThemeMode;
 import com.example.projectstudy.notes.NotesComponent;
 import com.example.projectstudy.notes.NotesComponentProvider;
 import com.example.projectstudy.settings.SettingsComponent;
@@ -19,6 +22,17 @@ public class StudyHubApp extends Application implements NotesComponentProvider, 
     public void onCreate() {
         super.onCreate();
         appComponent = DaggerAppComponent.factory().create(this);
+        applyThemeMode(appComponent.settingsRepository().getThemeMode());
+    }
+
+    private void applyThemeMode(ThemeMode mode) {
+        if (mode == ThemeMode.LIGHT) {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+        } else if (mode == ThemeMode.DARK) {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+        } else {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+        }
     }
 
     public AppComponent getAppComponent() {

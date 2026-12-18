@@ -6,4 +6,7 @@
     <string name="button_reset">Réinitialiser</string>
     <string name="completed_sessions">Sessions terminées : %d</string>
     <string name="session_finished_toast">Session terminée !</string>
+    <string name="break_finished_toast">Pause terminée !</string>
+    <string name="timer_mode_focus">Concentration</string>
+    <string name="timer_mode_break">Pause</string>
 </resources>
