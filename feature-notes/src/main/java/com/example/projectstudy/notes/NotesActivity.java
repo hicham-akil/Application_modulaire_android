@@ -1,9 +1,12 @@
 package com.example.projectstudy.notes;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -16,6 +19,8 @@ import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.snackbar.Snackbar;
 
 import javax.inject.Inject;
 import javax.inject.Provider;
@@ -65,15 +70,48 @@ public class NotesActivity extends AppCompatActivity {
 
         viewModel = new ViewModelProvider(this, factory).get(NotesViewModel.class);
 
+        EditText editSearchNote = findViewById(R.id.edit_search_note);
         EditText editNoteTitle = findViewById(R.id.edit_note_title);
         Button buttonAdd = findViewById(R.id.button_add);
         RecyclerView recyclerNotes = findViewById(R.id.recycler_notes);
+        TextView textEmptyNotes = findViewById(R.id.text_empty_notes);
 
-        adapter = new NotesAdapter(note -> viewModel.delete(note.getId()));
+        if (editSearchNote != null) {
+            editSearchNote.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    viewModel.setQuery(s != null ? s.toString() : "");
+                }
+
+                @Override
+                public void afterTextChanged(Editable s) {}
+            });
+        }
+
+        adapter = new NotesAdapter(note -> {
+            viewModel.delete(note.getId());
+            if (mainView != null) {
+                Snackbar.make(mainView, R.string.snackbar_note_deleted, Snackbar.LENGTH_LONG)
+                        .setAction(R.string.action_undo, v -> viewModel.undo())
+                        .show();
+            }
+        });
         recyclerNotes.setLayoutManager(new LinearLayoutManager(this));
         recyclerNotes.setAdapter(adapter);
 
-        viewModel.getNotes().observe(this, notes -> adapter.setNotes(notes));
+        viewModel.getNotes().observe(this, notes -> {
+            adapter.setNotes(notes);
+            if (notes == null || notes.isEmpty()) {
+                if (textEmptyNotes != null) textEmptyNotes.setVisibility(View.VISIBLE);
+                recyclerNotes.setVisibility(View.GONE);
+            } else {
+                if (textEmptyNotes != null) textEmptyNotes.setVisibility(View.GONE);
+                recyclerNotes.setVisibility(View.VISIBLE);
+            }
+        });
 
         buttonAdd.setOnClickListener(v -> {
             String title = editNoteTitle.getText().toString();

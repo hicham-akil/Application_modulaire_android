@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -18,6 +19,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.projectstudy.core.Task;
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.snackbar.Snackbar;
 
 import javax.inject.Inject;
 import javax.inject.Provider;
@@ -67,9 +70,24 @@ public class TasksActivity extends AppCompatActivity {
 
         viewModel = new ViewModelProvider(this, factory).get(TasksViewModel.class);
 
+        TextView textTaskCounter = findViewById(R.id.text_task_counter);
+        ChipGroup chipGroupFilter = findViewById(R.id.chip_group_filter);
         EditText editTaskTitle = findViewById(R.id.edit_task_title);
         Button buttonAdd = findViewById(R.id.button_add_task);
         RecyclerView recyclerTasks = findViewById(R.id.recycler_tasks);
+        TextView textEmptyTasks = findViewById(R.id.text_empty_tasks);
+
+        if (chipGroupFilter != null) {
+            chipGroupFilter.setOnCheckedStateChangeListener((group, checkedIds) -> {
+                if (checkedIds.contains(R.id.chip_todo)) {
+                    viewModel.setFilter(TasksViewModel.FilterMode.TODO);
+                } else if (checkedIds.contains(R.id.chip_done)) {
+                    viewModel.setFilter(TasksViewModel.FilterMode.DONE);
+                } else {
+                    viewModel.setFilter(TasksViewModel.FilterMode.ALL);
+                }
+            });
+        }
 
         adapter = new TasksAdapter(new TasksAdapter.OnTaskActionListener() {
             @Override
@@ -80,13 +98,33 @@ public class TasksActivity extends AppCompatActivity {
             @Override
             public void onDelete(Task task) {
                 viewModel.delete(task.getId());
+                if (mainView != null) {
+                    Snackbar.make(mainView, R.string.snackbar_task_deleted, Snackbar.LENGTH_LONG)
+                            .setAction(R.string.action_undo, v -> viewModel.undo())
+                            .show();
+                }
             }
         });
 
         recyclerTasks.setLayoutManager(new LinearLayoutManager(this));
         recyclerTasks.setAdapter(adapter);
 
-        viewModel.getTasks().observe(this, tasks -> adapter.setTasks(tasks));
+        viewModel.getTasks().observe(this, tasks -> {
+            adapter.setTasks(tasks);
+            if (tasks == null || tasks.isEmpty()) {
+                if (textEmptyTasks != null) textEmptyTasks.setVisibility(View.VISIBLE);
+                recyclerTasks.setVisibility(View.GONE);
+            } else {
+                if (textEmptyTasks != null) textEmptyTasks.setVisibility(View.GONE);
+                recyclerTasks.setVisibility(View.VISIBLE);
+            }
+        });
+
+        viewModel.getCounter().observe(this, counterText -> {
+            if (textTaskCounter != null) {
+                textTaskCounter.setText(counterText);
+            }
+        });
 
         buttonAdd.setOnClickListener(v -> {
             String title = editTaskTitle.getText().toString();

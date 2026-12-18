@@ -19,6 +19,8 @@ public interface AppComponent {
         AppComponent create(@BindsInstance Context context);
     }
 
+    void inject(HomeActivity activity);
+
     NotesComponent.Factory notesComponentFactory();
     TasksComponent.Factory tasksComponentFactory();
 }

@@ -4,4 +4,8 @@
     <string name="button_add">Ajouter</string>
     <string name="hint_enter_title">Entrez un titre</string>
     <string name="error_invalid_title">Titre invalide</string>
+    <string name="hint_search">Rechercher une note…</string>
+    <string name="empty_notes">Aucune note</string>
+    <string name="snackbar_note_deleted">Note supprimée</string>
+    <string name="action_undo">Annuler</string>
 </resources>

@@ -17,6 +17,10 @@ public class StudyHubApp extends Application implements NotesComponentProvider, 
         appComponent = DaggerAppComponent.factory().create(this);
     }
 
+    public AppComponent getAppComponent() {
+        return appComponent;
+    }
+
     @Override
     public NotesComponent.Factory notesComponentFactory() {
         return appComponent.notesComponentFactory();
