@@ -1,0 +1,81 @@
+package com.example.projectstudy.tasks;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.projectstudy.core.Task;
+
+import javax.inject.Inject;
+import javax.inject.Provider;
+
+public class TasksActivity extends AppCompatActivity {
+
+    @Inject
+    Provider<TasksViewModel> viewModelProvider;
+
+    private TasksViewModel viewModel;
+    private TasksAdapter adapter;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_tasks);
+
+        TasksComponentProvider provider = (TasksComponentProvider) getApplicationContext();
+        provider.tasksComponentFactory().create().inject(this);
+
+        ViewModelProvider.Factory factory = new ViewModelProvider.Factory() {
+            @NonNull
+            @Override
+            @SuppressWarnings("unchecked")
+            public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
+                if (modelClass.isAssignableFrom(TasksViewModel.class)) {
+                    return (T) viewModelProvider.get();
+                }
+                throw new IllegalArgumentException("Unknown ViewModel class: " + modelClass.getName());
+            }
+        };
+
+        viewModel = new ViewModelProvider(this, factory).get(TasksViewModel.class);
+
+        EditText editTaskTitle = findViewById(R.id.edit_task_title);
+        Button buttonAdd = findViewById(R.id.button_add_task);
+        RecyclerView recyclerTasks = findViewById(R.id.recycler_tasks);
+
+        adapter = new TasksAdapter(new TasksAdapter.OnTaskActionListener() {
+            @Override
+            public void onToggle(Task task) {
+                viewModel.toggle(task);
+            }
+
+            @Override
+            public void onDelete(Task task) {
+                viewModel.delete(task.getId());
+            }
+        });
+
+        recyclerTasks.setLayoutManager(new LinearLayoutManager(this));
+        recyclerTasks.setAdapter(adapter);
+
+        viewModel.getTasks().observe(this, tasks -> adapter.setTasks(tasks));
+
+        buttonAdd.setOnClickListener(v -> {
+            String title = editTaskTitle.getText().toString();
+            boolean success = viewModel.add(title);
+            if (success) {
+                editTaskTitle.setText("");
+            } else {
+                Toast.makeText(TasksActivity.this, R.string.error_invalid_task, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+}

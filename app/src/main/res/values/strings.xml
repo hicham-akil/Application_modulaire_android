@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">projectstudy</string>
+    <string name="btn_notes">Notes</string>
+    <string name="btn_tasks">Tâches</string>
 </resources>

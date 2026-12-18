@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tasks_title">Mes Tâches</string>
+    <string name="button_add_task">Ajouter</string>
+    <string name="hint_enter_task">Entrez une tâche</string>
+    <string name="error_invalid_task">Titre invalide</string>
+</resources>

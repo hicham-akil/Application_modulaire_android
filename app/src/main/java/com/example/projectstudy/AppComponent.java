@@ -4,6 +4,7 @@ import android.content.Context;
 
 import com.example.projectstudy.data.DataModule;
 import com.example.projectstudy.notes.NotesComponent;
+import com.example.projectstudy.tasks.TasksComponent;
 
 import javax.inject.Singleton;
 
@@ -19,4 +20,5 @@ public interface AppComponent {
     }
 
     NotesComponent.Factory notesComponentFactory();
+    TasksComponent.Factory tasksComponentFactory();
 }
