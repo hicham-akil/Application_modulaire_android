@@ -1,5 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">projectstudy</string>
+    <string name="app_title">StudyHub</string>
+    <string name="home_subtitle">Gérez vos notes et vos tâches au même endroit</string>
     <string name="btn_notes">Notes</string>
+    <string name="desc_notes">Consultez et ajoutez vos notes de cours</string>
     <string name="btn_tasks">Tâches</string>
+    <string name="desc_tasks">Organisez et suivez vos tâches quotidiennes</string>
 </resources>

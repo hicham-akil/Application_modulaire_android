@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Palette -->
+    <color name="primary">#8ECDFF</color>
+    <color name="on_primary">#00344F</color>
+    <color name="primary_container">#004B70</color>
+    <color name="on_primary_container">#CBE6FF</color>
+
+    <color name="secondary">#53DBCE</color>
+    <color name="on_secondary">#003733</color>
+    <color name="secondary_container">#00504A</color>
+    <color name="on_secondary_container">#74F8EC</color>
+
+    <color name="surface">#0F1417</color>
+    <color name="on_surface">#DEE3E6</color>
+    <color name="surface_variant">#41474D</color>
+    <color name="on_surface_variant">#C1C7CE</color>
+    <color name="background">#0F1417</color>
+</resources>
