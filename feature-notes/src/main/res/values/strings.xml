@@ -8,6 +8,9 @@
     <string name="empty_notes">Aucune note</string>
     <string name="snackbar_note_deleted">Note supprimée</string>
     <string name="action_undo">Annuler</string>
+    <string name="dialog_edit_title">Modifier la note</string>
+    <string name="dialog_save">Enregistrer</string>
+    <string name="dialog_cancel">Annuler</string>
     <string name="share_header">Mes notes StudyHub</string>
     <string name="btn_share">Partager</string>
     <string name="share_chooser_title">Partager les notes via</string>

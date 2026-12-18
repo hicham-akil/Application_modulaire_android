@@ -34,6 +34,21 @@ public class InMemoryNoteRepository implements NoteRepository {
     }
 
     @Override
+    public void update(long id, String title) {
+        if (title == null || title.trim().isEmpty()) {
+            throw new IllegalArgumentException("Title cannot be null or blank");
+        }
+        String trimmedTitle = title.trim();
+        for (int i = 0; i < notes.size(); i++) {
+            Note note = notes.get(i);
+            if (note.getId() == id) {
+                notes.set(i, new Note(id, trimmedTitle));
+                break;
+            }
+        }
+    }
+
+    @Override
     public void delete(long id) {
         notes.removeIf(note -> note.getId() == id);
     }

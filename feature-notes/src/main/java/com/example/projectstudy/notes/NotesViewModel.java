@@ -54,6 +54,16 @@ public class NotesViewModel extends ViewModel {
         }
     }
 
+    public boolean update(long id, String title) {
+        try {
+            repository.update(id, title);
+            refresh();
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
     public void delete(long id) {
         List<Note> currentNotes = repository.getAll();
         lastDeletedNote = null;

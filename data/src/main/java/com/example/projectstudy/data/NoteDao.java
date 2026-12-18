@@ -14,6 +14,9 @@ public interface NoteDao {
     @Insert
     long insert(NoteEntity note);
 
+    @Query("UPDATE notes SET title = :title WHERE id = :id")
+    void updateTitle(long id, String title);
+
     @Query("DELETE FROM notes WHERE id = :id")
     void delete(long id);
 }

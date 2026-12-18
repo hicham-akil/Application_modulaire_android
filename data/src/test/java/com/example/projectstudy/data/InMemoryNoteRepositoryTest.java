@@ -37,6 +37,31 @@ public class InMemoryNoteRepositoryTest {
     }
 
     @Test
+    public void testUpdateNote() {
+        Note note1 = repository.add("Note 1");
+        Note note2 = repository.add("Note 2");
+
+        repository.update(note1.getId(), "  Updated Note 1  ");
+        List<Note> allNotes = repository.getAll();
+        assertEquals(2, allNotes.size());
+        assertEquals(note1.getId(), allNotes.get(0).getId());
+        assertEquals("Updated Note 1", allNotes.get(0).getTitle());
+        assertEquals(note2, allNotes.get(1));
+
+        // Unknown ID does nothing
+        repository.update(999L, "Valid Title");
+        assertEquals(2, repository.getAll().size());
+    }
+
+    @Test
+    public void testUpdateBlankTitleRejected() {
+        Note note = repository.add("Note 1");
+        assertThrows(IllegalArgumentException.class, () -> repository.update(note.getId(), null));
+        assertThrows(IllegalArgumentException.class, () -> repository.update(note.getId(), ""));
+        assertThrows(IllegalArgumentException.class, () -> repository.update(note.getId(), "   "));
+    }
+
+    @Test
     public void testDeleteNote() {
         Note note1 = repository.add("Note 1");
         Note note2 = repository.add("Note 2");

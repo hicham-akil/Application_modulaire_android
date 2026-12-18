@@ -15,14 +15,20 @@ import java.util.List;
 
 public class NotesAdapter extends RecyclerView.Adapter<NotesAdapter.NoteViewHolder> {
 
+    public interface OnNoteClickListener {
+        void onNoteClick(Note note);
+    }
+
     public interface OnNoteLongClickListener {
         void onNoteLongClick(Note note);
     }
 
     private final List<Note> notes = new ArrayList<>();
+    private final OnNoteClickListener clickListener;
     private final OnNoteLongClickListener longClickListener;
 
-    public NotesAdapter(OnNoteLongClickListener longClickListener) {
+    public NotesAdapter(OnNoteClickListener clickListener, OnNoteLongClickListener longClickListener) {
+        this.clickListener = clickListener;
         this.longClickListener = longClickListener;
     }
 
@@ -45,7 +51,7 @@ public class NotesAdapter extends RecyclerView.Adapter<NotesAdapter.NoteViewHold
     @Override
     public void onBindViewHolder(@NonNull NoteViewHolder holder, int position) {
         Note note = notes.get(position);
-        holder.bind(note, longClickListener);
+        holder.bind(note, clickListener, longClickListener);
     }
 
     @Override
@@ -61,8 +67,13 @@ public class NotesAdapter extends RecyclerView.Adapter<NotesAdapter.NoteViewHold
             titleTextView = itemView.findViewById(R.id.text_note_title);
         }
 
-        void bind(Note note, OnNoteLongClickListener longClickListener) {
+        void bind(Note note, OnNoteClickListener clickListener, OnNoteLongClickListener longClickListener) {
             titleTextView.setText(note.getTitle());
+            itemView.setOnClickListener(v -> {
+                if (clickListener != null) {
+                    clickListener.onNoteClick(note);
+                }
+            });
             itemView.setOnLongClickListener(v -> {
                 if (longClickListener != null) {
                     longClickListener.onNoteLongClick(note);

@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -21,7 +22,10 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.projectstudy.core.Note;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.textfield.TextInputEditText;
 
 import javax.inject.Inject;
 import javax.inject.Provider;
@@ -93,14 +97,17 @@ public class NotesActivity extends AppCompatActivity {
             });
         }
 
-        adapter = new NotesAdapter(note -> {
-            viewModel.delete(note.getId());
-            if (mainView != null) {
-                Snackbar.make(mainView, R.string.snackbar_note_deleted, Snackbar.LENGTH_LONG)
-                        .setAction(R.string.action_undo, v -> viewModel.undo())
-                        .show();
-            }
-        });
+        adapter = new NotesAdapter(
+                note -> showEditDialog(note),
+                note -> {
+                    viewModel.delete(note.getId());
+                    if (mainView != null) {
+                        Snackbar.make(mainView, R.string.snackbar_note_deleted, Snackbar.LENGTH_LONG)
+                                .setAction(R.string.action_undo, v -> viewModel.undo())
+                                .show();
+                    }
+                }
+        );
         recyclerNotes.setLayoutManager(new LinearLayoutManager(this));
         recyclerNotes.setAdapter(adapter);
 
@@ -141,6 +148,26 @@ public class NotesActivity extends AppCompatActivity {
                 }
             });
         }
+    }
+
+    private void showEditDialog(Note note) {
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_edit_note, null);
+        TextInputEditText editText = dialogView.findViewById(R.id.edit_edit_note_title);
+        editText.setText(note.getTitle());
+        editText.setSelection(editText.getText().length());
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_edit_title)
+                .setView(dialogView)
+                .setPositiveButton(R.string.dialog_save, (dialog, which) -> {
+                    String newTitle = editText.getText().toString();
+                    boolean success = viewModel.update(note.getId(), newTitle);
+                    if (!success) {
+                        Toast.makeText(NotesActivity.this, R.string.error_invalid_title, Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton(R.string.dialog_cancel, null)
+                .show();
     }
 
     @Override

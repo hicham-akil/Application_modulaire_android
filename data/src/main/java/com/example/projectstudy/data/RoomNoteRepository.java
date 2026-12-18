@@ -40,6 +40,15 @@ public class RoomNoteRepository implements NoteRepository {
     }
 
     @Override
+    public void update(long id, String title) {
+        if (title == null || title.trim().isEmpty()) {
+            throw new IllegalArgumentException("Title cannot be null or blank");
+        }
+        String trimmedTitle = title.trim();
+        database.noteDao().updateTitle(id, trimmedTitle);
+    }
+
+    @Override
     public void delete(long id) {
         database.noteDao().delete(id);
     }
