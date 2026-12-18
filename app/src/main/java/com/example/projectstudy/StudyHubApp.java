@@ -8,8 +8,10 @@ import com.example.projectstudy.settings.SettingsComponent;
 import com.example.projectstudy.settings.SettingsComponentProvider;
 import com.example.projectstudy.tasks.TasksComponent;
 import com.example.projectstudy.tasks.TasksComponentProvider;
+import com.example.projectstudy.timer.TimerComponent;
+import com.example.projectstudy.timer.TimerComponentProvider;
 
-public class StudyHubApp extends Application implements NotesComponentProvider, TasksComponentProvider, SettingsComponentProvider {
+public class StudyHubApp extends Application implements NotesComponentProvider, TasksComponentProvider, SettingsComponentProvider, TimerComponentProvider {
 
     private AppComponent appComponent;
 
@@ -36,5 +38,10 @@ public class StudyHubApp extends Application implements NotesComponentProvider, 
     @Override
     public SettingsComponent.Factory settingsComponentFactory() {
         return appComponent.settingsComponentFactory();
+    }
+
+    @Override
+    public TimerComponent.Factory timerComponentFactory() {
+        return appComponent.timerComponentFactory();
     }
 }

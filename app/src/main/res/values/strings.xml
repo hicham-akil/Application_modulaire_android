@@ -13,4 +13,6 @@
     <string name="count_tasks_plural">%d tâches à faire</string>
     <string name="btn_settings">Paramètres</string>
     <string name="desc_settings">Préférences et configuration</string>
+    <string name="btn_timer">Minuteur</string>
+    <string name="desc_timer">Restez concentré avec le minuteur Pomodoro</string>
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timer_title">Minuteur</string>
+    <string name="button_start">Démarrer</string>
+    <string name="button_pause">Pause</string>
+    <string name="button_reset">Réinitialiser</string>
+    <string name="completed_sessions">Sessions terminées : %d</string>
+    <string name="session_finished_toast">Session terminée !</string>
+</resources>

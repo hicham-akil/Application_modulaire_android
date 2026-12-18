@@ -17,6 +17,7 @@ import com.example.projectstudy.core.TaskRepository;
 import com.example.projectstudy.notes.NotesActivity;
 import com.example.projectstudy.settings.SettingsActivity;
 import com.example.projectstudy.tasks.TasksActivity;
+import com.example.projectstudy.timer.TimerActivity;
 
 import java.util.List;
 import javax.inject.Inject;
@@ -49,6 +50,7 @@ public class HomeActivity extends AppCompatActivity {
         View buttonNotes = findViewById(R.id.button_notes);
         View buttonTasks = findViewById(R.id.button_tasks);
         View buttonSettings = findViewById(R.id.button_settings);
+        View buttonTimer = findViewById(R.id.button_timer);
 
         if (buttonNotes != null) {
             buttonNotes.setOnClickListener(v -> {
@@ -67,6 +69,13 @@ public class HomeActivity extends AppCompatActivity {
         if (buttonSettings != null) {
             buttonSettings.setOnClickListener(v -> {
                 Intent intent = new Intent(this, SettingsActivity.class);
+                startActivity(intent);
+            });
+        }
+
+        if (buttonTimer != null) {
+            buttonTimer.setOnClickListener(v -> {
+                Intent intent = new Intent(this, TimerActivity.class);
                 startActivity(intent);
             });
         }
