@@ -1,5 +1,9 @@
 package com.example.projectstudy.data;
 
+import android.content.Context;
+
+import androidx.room.Room;
+
 import com.example.projectstudy.core.NoteRepository;
 import com.example.projectstudy.core.TaskRepository;
 
@@ -7,14 +11,24 @@ import javax.inject.Singleton;
 
 import dagger.Binds;
 import dagger.Module;
+import dagger.Provides;
 
 @Module
 public abstract class DataModule {
-    @Binds
+
+    @Provides
     @Singleton
-    public abstract NoteRepository bindNoteRepository(InMemoryNoteRepository impl);
+    public static AppDatabase provideDatabase(Context context) {
+        return Room.databaseBuilder(context, AppDatabase.class, "studyhub.db")
+                .allowMainThreadQueries()
+                .build();
+    }
 
     @Binds
     @Singleton
-    public abstract TaskRepository bindTaskRepository(InMemoryTaskRepository impl);
+    public abstract NoteRepository bindNoteRepository(RoomNoteRepository impl);
+
+    @Binds
+    @Singleton
+    public abstract TaskRepository bindTaskRepository(RoomTaskRepository impl);
 }

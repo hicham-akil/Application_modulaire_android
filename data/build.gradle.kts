@@ -18,6 +18,8 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    implementation(libs.room.runtime)
+    annotationProcessor(libs.room.compiler)
     annotationProcessor(libs.dagger.compiler)
     testImplementation(libs.junit)
 }
