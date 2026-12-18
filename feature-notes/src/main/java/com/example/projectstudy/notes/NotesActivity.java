@@ -1,5 +1,6 @@
 package com.example.projectstudy.notes;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -73,6 +74,7 @@ public class NotesActivity extends AppCompatActivity {
         EditText editSearchNote = findViewById(R.id.edit_search_note);
         EditText editNoteTitle = findViewById(R.id.edit_note_title);
         Button buttonAdd = findViewById(R.id.button_add);
+        Button buttonShare = findViewById(R.id.button_share);
         RecyclerView recyclerNotes = findViewById(R.id.recycler_notes);
         TextView textEmptyNotes = findViewById(R.id.text_empty_notes);
 
@@ -122,6 +124,23 @@ public class NotesActivity extends AppCompatActivity {
                 Toast.makeText(NotesActivity.this, R.string.error_invalid_title, Toast.LENGTH_SHORT).show();
             }
         });
+
+        if (buttonShare != null) {
+            buttonShare.setOnClickListener(v -> {
+                String shareText = viewModel.buildShareText(getString(R.string.share_header));
+                if (shareText == null) {
+                    Toast.makeText(NotesActivity.this, R.string.share_empty, Toast.LENGTH_SHORT).show();
+                } else {
+                    Intent sendIntent = new Intent();
+                    sendIntent.setAction(Intent.ACTION_SEND);
+                    sendIntent.putExtra(Intent.EXTRA_TEXT, shareText);
+                    sendIntent.setType("text/plain");
+
+                    Intent shareIntent = Intent.createChooser(sendIntent, getString(R.string.share_chooser_title));
+                    startActivity(shareIntent);
+                }
+            });
+        }
     }
 
     @Override

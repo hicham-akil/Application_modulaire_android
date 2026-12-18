@@ -79,6 +79,37 @@ public class NotesViewModel extends ViewModel {
         refresh();
     }
 
+    public String buildShareText(String header) {
+        List<Note> notes = new ArrayList<>(repository.getAll());
+        if (notes.isEmpty()) {
+            return null;
+        }
+        NoteSort sort = settingsRepository.getNoteSort();
+        if (sort == NoteSort.OLDEST) {
+            notes.sort((a, b) -> Long.compare(a.getId(), b.getId()));
+        } else if (sort == NoteSort.ALPHABETICAL) {
+            notes.sort((a, b) -> {
+                String titleA = a.getTitle() != null ? a.getTitle() : "";
+                String titleB = b.getTitle() != null ? b.getTitle() : "";
+                return titleA.compareToIgnoreCase(titleB);
+            });
+        } else {
+            notes.sort((a, b) -> Long.compare(b.getId(), a.getId()));
+        }
+        StringBuilder sb = new StringBuilder();
+        if (header != null && !header.isEmpty()) {
+            sb.append(header).append("\n");
+        }
+        for (int i = 0; i < notes.size(); i++) {
+            Note note = notes.get(i);
+            sb.append("- ").append(note.getTitle());
+            if (i < notes.size() - 1) {
+                sb.append("\n");
+            }
+        }
+        return sb.toString();
+    }
+
     private void refresh() {
         List<Note> notes = repository.getAll();
         NoteSort sort = settingsRepository.getNoteSort();

@@ -8,4 +8,8 @@
     <string name="empty_notes">Aucune note</string>
     <string name="snackbar_note_deleted">Note supprimée</string>
     <string name="action_undo">Annuler</string>
+    <string name="share_header">Mes notes StudyHub</string>
+    <string name="btn_share">Partager</string>
+    <string name="share_chooser_title">Partager les notes via</string>
+    <string name="share_empty">Aucune note à partager</string>
 </resources>
