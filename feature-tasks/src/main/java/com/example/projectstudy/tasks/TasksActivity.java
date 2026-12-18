@@ -71,6 +71,7 @@ public class TasksActivity extends AppCompatActivity {
         viewModel = new ViewModelProvider(this, factory).get(TasksViewModel.class);
 
         TextView textTaskCounter = findViewById(R.id.text_task_counter);
+        Button buttonClearCompleted = findViewById(R.id.button_clear_completed);
         ChipGroup chipGroupFilter = findViewById(R.id.chip_group_filter);
         EditText editTaskTitle = findViewById(R.id.edit_task_title);
         Button buttonAdd = findViewById(R.id.button_add_task);
@@ -125,6 +126,22 @@ public class TasksActivity extends AppCompatActivity {
                 textTaskCounter.setText(counterText);
             }
         });
+
+        viewModel.getHasCompleted().observe(this, hasCompleted -> {
+            if (buttonClearCompleted != null) {
+                buttonClearCompleted.setVisibility(hasCompleted ? View.VISIBLE : View.GONE);
+            }
+        });
+
+        if (buttonClearCompleted != null) {
+            buttonClearCompleted.setOnClickListener(v -> {
+                int count = viewModel.clearCompleted();
+                if (mainView != null && count > 0) {
+                    Snackbar.make(mainView, getString(R.string.snackbar_tasks_cleared, count), Snackbar.LENGTH_LONG)
+                            .show();
+                }
+            });
+        }
 
         buttonAdd.setOnClickListener(v -> {
             String title = editTaskTitle.getText().toString();

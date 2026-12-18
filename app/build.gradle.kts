@@ -37,6 +37,7 @@ dependencies {
     implementation(project(":feature-tasks"))
     implementation(project(":feature-settings"))
     implementation(project(":feature-timer"))
+    implementation(project(":feature-stats"))
     implementation(project(":data"))
     implementation(project(":core"))
     annotationProcessor(libs.dagger.compiler)

@@ -26,6 +26,7 @@ public class TasksViewModel extends ViewModel {
     private final MutableLiveData<FilterMode> filterLiveData = new MutableLiveData<>(FilterMode.ALL);
     private final MediatorLiveData<List<Task>> filteredTasksLiveData = new MediatorLiveData<>();
     private final MediatorLiveData<String> counterLiveData = new MediatorLiveData<>();
+    private final MediatorLiveData<Boolean> hasCompletedLiveData = new MediatorLiveData<>();
 
     private Task lastDeletedTask;
 
@@ -38,6 +39,7 @@ public class TasksViewModel extends ViewModel {
         filteredTasksLiveData.addSource(filterLiveData, filter -> updateFilteredTasks());
 
         counterLiveData.addSource(allTasksLiveData, tasks -> updateCounter());
+        hasCompletedLiveData.addSource(allTasksLiveData, tasks -> updateHasCompleted());
 
         refresh();
     }
@@ -48,6 +50,10 @@ public class TasksViewModel extends ViewModel {
 
     public LiveData<String> getCounter() {
         return counterLiveData;
+    }
+
+    public LiveData<Boolean> getHasCompleted() {
+        return hasCompletedLiveData;
     }
 
     public void setFilter(FilterMode filterMode) {
@@ -144,5 +150,34 @@ public class TasksViewModel extends ViewModel {
             }
         }
         counterLiveData.setValue(doneCount + " / " + total + " terminées");
+    }
+
+    private void updateHasCompleted() {
+        List<Task> tasks = allTasksLiveData.getValue();
+        if (tasks == null) {
+            hasCompletedLiveData.setValue(false);
+            return;
+        }
+        boolean hasDone = false;
+        for (Task t : tasks) {
+            if (t.isDone()) {
+                hasDone = true;
+                break;
+            }
+        }
+        hasCompletedLiveData.setValue(hasDone);
+    }
+
+    public int clearCompleted() {
+        List<Task> tasks = repository.getAll();
+        int count = 0;
+        for (Task t : tasks) {
+            if (t.isDone()) {
+                repository.delete(t.getId());
+                count++;
+            }
+        }
+        refresh();
+        return count;
     }
 }

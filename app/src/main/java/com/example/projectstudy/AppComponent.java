@@ -6,6 +6,7 @@ import com.example.projectstudy.core.SettingsRepository;
 import com.example.projectstudy.data.DataModule;
 import com.example.projectstudy.notes.NotesComponent;
 import com.example.projectstudy.settings.SettingsComponent;
+import com.example.projectstudy.stats.StatsComponent;
 import com.example.projectstudy.tasks.TasksComponent;
 import com.example.projectstudy.timer.TimerComponent;
 
@@ -30,4 +31,5 @@ public interface AppComponent {
     TasksComponent.Factory tasksComponentFactory();
     SettingsComponent.Factory settingsComponentFactory();
     TimerComponent.Factory timerComponentFactory();
+    StatsComponent.Factory statsComponentFactory();
 }
