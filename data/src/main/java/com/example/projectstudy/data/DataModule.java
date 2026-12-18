@@ -5,6 +5,7 @@ import android.content.Context;
 import androidx.room.Room;
 
 import com.example.projectstudy.core.NoteRepository;
+import com.example.projectstudy.core.SettingsRepository;
 import com.example.projectstudy.core.TaskRepository;
 
 import javax.inject.Singleton;
@@ -31,4 +32,8 @@ public abstract class DataModule {
     @Binds
     @Singleton
     public abstract TaskRepository bindTaskRepository(RoomTaskRepository impl);
+
+    @Binds
+    @Singleton
+    public abstract SettingsRepository bindSettingsRepository(PrefsSettingsRepository impl);
 }

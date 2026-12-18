@@ -7,6 +7,8 @@ import androidx.lifecycle.ViewModel;
 
 import com.example.projectstudy.core.Note;
 import com.example.projectstudy.core.NoteRepository;
+import com.example.projectstudy.core.NoteSort;
+import com.example.projectstudy.core.SettingsRepository;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,6 +18,7 @@ import javax.inject.Inject;
 public class NotesViewModel extends ViewModel {
 
     private final NoteRepository repository;
+    private final SettingsRepository settingsRepository;
     private final MutableLiveData<List<Note>> allNotesLiveData = new MutableLiveData<>();
     private final MutableLiveData<String> queryLiveData = new MutableLiveData<>("");
     private final MediatorLiveData<List<Note>> filteredNotesLiveData = new MediatorLiveData<>();
@@ -23,8 +26,9 @@ public class NotesViewModel extends ViewModel {
     private Note lastDeletedNote;
 
     @Inject
-    public NotesViewModel(NoteRepository repository) {
+    public NotesViewModel(NoteRepository repository, SettingsRepository settingsRepository) {
         this.repository = repository;
+        this.settingsRepository = settingsRepository;
 
         filteredNotesLiveData.addSource(allNotesLiveData, notes -> updateFilteredNotes());
         filteredNotesLiveData.addSource(queryLiveData, query -> updateFilteredNotes());
@@ -71,8 +75,25 @@ public class NotesViewModel extends ViewModel {
         }
     }
 
+    public void reload() {
+        refresh();
+    }
+
     private void refresh() {
-        allNotesLiveData.setValue(repository.getAll());
+        List<Note> notes = repository.getAll();
+        NoteSort sort = settingsRepository.getNoteSort();
+        if (sort == NoteSort.OLDEST) {
+            notes.sort((a, b) -> Long.compare(a.getId(), b.getId()));
+        } else if (sort == NoteSort.ALPHABETICAL) {
+            notes.sort((a, b) -> {
+                String titleA = a.getTitle() != null ? a.getTitle() : "";
+                String titleB = b.getTitle() != null ? b.getTitle() : "";
+                return titleA.compareToIgnoreCase(titleB);
+            });
+        } else {
+            notes.sort((a, b) -> Long.compare(b.getId(), a.getId()));
+        }
+        allNotesLiveData.setValue(notes);
     }
 
     private void updateFilteredNotes() {

@@ -23,4 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "projectstudy"
-include(":app", ":core", ":data", ":feature-notes", ":feature-tasks")
+include(":app", ":core", ":data", ":feature-notes", ":feature-tasks", ":feature-settings")

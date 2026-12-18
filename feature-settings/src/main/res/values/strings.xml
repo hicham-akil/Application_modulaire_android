@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Paramètres</string>
+    <string name="sort_notes_title">Tri des notes</string>
+    <string name="sort_newest">Plus récentes</string>
+    <string name="sort_oldest">Plus anciennes</string>
+    <string name="sort_alphabetical">Ordre alphabétique</string>
+    <string name="hide_done_tasks">Masquer les tâches terminées</string>
+    <string name="session_duration_label">Durée de session (minutes)</string>
+    <string name="session_duration_value">Durée : %d min</string>
+</resources>

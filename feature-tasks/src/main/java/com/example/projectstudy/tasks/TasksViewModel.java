@@ -5,6 +5,7 @@ import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.example.projectstudy.core.SettingsRepository;
 import com.example.projectstudy.core.Task;
 import com.example.projectstudy.core.TaskRepository;
 
@@ -20,6 +21,7 @@ public class TasksViewModel extends ViewModel {
     }
 
     private final TaskRepository repository;
+    private final SettingsRepository settingsRepository;
     private final MutableLiveData<List<Task>> allTasksLiveData = new MutableLiveData<>();
     private final MutableLiveData<FilterMode> filterLiveData = new MutableLiveData<>(FilterMode.ALL);
     private final MediatorLiveData<List<Task>> filteredTasksLiveData = new MediatorLiveData<>();
@@ -28,8 +30,9 @@ public class TasksViewModel extends ViewModel {
     private Task lastDeletedTask;
 
     @Inject
-    public TasksViewModel(TaskRepository repository) {
+    public TasksViewModel(TaskRepository repository, SettingsRepository settingsRepository) {
         this.repository = repository;
+        this.settingsRepository = settingsRepository;
 
         filteredTasksLiveData.addSource(allTasksLiveData, tasks -> updateFilteredTasks());
         filteredTasksLiveData.addSource(filterLiveData, filter -> updateFilteredTasks());
@@ -92,6 +95,10 @@ public class TasksViewModel extends ViewModel {
         }
     }
 
+    public void reload() {
+        refresh();
+    }
+
     private void refresh() {
         allTasksLiveData.setValue(repository.getAll());
     }
@@ -99,14 +106,19 @@ public class TasksViewModel extends ViewModel {
     private void updateFilteredTasks() {
         List<Task> tasks = allTasksLiveData.getValue();
         FilterMode filter = filterLiveData.getValue();
+        boolean hideDone = settingsRepository.isHideDoneTasks();
         if (tasks == null) {
             filteredTasksLiveData.setValue(Collections.emptyList());
             return;
         }
+        List<Task> filtered = new ArrayList<>();
         if (filter == null || filter == FilterMode.ALL) {
-            filteredTasksLiveData.setValue(tasks);
+            for (Task t : tasks) {
+                if (!hideDone || !t.isDone()) {
+                    filtered.add(t);
+                }
+            }
         } else {
-            List<Task> filtered = new ArrayList<>();
             for (Task t : tasks) {
                 if (filter == FilterMode.TODO && !t.isDone()) {
                     filtered.add(t);
@@ -114,8 +126,8 @@ public class TasksViewModel extends ViewModel {
                     filtered.add(t);
                 }
             }
-            filteredTasksLiveData.setValue(filtered);
         }
+        filteredTasksLiveData.setValue(filtered);
     }
 
     private void updateCounter() {

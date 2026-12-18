@@ -35,6 +35,7 @@ android {
 dependencies {
     implementation(project(":feature-notes"))
     implementation(project(":feature-tasks"))
+    implementation(project(":feature-settings"))
     implementation(project(":data"))
     implementation(project(":core"))
     annotationProcessor(libs.dagger.compiler)

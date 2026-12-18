@@ -1,0 +1,42 @@
+package com.example.projectstudy.settings;
+
+import androidx.lifecycle.ViewModel;
+
+import com.example.projectstudy.core.NoteSort;
+import com.example.projectstudy.core.SettingsRepository;
+
+import javax.inject.Inject;
+
+public class SettingsViewModel extends ViewModel {
+
+    private final SettingsRepository repository;
+
+    @Inject
+    public SettingsViewModel(SettingsRepository repository) {
+        this.repository = repository;
+    }
+
+    public NoteSort getNoteSort() {
+        return repository.getNoteSort();
+    }
+
+    public void setNoteSort(NoteSort sort) {
+        repository.setNoteSort(sort);
+    }
+
+    public boolean isHideDoneTasks() {
+        return repository.isHideDoneTasks();
+    }
+
+    public void setHideDoneTasks(boolean hide) {
+        repository.setHideDoneTasks(hide);
+    }
+
+    public int getSessionMinutes() {
+        return repository.getSessionMinutes();
+    }
+
+    public void setSessionMinutes(int minutes) {
+        repository.setSessionMinutes(minutes);
+    }
+}

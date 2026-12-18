@@ -11,4 +11,6 @@
     <string name="count_notes_plural">%d notes</string>
     <string name="count_task_single">%d tâche à faire</string>
     <string name="count_tasks_plural">%d tâches à faire</string>
+    <string name="btn_settings">Paramètres</string>
+    <string name="desc_settings">Préférences et configuration</string>
 </resources>

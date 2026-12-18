@@ -4,10 +4,12 @@ import android.app.Application;
 
 import com.example.projectstudy.notes.NotesComponent;
 import com.example.projectstudy.notes.NotesComponentProvider;
+import com.example.projectstudy.settings.SettingsComponent;
+import com.example.projectstudy.settings.SettingsComponentProvider;
 import com.example.projectstudy.tasks.TasksComponent;
 import com.example.projectstudy.tasks.TasksComponentProvider;
 
-public class StudyHubApp extends Application implements NotesComponentProvider, TasksComponentProvider {
+public class StudyHubApp extends Application implements NotesComponentProvider, TasksComponentProvider, SettingsComponentProvider {
 
     private AppComponent appComponent;
 
@@ -29,5 +31,10 @@ public class StudyHubApp extends Application implements NotesComponentProvider, 
     @Override
     public TasksComponent.Factory tasksComponentFactory() {
         return appComponent.tasksComponentFactory();
+    }
+
+    @Override
+    public SettingsComponent.Factory settingsComponentFactory() {
+        return appComponent.settingsComponentFactory();
     }
 }

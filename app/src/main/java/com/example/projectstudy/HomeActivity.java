@@ -15,6 +15,7 @@ import com.example.projectstudy.core.NoteRepository;
 import com.example.projectstudy.core.Task;
 import com.example.projectstudy.core.TaskRepository;
 import com.example.projectstudy.notes.NotesActivity;
+import com.example.projectstudy.settings.SettingsActivity;
 import com.example.projectstudy.tasks.TasksActivity;
 
 import java.util.List;
@@ -47,6 +48,7 @@ public class HomeActivity extends AppCompatActivity {
 
         View buttonNotes = findViewById(R.id.button_notes);
         View buttonTasks = findViewById(R.id.button_tasks);
+        View buttonSettings = findViewById(R.id.button_settings);
 
         if (buttonNotes != null) {
             buttonNotes.setOnClickListener(v -> {
@@ -58,6 +60,13 @@ public class HomeActivity extends AppCompatActivity {
         if (buttonTasks != null) {
             buttonTasks.setOnClickListener(v -> {
                 Intent intent = new Intent(this, TasksActivity.class);
+                startActivity(intent);
+            });
+        }
+
+        if (buttonSettings != null) {
+            buttonSettings.setOnClickListener(v -> {
+                Intent intent = new Intent(this, SettingsActivity.class);
                 startActivity(intent);
             });
         }
