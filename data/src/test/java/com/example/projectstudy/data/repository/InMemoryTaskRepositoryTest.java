@@ -40,6 +40,19 @@ public class InMemoryTaskRepositoryTest {
     }
 
     @Test
+    public void testUpdate() {
+        Task task = repository.add("Initial Task");
+        assertTrue(repository.update(task.getId(), "Updated Task"));
+        assertEquals("Updated Task", repository.getAll().get(0).getTitle());
+
+        assertFalse(repository.update(task.getId(), "   "));
+        assertFalse(repository.update(task.getId(), null));
+        assertEquals("Updated Task", repository.getAll().get(0).getTitle());
+
+        assertFalse(repository.update(999L, "New Title"));
+    }
+
+    @Test
     public void testSetDone() {
         Task task = repository.add("My Task");
         assertFalse(repository.getAll().get(0).isDone());

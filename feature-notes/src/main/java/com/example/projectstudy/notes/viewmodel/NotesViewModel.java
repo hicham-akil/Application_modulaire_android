@@ -5,11 +5,13 @@ import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.example.projectstudy.core.scope.IoExecutor;
 import com.example.projectstudy.core.model.Note;
-import com.example.projectstudy.core.repository.NoteRepository;
 import com.example.projectstudy.core.model.NoteSort;
+import com.example.projectstudy.core.model.TitleRules;
+import com.example.projectstudy.core.repository.NoteRepository;
 import com.example.projectstudy.core.repository.SettingsRepository;
+import com.example.projectstudy.core.scope.IoExecutor;
+import com.example.projectstudy.notes.R;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -30,6 +32,7 @@ public class NotesViewModel extends ViewModel {
     private final MutableLiveData<List<Note>> allNotesLiveData = new MutableLiveData<>();
     private final MutableLiveData<String> queryLiveData = new MutableLiveData<>("");
     private final MediatorLiveData<List<Note>> filteredNotesLiveData = new MediatorLiveData<>();
+    private final MutableLiveData<Integer> errorEventLiveData = new MutableLiveData<>(0);
 
     // Accessed only on ioExecutor
     private final Deque<Note> deletedStack = new ArrayDeque<>();
@@ -53,57 +56,88 @@ public class NotesViewModel extends ViewModel {
         return filteredNotesLiveData;
     }
 
+    public LiveData<Integer> getErrorEvent() {
+        return errorEventLiveData;
+    }
+
+    public void clearErrorEvent() {
+        errorEventLiveData.setValue(0);
+    }
+
     public void setQuery(String query) {
         queryLiveData.setValue(query);
     }
 
     public boolean add(String title) {
-        if (title == null || title.trim().isEmpty()) {
+        String normalized = TitleRules.normalize(title);
+        if (normalized == null) {
             return false;
         }
-        String trimmed = title.trim();
         ioExecutor.execute(() -> {
-            repository.add(trimmed);
-            refreshInternal();
+            try {
+                repository.add(normalized);
+                refreshInternal();
+            } catch (RuntimeException e) {
+                refreshInternal();
+                errorEventLiveData.postValue(R.string.error_generic);
+            }
         });
         return true;
     }
 
     public boolean update(long id, String title) {
-        if (title == null || title.trim().isEmpty()) {
+        String normalized = TitleRules.normalize(title);
+        if (normalized == null || id <= 0) {
             return false;
         }
-        String trimmed = title.trim();
         ioExecutor.execute(() -> {
-            repository.update(id, trimmed);
-            refreshInternal();
+            try {
+                repository.update(id, normalized);
+                refreshInternal();
+            } catch (RuntimeException e) {
+                refreshInternal();
+                errorEventLiveData.postValue(R.string.error_generic);
+            }
         });
         return true;
     }
 
     public void delete(long id) {
+        if (id <= 0) {
+            return;
+        }
         ioExecutor.execute(() -> {
-            List<Note> currentNotes = repository.getAll();
-            for (Note note : currentNotes) {
-                if (note.getId() == id) {
-                    if (deletedStack.size() >= MAX_UNDO_STACK) {
-                        deletedStack.removeLast();
+            try {
+                List<Note> currentNotes = repository.getAll();
+                for (Note note : currentNotes) {
+                    if (note.getId() == id) {
+                        if (deletedStack.size() >= MAX_UNDO_STACK) {
+                            deletedStack.removeLast();
+                        }
+                        deletedStack.push(note);
+                        break;
                     }
-                    deletedStack.push(note);
-                    break;
                 }
+                repository.delete(id);
+                refreshInternal();
+            } catch (RuntimeException e) {
+                refreshInternal();
+                errorEventLiveData.postValue(R.string.error_generic);
             }
-            repository.delete(id);
-            refreshInternal();
         });
     }
 
     public void undo() {
         ioExecutor.execute(() -> {
-            if (!deletedStack.isEmpty()) {
-                Note note = deletedStack.pop();
-                repository.restore(note);
+            try {
+                if (!deletedStack.isEmpty()) {
+                    Note note = deletedStack.pop();
+                    repository.restore(note);
+                    refreshInternal();
+                }
+            } catch (RuntimeException e) {
                 refreshInternal();
+                errorEventLiveData.postValue(R.string.error_generic);
             }
         });
     }
@@ -136,21 +170,25 @@ public class NotesViewModel extends ViewModel {
     }
 
     private void refreshInternal() {
-        List<Note> notes = new ArrayList<>(repository.getAll());
-        NoteSort sort = settingsRepository.getNoteSort();
-        if (sort == NoteSort.OLDEST) {
-            notes.sort((a, b) -> Long.compare(a.getId(), b.getId()));
-        } else if (sort == NoteSort.ALPHABETICAL) {
-            notes.sort((a, b) -> {
-                String titleA = a.getTitle() != null ? a.getTitle() : "";
-                String titleB = b.getTitle() != null ? b.getTitle() : "";
-                return titleA.compareToIgnoreCase(titleB);
-            });
-        } else {
-            notes.sort((a, b) -> Long.compare(b.getId(), a.getId()));
+        try {
+            List<Note> notes = new ArrayList<>(repository.getAll());
+            NoteSort sort = settingsRepository.getNoteSort();
+            if (sort == NoteSort.OLDEST) {
+                notes.sort((a, b) -> Long.compare(a.getId(), b.getId()));
+            } else if (sort == NoteSort.ALPHABETICAL) {
+                notes.sort((a, b) -> {
+                    String titleA = a.getTitle() != null ? a.getTitle() : "";
+                    String titleB = b.getTitle() != null ? b.getTitle() : "";
+                    return titleA.compareToIgnoreCase(titleB);
+                });
+            } else {
+                notes.sort((a, b) -> Long.compare(b.getId(), a.getId()));
+            }
+            cachedSortedNotes = Collections.unmodifiableList(new ArrayList<>(notes));
+            allNotesLiveData.postValue(notes);
+        } catch (RuntimeException e) {
+            errorEventLiveData.postValue(R.string.error_generic);
         }
-        cachedSortedNotes = Collections.unmodifiableList(new ArrayList<>(notes));
-        allNotesLiveData.postValue(notes);
     }
 
     private void updateFilteredNotes() {

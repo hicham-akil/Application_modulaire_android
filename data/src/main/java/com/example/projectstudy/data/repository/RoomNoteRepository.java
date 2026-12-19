@@ -38,22 +38,22 @@ public class RoomNoteRepository implements NoteRepository {
 
     @Override
     public Note add(String title) {
-        if (title == null || title.trim().isEmpty()) {
+        String normalized = com.example.projectstudy.core.model.TitleRules.normalize(title);
+        if (normalized == null) {
             throw new IllegalArgumentException("Title cannot be null or blank");
         }
-        String trimmedTitle = title.trim();
-        NoteEntity entity = new NoteEntity(trimmedTitle);
+        NoteEntity entity = new NoteEntity(normalized);
         long id = database.noteDao().insert(entity);
-        return new Note(id, trimmedTitle);
+        return new Note(id, normalized);
     }
 
     @Override
     public void update(long id, String title) {
-        if (title == null || title.trim().isEmpty()) {
+        String normalized = com.example.projectstudy.core.model.TitleRules.normalize(title);
+        if (normalized == null) {
             throw new IllegalArgumentException("Title cannot be null or blank");
         }
-        String trimmedTitle = title.trim();
-        database.noteDao().updateTitle(id, trimmedTitle);
+        database.noteDao().updateTitle(id, normalized);
     }
 
     @Override
@@ -66,13 +66,13 @@ public class RoomNoteRepository implements NoteRepository {
         if (note == null || note.getId() <= 0) {
             throw new IllegalArgumentException("Note and positive id are required");
         }
-        if (note.getTitle() == null || note.getTitle().trim().isEmpty()) {
+        String normalized = com.example.projectstudy.core.model.TitleRules.normalize(note.getTitle());
+        if (normalized == null) {
             throw new IllegalArgumentException("Title cannot be null or blank");
         }
-        String trimmedTitle = note.getTitle().trim();
-        NoteEntity entity = new NoteEntity(trimmedTitle);
+        NoteEntity entity = new NoteEntity(normalized);
         entity.id = note.getId();
         long rowId = database.noteDao().insertIgnore(entity);
-        return rowId == -1L ? null : new Note(rowId, trimmedTitle);
+        return rowId == -1L ? null : new Note(rowId, normalized);
     }
 }

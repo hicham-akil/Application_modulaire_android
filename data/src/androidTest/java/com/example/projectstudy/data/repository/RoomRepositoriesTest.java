@@ -119,4 +119,14 @@ public class RoomRepositoriesTest {
         assertEquals(1, taskRepository.countPending());
         assertEquals(0, taskRepository.deleteCompleted());
     }
+
+    @Test
+    public void taskUpdateChangesTitleAndReturnsTrue() {
+        Task t1 = taskRepository.add("Original Task");
+        assertTrue(taskRepository.update(t1.getId(), "Updated Task"));
+
+        List<Task> all = taskRepository.getAll();
+        assertEquals(1, all.size());
+        assertEquals("Updated Task", all.get(0).getTitle());
+    }
 }

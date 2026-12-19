@@ -10,6 +10,11 @@ public class FakeNoteRepository implements NoteRepository {
     private final List<Note> notes = new ArrayList<>();
     private long nextId = 1;
     private int callCount = 0;
+    private boolean shouldThrow = false;
+
+    public void setShouldThrow(boolean shouldThrow) {
+        this.shouldThrow = shouldThrow;
+    }
 
     public int getCallCount() {
         return callCount;
@@ -22,6 +27,9 @@ public class FakeNoteRepository implements NoteRepository {
     @Override
     public List<Note> getAll() {
         callCount++;
+        if (shouldThrow) {
+            throw new RuntimeException("Database error");
+        }
         return new ArrayList<>(notes);
     }
 

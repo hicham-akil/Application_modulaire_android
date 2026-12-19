@@ -8,6 +8,7 @@ public interface TaskRepository {
     List<Task> getAll();
     int countPending();
     Task add(String title);
+    boolean update(long id, String title);
     void setDone(long id, boolean done);
     void delete(long id);
     Task restore(Task task);

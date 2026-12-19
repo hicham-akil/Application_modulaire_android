@@ -38,13 +38,22 @@ public class RoomTaskRepository implements TaskRepository {
 
     @Override
     public Task add(String title) {
-        if (title == null || title.trim().isEmpty()) {
+        String normalized = com.example.projectstudy.core.model.TitleRules.normalize(title);
+        if (normalized == null) {
             throw new IllegalArgumentException("Title cannot be null or blank");
         }
-        String trimmedTitle = title.trim();
-        TaskEntity entity = new TaskEntity(trimmedTitle, false);
+        TaskEntity entity = new TaskEntity(normalized, false);
         long id = database.taskDao().insert(entity);
-        return new Task(id, trimmedTitle, false);
+        return new Task(id, normalized, false);
+    }
+
+    @Override
+    public boolean update(long id, String title) {
+        String normalized = com.example.projectstudy.core.model.TitleRules.normalize(title);
+        if (normalized == null) {
+            return false;
+        }
+        return database.taskDao().updateTitle(id, normalized) > 0;
     }
 
     @Override
@@ -62,14 +71,14 @@ public class RoomTaskRepository implements TaskRepository {
         if (task == null || task.getId() <= 0) {
             throw new IllegalArgumentException("Task and positive id are required");
         }
-        if (task.getTitle() == null || task.getTitle().trim().isEmpty()) {
+        String normalized = com.example.projectstudy.core.model.TitleRules.normalize(task.getTitle());
+        if (normalized == null) {
             throw new IllegalArgumentException("Title cannot be null or blank");
         }
-        String trimmedTitle = task.getTitle().trim();
-        TaskEntity entity = new TaskEntity(trimmedTitle, task.isDone());
+        TaskEntity entity = new TaskEntity(normalized, task.isDone());
         entity.id = task.getId();
         long rowId = database.taskDao().insertIgnore(entity);
-        return rowId == -1L ? null : new Task(rowId, trimmedTitle, task.isDone());
+        return rowId == -1L ? null : new Task(rowId, normalized, task.isDone());
     }
 
     @Override

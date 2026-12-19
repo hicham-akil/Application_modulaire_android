@@ -4,11 +4,18 @@
     <string name="notes_title">Mes notes</string>
     <string name="notes_summary_single">%d note affichée</string>
     <string name="notes_summary_plural">%d notes affichées</string>
+
+    <plurals name="count_notes_summary">
+        <item quantity="one">%d note affichée</item>
+        <item quantity="other">%d notes affichées</item>
+    </plurals>
+
     <string name="notes_card_footer">Appuyer pour modifier</string>
     <string name="cd_add_note">Ajouter une note</string>
     <string name="cd_share_notes">Partager les notes</string>
     <string name="hint_enter_title">Entrez un titre</string>
     <string name="error_invalid_title">Titre invalide</string>
+    <string name="error_generic">Une erreur est survenue</string>
     <string name="hint_search">Rechercher une note…</string>
     <string name="empty_notes">Aucune note pour l\'instant</string>
     <string name="snackbar_note_deleted">Note supprimée</string>
@@ -18,5 +25,5 @@
     <string name="dialog_cancel">Annuler</string>
     <string name="share_header">Mes notes StudyHub</string>
     <string name="share_chooser_title">Partager les notes via</string>
-    <string name="share_empty">Aucune note à partager</string>
+    <string name="share_empty">Aucune note à me partager</string>
 </resources>

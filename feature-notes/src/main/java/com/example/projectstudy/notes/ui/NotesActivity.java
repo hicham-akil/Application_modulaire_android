@@ -8,7 +8,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -27,10 +26,10 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.projectstudy.core.model.Destination;
-import com.example.projectstudy.core.navigation.Navigator;
 import com.example.projectstudy.core.model.Note;
+import com.example.projectstudy.core.navigation.Navigator;
 import com.example.projectstudy.ui.nav.BottomNavBinder;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.example.projectstudy.ui.util.EditTextDialog;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -38,6 +37,9 @@ import javax.inject.Inject;
 import javax.inject.Provider;
 
 public class NotesActivity extends AppCompatActivity {
+
+    private static final String KEY_EDITING_ID = "key_editing_note_id";
+    private static final String KEY_EDITING_DRAFT = "key_editing_note_draft";
 
     @Inject
     Provider<NotesViewModel> viewModelProvider;
@@ -48,6 +50,9 @@ public class NotesActivity extends AppCompatActivity {
     private NotesViewModel viewModel;
     private NotesAdapter adapter;
     private AlertDialog activeDialog;
+
+    private long editingNoteId = -1L;
+    private String editingNoteDraft = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -112,7 +117,7 @@ public class NotesActivity extends AppCompatActivity {
         }
 
         adapter = new NotesAdapter(
-                note -> showEditDialog(note),
+                note -> showEditDialog(note.getId(), note.getTitle()),
                 note -> {
                     viewModel.delete(note.getId());
                     if (mainView != null) {
@@ -129,9 +134,7 @@ public class NotesActivity extends AppCompatActivity {
             adapter.setNotes(notes);
             int count = notes != null ? notes.size() : 0;
             if (textNotesSummary != null) {
-                textNotesSummary.setText(count == 1
-                        ? getString(R.string.notes_summary_single, count)
-                        : getString(R.string.notes_summary_plural, count));
+                textNotesSummary.setText(getResources().getQuantityString(R.plurals.count_notes_summary, count, count));
             }
             if (count == 0) {
                 if (emptyState != null) emptyState.setVisibility(View.VISIBLE);
@@ -139,6 +142,17 @@ public class NotesActivity extends AppCompatActivity {
             } else {
                 if (emptyState != null) emptyState.setVisibility(View.GONE);
                 recyclerNotes.setVisibility(View.VISIBLE);
+            }
+        });
+
+        viewModel.getErrorEvent().observe(this, errorResId -> {
+            if (errorResId != null && errorResId != 0) {
+                if (mainView != null) {
+                    Snackbar.make(mainView, errorResId, Snackbar.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(this, errorResId, Toast.LENGTH_SHORT).show();
+                }
+                viewModel.clearErrorEvent();
             }
         });
 
@@ -168,30 +182,51 @@ public class NotesActivity extends AppCompatActivity {
                 }
             });
         }
+
+        if (savedInstanceState != null) {
+            editingNoteId = savedInstanceState.getLong(KEY_EDITING_ID, -1L);
+            editingNoteDraft = savedInstanceState.getString(KEY_EDITING_DRAFT, null);
+            if (editingNoteId > 0) {
+                showEditDialog(editingNoteId, editingNoteDraft);
+            }
+        }
     }
 
-    private void showEditDialog(Note note) {
-        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_edit_note, null);
-        TextInputEditText editText = dialogView.findViewById(R.id.edit_edit_note_title);
-        editText.setText(note.getTitle());
-        editText.setSelection(editText.getText().length());
+    private void showEditDialog(long id, String initialText) {
+        if (id <= 0) {
+            return;
+        }
+        editingNoteId = id;
+        editingNoteDraft = initialText;
 
         if (activeDialog != null && activeDialog.isShowing()) {
             activeDialog.dismiss();
         }
-        activeDialog = new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.dialog_edit_title)
-                .setView(dialogView)
-                .setPositiveButton(R.string.dialog_save, (dialog, which) -> {
-                    String newTitle = editText.getText().toString();
-                    boolean success = viewModel.update(note.getId(), newTitle);
-                    if (!success) {
-                        Toast.makeText(NotesActivity.this, R.string.error_invalid_title, Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton(R.string.dialog_cancel, null)
-                .create();
-        activeDialog.show();
+
+        activeDialog = EditTextDialog.show(
+                this,
+                R.string.dialog_edit_title,
+                id,
+                initialText,
+                R.string.hint_enter_title,
+                R.string.error_invalid_title,
+                (noteId, newTitle) -> {
+                    editingNoteId = -1L;
+                    editingNoteDraft = null;
+                    viewModel.update(noteId, newTitle);
+                }
+        );
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (activeDialog != null && activeDialog.isShowing() && editingNoteId > 0) {
+            TextInputEditText input = activeDialog.findViewById(com.example.projectstudy.ui.R.id.ui_edit_text_input);
+            String currentDraft = input != null && input.getText() != null ? input.getText().toString() : editingNoteDraft;
+            outState.putLong(KEY_EDITING_ID, editingNoteId);
+            outState.putString(KEY_EDITING_DRAFT, currentDraft);
+        }
     }
 
     @Override
@@ -201,14 +236,6 @@ public class NotesActivity extends AppCompatActivity {
         }
         activeDialog = null;
         super.onDestroy();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (viewModel != null) {
-            viewModel.reload();
-        }
     }
 
     @Override

@@ -137,4 +137,27 @@ public class NotesViewModelTest {
             Locale.setDefault(previous);
         }
     }
+
+    @Test
+    public void titleLongerThan200IsRejected() {
+        StringBuilder sb201 = new StringBuilder();
+        for (int i = 0; i < 201; i++) {
+            sb201.append("a");
+        }
+        assertFalse(viewModel.add(sb201.toString()));
+    }
+
+    @Test
+    public void updateWithMissingIdOrInvalidTitleReturnsFalse() {
+        viewModel.add("Valid");
+        assertFalse(viewModel.update(-1L, "Valid"));
+        assertFalse(viewModel.update(0L, "Valid"));
+    }
+
+    @Test
+    public void repositoryExceptionPostsErrorEventWithoutCrashing() {
+        fakeNoteRepository.setShouldThrow(true);
+        viewModel.add("New Note");
+        assertEquals(Integer.valueOf(com.example.projectstudy.notes.R.string.error_generic), viewModel.getErrorEvent().getValue());
+    }
 }

@@ -29,25 +29,25 @@ public class InMemoryNoteRepository implements NoteRepository {
 
     @Override
     public Note add(String title) {
-        if (title == null || title.trim().isEmpty()) {
+        String normalized = com.example.projectstudy.core.model.TitleRules.normalize(title);
+        if (normalized == null) {
             throw new IllegalArgumentException("Title cannot be null or blank");
         }
-        String trimmedTitle = title.trim();
-        Note note = new Note(nextId++, trimmedTitle);
+        Note note = new Note(nextId++, normalized);
         notes.add(note);
         return note;
     }
 
     @Override
     public void update(long id, String title) {
-        if (title == null || title.trim().isEmpty()) {
+        String normalized = com.example.projectstudy.core.model.TitleRules.normalize(title);
+        if (normalized == null) {
             throw new IllegalArgumentException("Title cannot be null or blank");
         }
-        String trimmedTitle = title.trim();
         for (int i = 0; i < notes.size(); i++) {
             Note note = notes.get(i);
             if (note.getId() == id) {
-                notes.set(i, new Note(id, trimmedTitle));
+                notes.set(i, new Note(id, normalized));
                 break;
             }
         }
@@ -63,10 +63,10 @@ public class InMemoryNoteRepository implements NoteRepository {
         if (note == null || note.getId() <= 0) {
             throw new IllegalArgumentException("Note and positive id are required");
         }
-        if (note.getTitle() == null || note.getTitle().trim().isEmpty()) {
+        String normalized = com.example.projectstudy.core.model.TitleRules.normalize(note.getTitle());
+        if (normalized == null) {
             throw new IllegalArgumentException("Title cannot be null or blank");
         }
-        String trimmedTitle = note.getTitle().trim();
         long targetId = note.getId();
         int insertIndex = notes.size();
         for (int i = 0; i < notes.size(); i++) {
@@ -79,7 +79,7 @@ public class InMemoryNoteRepository implements NoteRepository {
                 break;
             }
         }
-        Note restored = new Note(targetId, trimmedTitle);
+        Note restored = new Note(targetId, normalized);
         notes.add(insertIndex, restored);
         if (targetId >= nextId) {
             nextId = targetId + 1;

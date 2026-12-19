@@ -35,13 +35,29 @@ public class InMemoryTaskRepository implements TaskRepository {
 
     @Override
     public Task add(String title) {
-        if (title == null || title.trim().isEmpty()) {
+        String normalized = com.example.projectstudy.core.model.TitleRules.normalize(title);
+        if (normalized == null) {
             throw new IllegalArgumentException("Title cannot be null or blank");
         }
-        String trimmedTitle = title.trim();
-        Task task = new Task(nextId++, trimmedTitle, false);
+        Task task = new Task(nextId++, normalized, false);
         tasks.add(task);
         return task;
+    }
+
+    @Override
+    public boolean update(long id, String title) {
+        String normalized = com.example.projectstudy.core.model.TitleRules.normalize(title);
+        if (normalized == null) {
+            return false;
+        }
+        for (int i = 0; i < tasks.size(); i++) {
+            Task task = tasks.get(i);
+            if (task.getId() == id) {
+                tasks.set(i, new Task(id, normalized, task.isDone()));
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -65,10 +81,10 @@ public class InMemoryTaskRepository implements TaskRepository {
         if (task == null || task.getId() <= 0) {
             throw new IllegalArgumentException("Task and positive id are required");
         }
-        if (task.getTitle() == null || task.getTitle().trim().isEmpty()) {
+        String normalized = com.example.projectstudy.core.model.TitleRules.normalize(task.getTitle());
+        if (normalized == null) {
             throw new IllegalArgumentException("Title cannot be null or blank");
         }
-        String trimmedTitle = task.getTitle().trim();
         long targetId = task.getId();
         int insertIndex = tasks.size();
         for (int i = 0; i < tasks.size(); i++) {
@@ -81,7 +97,7 @@ public class InMemoryTaskRepository implements TaskRepository {
                 break;
             }
         }
-        Task restored = new Task(targetId, trimmedTitle, task.isDone());
+        Task restored = new Task(targetId, normalized, task.isDone());
         tasks.add(insertIndex, restored);
         if (targetId >= nextId) {
             nextId = targetId + 1;

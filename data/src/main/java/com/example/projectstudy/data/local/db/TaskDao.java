@@ -24,6 +24,9 @@ public interface TaskDao {
     @Query("UPDATE tasks SET done = :done WHERE id = :id")
     void setDone(long id, boolean done);
 
+    @Query("UPDATE tasks SET title = :title WHERE id = :id")
+    int updateTitle(long id, String title);
+
     @Query("DELETE FROM tasks WHERE id = :id")
     void delete(long id);
 
