@@ -1,7 +1,11 @@
 package com.example.projectstudy;
 
+import android.app.Activity;
 import android.app.Application;
+import android.os.Bundle;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
 
 import com.example.projectstudy.core.ThemeMode;
@@ -25,6 +29,33 @@ public class StudyHubApp extends Application implements NotesComponentProvider, 
         super.onCreate();
         appComponent = DaggerAppComponent.factory().create(this);
         applyThemeMode(appComponent.settingsRepository().getThemeMode());
+        ActivityNavigator navigator = appComponent.activityNavigator();
+        registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
+            @Override
+            public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {}
+
+            @Override
+            public void onActivityStarted(@NonNull Activity activity) {}
+
+            @Override
+            public void onActivityResumed(@NonNull Activity activity) {
+                navigator.setCurrentActivity(activity);
+            }
+
+            @Override
+            public void onActivityPaused(@NonNull Activity activity) {}
+
+            @Override
+            public void onActivityStopped(@NonNull Activity activity) {}
+
+            @Override
+            public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle outState) {}
+
+            @Override
+            public void onActivityDestroyed(@NonNull Activity activity) {
+                navigator.clearCurrentActivity(activity);
+            }
+        });
     }
 
     private void applyThemeMode(ThemeMode mode) {

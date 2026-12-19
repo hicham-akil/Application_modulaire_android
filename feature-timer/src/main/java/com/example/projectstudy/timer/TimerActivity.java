@@ -2,11 +2,13 @@ package com.example.projectstudy.timer;
 
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -14,6 +16,13 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
+
+import com.example.projectstudy.core.Destination;
+import com.example.projectstudy.core.Navigator;
+import com.example.projectstudy.ui.BottomNavBinder;
+import com.google.android.material.color.MaterialColors;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.progressindicator.CircularProgressIndicator;
 
 import java.util.Locale;
 
@@ -25,7 +34,11 @@ public class TimerActivity extends AppCompatActivity {
     @Inject
     Provider<TimerViewModel> viewModelProvider;
 
+    @Inject
+    Navigator navigator;
+
     private TimerViewModel viewModel;
+    private CircularProgressIndicator progressTimer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,14 +50,9 @@ public class TimerActivity extends AppCompatActivity {
         if (mainView != null) {
             ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {
                 Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
                 return insets;
             });
-        }
-
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle(R.string.timer_title);
         }
 
         TimerComponentProvider provider = (TimerComponentProvider) getApplicationContext();
@@ -64,9 +72,28 @@ public class TimerActivity extends AppCompatActivity {
 
         viewModel = new ViewModelProvider(this, factory).get(TimerViewModel.class);
 
+        BottomNavBinder.bind(this, Destination.TIMER, navigator, target -> {
+            if (viewModel != null && viewModel.isSessionInProgress()) {
+                showExitConfirmation(() -> {
+                    viewModel.reset();
+                    navigator.navigate(target);
+                });
+                return true;
+            }
+            return false;
+        });
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                handleExitAttempt();
+            }
+        });
+
         TextView textTimerMode = findViewById(R.id.text_timer_mode);
         TextView textCountdown = findViewById(R.id.text_countdown);
         TextView textCompletedSessions = findViewById(R.id.text_completed_sessions);
+        progressTimer = findViewById(R.id.progress_timer);
         Button buttonStart = findViewById(R.id.button_start);
         Button buttonPause = findViewById(R.id.button_pause);
         Button buttonReset = findViewById(R.id.button_reset);
@@ -79,10 +106,20 @@ public class TimerActivity extends AppCompatActivity {
             if (mode == TimerViewModel.TimerMode.BREAK) {
                 if (textTimerMode != null) {
                     textTimerMode.setText(R.string.timer_mode_break);
+                    textTimerMode.setBackgroundResource(com.example.projectstudy.ui.R.drawable.ui_bg_amber_pill);
+                    textTimerMode.setTextColor(MaterialColors.getColor(textTimerMode, com.example.projectstudy.ui.R.attr.uiOnAmber));
+                }
+                if (progressTimer != null) {
+                    progressTimer.setIndicatorColor(MaterialColors.getColor(progressTimer, com.example.projectstudy.ui.R.attr.uiAmber));
                 }
             } else {
                 if (textTimerMode != null) {
                     textTimerMode.setText(R.string.timer_mode_focus);
+                    textTimerMode.setBackgroundResource(com.example.projectstudy.ui.R.drawable.ui_bg_pill_primary_container);
+                    textTimerMode.setTextColor(MaterialColors.getColor(textTimerMode, com.google.android.material.R.attr.colorOnPrimaryContainer));
+                }
+                if (progressTimer != null) {
+                    progressTimer.setIndicatorColor(MaterialColors.getColor(progressTimer, androidx.appcompat.R.attr.colorPrimary));
                 }
             }
         });
@@ -93,10 +130,20 @@ public class TimerActivity extends AppCompatActivity {
                 int seconds = totalSeconds % 60;
                 textCountdown.setText(String.format(Locale.getDefault(), "%02d:%02d", minutes, seconds));
             }
+            updateTimerProgress();
         });
 
         viewModel.getState().observe(this, state -> {
-            if (state == null) return;
+            if (state == null) {
+                getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                updateTimerProgress();
+                return;
+            }
+            if (state == TimerViewModel.TimerState.RUNNING) {
+                getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            } else {
+                getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            }
             switch (state) {
                 case IDLE:
                 case PAUSED:
@@ -111,6 +158,7 @@ public class TimerActivity extends AppCompatActivity {
                     buttonReset.setEnabled(true);
                     break;
             }
+            updateTimerProgress();
         });
 
         viewModel.getCompletedSessions().observe(this, count -> {
@@ -130,9 +178,49 @@ public class TimerActivity extends AppCompatActivity {
         });
     }
 
+    private void updateTimerProgress() {
+        if (progressTimer == null || viewModel == null) {
+            return;
+        }
+        TimerViewModel.TimerState state = viewModel.getState().getValue();
+        if (state == null || state == TimerViewModel.TimerState.IDLE) {
+            progressTimer.setProgress(0);
+            return;
+        }
+        int total = viewModel.getTotalSeconds();
+        Integer remaining = viewModel.getRemainingSeconds().getValue();
+        if (total <= 0 || remaining == null) {
+            progressTimer.setProgress(0);
+            return;
+        }
+        int elapsed = Math.max(0, total - remaining);
+        int progress = Math.min(1000, Math.round((elapsed * 1000f) / total));
+        progressTimer.setProgress(progress);
+    }
+
+    private void showExitConfirmation(Runnable onConfirm) {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_quit_session_title)
+                .setMessage(R.string.dialog_quit_session_message)
+                .setPositiveButton(R.string.dialog_quit_confirm, (dialog, which) -> onConfirm.run())
+                .setNegativeButton(R.string.dialog_quit_cancel, null)
+                .show();
+    }
+
+    private void handleExitAttempt() {
+        if (viewModel != null && viewModel.isSessionInProgress()) {
+            showExitConfirmation(() -> {
+                viewModel.reset();
+                finish();
+            });
+        } else {
+            finish();
+        }
+    }
+
     @Override
     public boolean onSupportNavigateUp() {
-        finish();
+        handleExitAttempt();
         return true;
     }
 }

@@ -29,6 +29,11 @@ public class RoomNoteRepository implements NoteRepository {
     }
 
     @Override
+    public int count() {
+        return database.noteDao().count();
+    }
+
+    @Override
     public Note add(String title) {
         if (title == null || title.trim().isEmpty()) {
             throw new IllegalArgumentException("Title cannot be null or blank");
@@ -51,5 +56,20 @@ public class RoomNoteRepository implements NoteRepository {
     @Override
     public void delete(long id) {
         database.noteDao().delete(id);
+    }
+
+    @Override
+    public Note restore(Note note) {
+        if (note == null || note.getId() <= 0) {
+            throw new IllegalArgumentException("Note and positive id are required");
+        }
+        if (note.getTitle() == null || note.getTitle().trim().isEmpty()) {
+            throw new IllegalArgumentException("Title cannot be null or blank");
+        }
+        String trimmedTitle = note.getTitle().trim();
+        NoteEntity entity = new NoteEntity(trimmedTitle);
+        entity.id = note.getId();
+        long rowId = database.noteDao().insertIgnore(entity);
+        return rowId == -1L ? null : new Note(rowId, trimmedTitle);
     }
 }

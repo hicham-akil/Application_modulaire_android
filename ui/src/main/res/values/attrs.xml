@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="uiAmber" format="color" />
+    <attr name="uiOnAmber" format="color" />
+    <attr name="uiGreen" format="color" />
+    <attr name="uiHeroGradientStart" format="color" />
+    <attr name="uiHeroGradientEnd" format="color" />
+    <attr name="uiHeroDecorCircle" format="color" />
+    <attr name="uiHeroTrack" format="color" />
+    <attr name="uiOnHero" format="color" />
+    <attr name="uiOnHeroMuted" format="color" />
+    <attr name="uiPromoCard" format="color" />
+    <attr name="uiOnPromoCard" format="color" />
+    <attr name="uiOnPromoCardMuted" format="color" />
+    <attr name="uiActivityLevel1" format="color" />
+    <attr name="uiActivityLevel2" format="color" />
+    <attr name="uiActivityLevel3" format="color" />
+    <attr name="uiActivityLevel4" format="color" />
+    <attr name="uiOnActivityHigh" format="color" />
+    <attr name="uiCardStrokeWidth" format="dimension" />
+    <attr name="uiCardElevation" format="dimension" />
+</resources>

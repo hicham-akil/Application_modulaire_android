@@ -4,11 +4,13 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import com.example.projectstudy.core.DayStudy;
+import com.example.projectstudy.core.StudyDates;
 import com.example.projectstudy.core.StudyLogRepository;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
@@ -20,6 +22,7 @@ public class PrefsStudyLogRepository implements StudyLogRepository {
 
     private static final String PREF_NAME = "studyhub_study_log";
     private static final String DATE_FORMAT = "yyyy-MM-dd";
+    private static final int MAX_RANGE_DAYS = 62;
 
     private final SharedPreferences sharedPreferences;
 
@@ -29,8 +32,7 @@ public class PrefsStudyLogRepository implements StudyLogRepository {
     }
 
     private String getTodayKey() {
-        SimpleDateFormat sdf = new SimpleDateFormat(DATE_FORMAT, Locale.US);
-        return sdf.format(Calendar.getInstance().getTime());
+        return StudyDates.todayKey();
     }
 
     @Override
@@ -53,10 +55,7 @@ public class PrefsStudyLogRepository implements StudyLogRepository {
 
     @Override
     public DayStudy getToday() {
-        String todayKey = getTodayKey();
-        int minutes = sharedPreferences.getInt("min_" + todayKey, 0);
-        int sessions = sharedPreferences.getInt("ses_" + todayKey, 0);
-        return new DayStudy(todayKey, minutes, sessions);
+        return getDay(getTodayKey());
     }
 
     @Override
@@ -70,10 +69,39 @@ public class PrefsStudyLogRepository implements StudyLogRepository {
             Calendar cal = Calendar.getInstance();
             cal.add(Calendar.DAY_OF_YEAR, -i);
             String dateKey = sdf.format(cal.getTime());
-            int minutes = sharedPreferences.getInt("min_" + dateKey, 0);
-            int sessions = sharedPreferences.getInt("ses_" + dateKey, 0);
-            list.add(new DayStudy(dateKey, minutes, sessions));
+            list.add(readDay(dateKey));
         }
         return list;
+    }
+
+    @Override
+    public DayStudy getDay(String dateKey) {
+        if (!StudyDates.isValidKey(dateKey)) {
+            return new DayStudy(dateKey, 0, 0);
+        }
+        return readDay(dateKey);
+    }
+
+    @Override
+    public List<DayStudy> getRange(String startDateKey, int dayCount) {
+        if (dayCount <= 0 || !StudyDates.isValidKey(startDateKey)) {
+            return Collections.emptyList();
+        }
+        int capped = Math.min(dayCount, MAX_RANGE_DAYS);
+        List<DayStudy> list = new ArrayList<>(capped);
+        for (int i = 0; i < capped; i++) {
+            String key = StudyDates.addDays(startDateKey, i);
+            if (key == null) {
+                break;
+            }
+            list.add(readDay(key));
+        }
+        return list;
+    }
+
+    private DayStudy readDay(String dateKey) {
+        int minutes = sharedPreferences.getInt("min_" + dateKey, 0);
+        int sessions = sharedPreferences.getInt("ses_" + dateKey, 0);
+        return new DayStudy(dateKey, minutes, sessions);
     }
 }

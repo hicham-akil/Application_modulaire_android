@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ui_background">#0E1120</color>
+    <color name="ui_surface">#171B2D</color>
+    <color name="ui_surface_container_low">#1B2035</color>
+    <color name="ui_surface_container">#20253C</color>
+    <color name="ui_surface_container_high">#272E49</color>
+    <color name="ui_outline">#2D3452</color>
+    <color name="ui_outline_variant">#232944</color>
+
+    <color name="ui_primary">#93A5EE</color>
+    <color name="ui_on_primary">#0F1736</color>
+    <color name="ui_primary_container">#2B3768</color>
+    <color name="ui_on_primary_container">#DCE3FF</color>
+
+    <color name="ui_secondary">#9AA9D6</color>
+    <color name="ui_on_secondary">#121B3A</color>
+    <color name="ui_secondary_container">#252F57</color>
+    <color name="ui_on_secondary_container">#DCE3FF</color>
+
+    <color name="ui_tertiary">#4ADE97</color>
+    <color name="ui_on_tertiary">#042C19</color>
+    <color name="ui_tertiary_container">#14402C</color>
+    <color name="ui_on_tertiary_container">#B9F8D8</color>
+
+    <color name="ui_error">#FF7A7F</color>
+    <color name="ui_on_error">#4A0A0E</color>
+    <color name="ui_error_container">#5B1A1F</color>
+    <color name="ui_on_error_container">#FFDAD9</color>
+
+    <color name="ui_on_surface">#E8EBF8</color>
+    <color name="ui_on_surface_variant">#A3AACB</color>
+
+    <color name="ui_amber">#F2B84B</color>
+    <color name="ui_on_amber">#3A2A00</color>
+    <color name="ui_green">#4ADE97</color>
+
+    <color name="ui_hero_gradient_start">#2B3768</color>
+    <color name="ui_hero_gradient_end">#3E4D93</color>
+    <color name="ui_hero_decor_circle">#1FFFFFFF</color>
+    <color name="ui_hero_track">#3DFFFFFF</color>
+    <color name="ui_on_hero">#FFFFFF</color>
+    <color name="ui_on_hero_muted">#CCFFFFFF</color>
+
+    <color name="ui_promo_card">#1F2333</color>
+    <color name="ui_on_promo_card">#FFFFFF</color>
+    <color name="ui_on_promo_card_muted">#A3AACB</color>
+
+    <color name="ui_activity_level_1">#1F284A</color>
+    <color name="ui_activity_level_2">#2B3768</color>
+    <color name="ui_activity_level_3">#4B5FA6</color>
+    <color name="ui_activity_level_4">#93A5EE</color>
+    <color name="ui_on_activity_high">#0F1736</color>
+</resources>

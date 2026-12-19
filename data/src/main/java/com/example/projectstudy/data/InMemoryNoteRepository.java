@@ -23,6 +23,11 @@ public class InMemoryNoteRepository implements NoteRepository {
     }
 
     @Override
+    public int count() {
+        return notes.size();
+    }
+
+    @Override
     public Note add(String title) {
         if (title == null || title.trim().isEmpty()) {
             throw new IllegalArgumentException("Title cannot be null or blank");
@@ -51,5 +56,34 @@ public class InMemoryNoteRepository implements NoteRepository {
     @Override
     public void delete(long id) {
         notes.removeIf(note -> note.getId() == id);
+    }
+
+    @Override
+    public Note restore(Note note) {
+        if (note == null || note.getId() <= 0) {
+            throw new IllegalArgumentException("Note and positive id are required");
+        }
+        if (note.getTitle() == null || note.getTitle().trim().isEmpty()) {
+            throw new IllegalArgumentException("Title cannot be null or blank");
+        }
+        String trimmedTitle = note.getTitle().trim();
+        long targetId = note.getId();
+        int insertIndex = notes.size();
+        for (int i = 0; i < notes.size(); i++) {
+            long existingId = notes.get(i).getId();
+            if (existingId == targetId) {
+                return null;
+            }
+            if (existingId > targetId) {
+                insertIndex = i;
+                break;
+            }
+        }
+        Note restored = new Note(targetId, trimmedTitle);
+        notes.add(insertIndex, restored);
+        if (targetId >= nextId) {
+            nextId = targetId + 1;
+        }
+        return restored;
     }
 }

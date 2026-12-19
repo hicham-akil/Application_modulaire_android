@@ -16,7 +16,7 @@ import dagger.BindsInstance;
 import dagger.Component;
 
 @Singleton
-@Component(modules = DataModule.class)
+@Component(modules = {DataModule.class, NavigationModule.class})
 public interface AppComponent {
     @Component.Factory
     interface Factory {
@@ -26,6 +26,7 @@ public interface AppComponent {
     void inject(HomeActivity activity);
 
     SettingsRepository settingsRepository();
+    ActivityNavigator activityNavigator();
 
     NotesComponent.Factory notesComponentFactory();
     TasksComponent.Factory tasksComponentFactory();

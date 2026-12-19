@@ -4,10 +4,14 @@ import android.content.Context;
 
 import androidx.room.Room;
 
+import com.example.projectstudy.core.IoExecutor;
 import com.example.projectstudy.core.NoteRepository;
 import com.example.projectstudy.core.SettingsRepository;
 import com.example.projectstudy.core.StudyLogRepository;
 import com.example.projectstudy.core.TaskRepository;
+
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 
 import javax.inject.Singleton;
 
@@ -22,8 +26,18 @@ public abstract class DataModule {
     @Singleton
     public static AppDatabase provideDatabase(Context context) {
         return Room.databaseBuilder(context, AppDatabase.class, "studyhub.db")
-                .allowMainThreadQueries()
                 .build();
+    }
+
+    @Provides
+    @Singleton
+    @IoExecutor
+    public static Executor provideIoExecutor() {
+        return Executors.newSingleThreadExecutor(r -> {
+            Thread thread = new Thread(r, "studyhub-io");
+            thread.setDaemon(true);
+            return thread;
+        });
     }
 
     @Binds

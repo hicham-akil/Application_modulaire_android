@@ -5,16 +5,22 @@ import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.example.projectstudy.core.IoExecutor;
 import com.example.projectstudy.core.SettingsRepository;
 import com.example.projectstudy.core.Task;
 import com.example.projectstudy.core.TaskRepository;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Deque;
 import java.util.List;
+import java.util.concurrent.Executor;
 import javax.inject.Inject;
 
 public class TasksViewModel extends ViewModel {
+
+    private static final int MAX_UNDO_STACK = 20;
 
     public enum FilterMode {
         ALL, TODO, DONE
@@ -22,18 +28,25 @@ public class TasksViewModel extends ViewModel {
 
     private final TaskRepository repository;
     private final SettingsRepository settingsRepository;
+    private final Executor ioExecutor;
     private final MutableLiveData<List<Task>> allTasksLiveData = new MutableLiveData<>();
     private final MutableLiveData<FilterMode> filterLiveData = new MutableLiveData<>(FilterMode.ALL);
     private final MediatorLiveData<List<Task>> filteredTasksLiveData = new MediatorLiveData<>();
     private final MediatorLiveData<String> counterLiveData = new MediatorLiveData<>();
     private final MediatorLiveData<Boolean> hasCompletedLiveData = new MediatorLiveData<>();
+    private final MutableLiveData<Integer> clearedCompletedEventLiveData = new MutableLiveData<>(0);
 
-    private Task lastDeletedTask;
+    // Accessed only on ioExecutor
+    private final Deque<Task> deletedStack = new ArrayDeque<>();
+    private volatile boolean hideDoneTasks;
 
     @Inject
-    public TasksViewModel(TaskRepository repository, SettingsRepository settingsRepository) {
+    public TasksViewModel(TaskRepository repository,
+                          SettingsRepository settingsRepository,
+                          @IoExecutor Executor ioExecutor) {
         this.repository = repository;
         this.settingsRepository = settingsRepository;
+        this.ioExecutor = ioExecutor;
 
         filteredTasksLiveData.addSource(allTasksLiveData, tasks -> updateFilteredTasks());
         filteredTasksLiveData.addSource(filterLiveData, filter -> updateFilteredTasks());
@@ -56,6 +69,14 @@ public class TasksViewModel extends ViewModel {
         return hasCompletedLiveData;
     }
 
+    public LiveData<Integer> getClearedCompletedEvent() {
+        return clearedCompletedEventLiveData;
+    }
+
+    public void clearCompletedEvent() {
+        clearedCompletedEventLiveData.setValue(0);
+    }
+
     public void setFilter(FilterMode filterMode) {
         if (filterMode != null) {
             filterLiveData.setValue(filterMode);
@@ -63,42 +84,49 @@ public class TasksViewModel extends ViewModel {
     }
 
     public boolean add(String title) {
-        try {
-            repository.add(title);
-            refresh();
-            return true;
-        } catch (IllegalArgumentException e) {
+        if (title == null || title.trim().isEmpty()) {
             return false;
         }
+        String trimmed = title.trim();
+        ioExecutor.execute(() -> {
+            repository.add(trimmed);
+            refreshInternal();
+        });
+        return true;
     }
 
     public void toggle(Task task) {
-        repository.setDone(task.getId(), !task.isDone());
-        refresh();
+        ioExecutor.execute(() -> {
+            repository.setDone(task.getId(), !task.isDone());
+            refreshInternal();
+        });
     }
 
     public void delete(long id) {
-        List<Task> currentTasks = repository.getAll();
-        lastDeletedTask = null;
-        for (Task t : currentTasks) {
-            if (t.getId() == id) {
-                lastDeletedTask = t;
-                break;
+        ioExecutor.execute(() -> {
+            List<Task> currentTasks = repository.getAll();
+            for (Task t : currentTasks) {
+                if (t.getId() == id) {
+                    if (deletedStack.size() >= MAX_UNDO_STACK) {
+                        deletedStack.removeLast();
+                    }
+                    deletedStack.push(t);
+                    break;
+                }
             }
-        }
-        repository.delete(id);
-        refresh();
+            repository.delete(id);
+            refreshInternal();
+        });
     }
 
     public void undo() {
-        if (lastDeletedTask != null) {
-            Task added = repository.add(lastDeletedTask.getTitle());
-            if (lastDeletedTask.isDone()) {
-                repository.setDone(added.getId(), true);
+        ioExecutor.execute(() -> {
+            if (!deletedStack.isEmpty()) {
+                Task task = deletedStack.pop();
+                repository.restore(task);
+                refreshInternal();
             }
-            lastDeletedTask = null;
-            refresh();
-        }
+        });
     }
 
     public void reload() {
@@ -106,13 +134,18 @@ public class TasksViewModel extends ViewModel {
     }
 
     private void refresh() {
-        allTasksLiveData.setValue(repository.getAll());
+        ioExecutor.execute(this::refreshInternal);
+    }
+
+    private void refreshInternal() {
+        hideDoneTasks = settingsRepository.isHideDoneTasks();
+        allTasksLiveData.postValue(repository.getAll());
     }
 
     private void updateFilteredTasks() {
         List<Task> tasks = allTasksLiveData.getValue();
         FilterMode filter = filterLiveData.getValue();
-        boolean hideDone = settingsRepository.isHideDoneTasks();
+        boolean hideDone = hideDoneTasks;
         if (tasks == null) {
             filteredTasksLiveData.setValue(Collections.emptyList());
             return;
@@ -168,16 +201,11 @@ public class TasksViewModel extends ViewModel {
         hasCompletedLiveData.setValue(hasDone);
     }
 
-    public int clearCompleted() {
-        List<Task> tasks = repository.getAll();
-        int count = 0;
-        for (Task t : tasks) {
-            if (t.isDone()) {
-                repository.delete(t.getId());
-                count++;
-            }
-        }
-        refresh();
-        return count;
+    public void clearCompleted() {
+        ioExecutor.execute(() -> {
+            int count = repository.deleteCompleted();
+            clearedCompletedEventLiveData.postValue(count);
+            refreshInternal();
+        });
     }
 }

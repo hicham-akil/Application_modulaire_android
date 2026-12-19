@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.StudyHub" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Core Material 3 color roles -->
+        <item name="colorPrimary">@color/ui_primary</item>
+        <item name="colorOnPrimary">@color/ui_on_primary</item>
+        <item name="colorPrimaryContainer">@color/ui_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/ui_on_primary_container</item>
+
+        <item name="colorSecondary">@color/ui_secondary</item>
+        <item name="colorOnSecondary">@color/ui_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/ui_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/ui_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/ui_tertiary</item>
+        <item name="colorOnTertiary">@color/ui_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/ui_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/ui_on_tertiary_container</item>
+
+        <item name="colorError">@color/ui_error</item>
+        <item name="colorOnError">@color/ui_on_error</item>
+        <item name="colorErrorContainer">@color/ui_error_container</item>
+        <item name="colorOnErrorContainer">@color/ui_on_error_container</item>
+
+        <item name="android:colorBackground">@color/ui_background</item>
+        <item name="android:windowBackground">@color/ui_background</item>
+        <item name="colorSurface">@color/ui_surface</item>
+        <item name="colorOnSurface">@color/ui_on_surface</item>
+        <item name="colorSurfaceVariant">@color/ui_surface_container</item>
+        <item name="colorOnSurfaceVariant">@color/ui_on_surface_variant</item>
+
+        <item name="colorSurfaceContainerLowest">@color/ui_surface</item>
+        <item name="colorSurfaceContainerLow">@color/ui_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/ui_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/ui_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/ui_surface_container_high</item>
+
+        <item name="colorOutline">@color/ui_outline</item>
+        <item name="colorOutlineVariant">@color/ui_outline_variant</item>
+
+        <item name="colorControlNormal">@color/ui_on_surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+
+        <!-- Custom StudyHub tokens -->
+        <item name="uiAmber">@color/ui_amber</item>
+        <item name="uiOnAmber">@color/ui_on_amber</item>
+        <item name="uiGreen">@color/ui_green</item>
+        <item name="uiHeroGradientStart">@color/ui_hero_gradient_start</item>
+        <item name="uiHeroGradientEnd">@color/ui_hero_gradient_end</item>
+        <item name="uiHeroDecorCircle">@color/ui_hero_decor_circle</item>
+        <item name="uiHeroTrack">@color/ui_hero_track</item>
+        <item name="uiOnHero">@color/ui_on_hero</item>
+        <item name="uiOnHeroMuted">@color/ui_on_hero_muted</item>
+        <item name="uiPromoCard">@color/ui_promo_card</item>
+        <item name="uiOnPromoCard">@color/ui_on_promo_card</item>
+        <item name="uiOnPromoCardMuted">@color/ui_on_promo_card_muted</item>
+        <item name="uiActivityLevel1">@color/ui_activity_level_1</item>
+        <item name="uiActivityLevel2">@color/ui_activity_level_2</item>
+        <item name="uiActivityLevel3">@color/ui_activity_level_3</item>
+        <item name="uiActivityLevel4">@color/ui_activity_level_4</item>
+        <item name="uiOnActivityHigh">@color/ui_on_activity_high</item>
+        <item name="uiCardStrokeWidth">@dimen/ui_card_stroke_width</item>
+        <item name="uiCardElevation">@dimen/ui_card_elevation</item>
+
+        <!-- Typography -->
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.StudyHub.DisplayCountdown</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.StudyHub.Headline</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.StudyHub.HeroHeadline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.StudyHub.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.StudyHub.TitleMedium</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.StudyHub.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.StudyHub.Body</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.StudyHub.Caption</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.StudyHub.Label</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.StudyHub.Overline</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.StudyHub.Caption</item>
+
+        <!-- Default widget styles -->
+        <item name="materialCardViewStyle">@style/Widget.StudyHub.Card</item>
+        <item name="materialButtonStyle">@style/Widget.StudyHub.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.StudyHub.Button.Outlined</item>
+        <item name="textInputStyle">@style/Widget.StudyHub.TextInputLayout</item>
+        <item name="chipStyle">@style/Widget.StudyHub.Chip</item>
+        <item name="bottomNavigationStyle">@style/Widget.StudyHub.BottomNavigationView</item>
+        <item name="linearProgressIndicatorStyle">@style/Widget.StudyHub.LinearProgressIndicator</item>
+        <item name="circularProgressIndicatorStyle">@style/Widget.StudyHub.CircularProgressIndicator</item>
+        <item name="sliderStyle">@style/Widget.StudyHub.Slider</item>
+        <item name="materialSwitchStyle">@style/Widget.StudyHub.Switch</item>
+        <item name="radioButtonStyle">@style/Widget.StudyHub.RadioButton</item>
+        <item name="snackbarStyle">@style/Widget.StudyHub.Snackbar</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.StudyHub.Dialog</item>
+    </style>
+
+    <!-- Text Appearances -->
+    <style name="TextAppearance.StudyHub.Base" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+    </style>
+
+    <style name="TextAppearance.StudyHub.DisplayCountdown" parent="TextAppearance.StudyHub.Base">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_extrabold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_extrabold</item>
+        <item name="android:textSize">56sp</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="TextAppearance.StudyHub.Headline" parent="TextAppearance.StudyHub.Base">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="TextAppearance.StudyHub.HeroHeadline" parent="TextAppearance.StudyHub.Base">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.StudyHub.TitleLarge" parent="TextAppearance.StudyHub.Base">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.StudyHub.TitleMedium" parent="TextAppearance.StudyHub.Base">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="TextAppearance.StudyHub.BodyLarge" parent="TextAppearance.StudyHub.Base">
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="TextAppearance.StudyHub.Body" parent="TextAppearance.StudyHub.Base">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TextAppearance.StudyHub.Label" parent="TextAppearance.StudyHub.Base">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="TextAppearance.StudyHub.Caption" parent="TextAppearance.StudyHub.Base">
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="TextAppearance.StudyHub.Overline" parent="TextAppearance.StudyHub.Base">
+        <item name="android:fontFamily">@font/plus_jakarta_sans_medium</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- Shapes -->
+    <style name="ShapeAppearance.StudyHub.Card" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/ui_radius_card</item>
+    </style>
+
+    <style name="ShapeAppearance.StudyHub.NoteCard" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/ui_radius_note_card</item>
+        <item name="cornerFamilyTopRight">cut</item>
+        <item name="cornerSizeTopRight">@dimen/ui_fold_size</item>
+    </style>
+
+    <style name="ShapeAppearance.StudyHub.TaskCard" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/ui_radius_note_card</item>
+    </style>
+
+    <style name="ShapeAppearance.StudyHub.Hero" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/ui_radius_hero</item>
+    </style>
+
+    <style name="ShapeAppearance.StudyHub.Input" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/ui_radius_input</item>
+    </style>
+
+    <style name="ShapeAppearance.StudyHub.Pill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Widgets -->
+    <style name="Widget.StudyHub.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+        <item name="cardCornerRadius">@dimen/ui_radius_card</item>
+        <item name="cardElevation">@dimen/ui_card_elevation</item>
+        <item name="strokeWidth">@dimen/ui_card_stroke_width</item>
+        <item name="strokeColor">?attr/colorOutline</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.StudyHub.Card</item>
+    </style>
+
+    <style name="Widget.StudyHub.Card.Note" parent="Widget.StudyHub.Card">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.StudyHub.NoteCard</item>
+    </style>
+
+    <style name="Widget.StudyHub.Card.Task" parent="Widget.StudyHub.Card">
+        <item name="cardCornerRadius">@dimen/ui_radius_note_card</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.StudyHub.TaskCard</item>
+    </style>
+
+    <style name="Widget.StudyHub.Card.Summary" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/colorPrimary</item>
+        <item name="cardCornerRadius">@dimen/ui_radius_card</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="Widget.StudyHub.Card.Promo" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/uiPromoCard</item>
+        <item name="cardCornerRadius">@dimen/ui_radius_card</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="Widget.StudyHub.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/ui_button_min_height</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.StudyHub.Pill</item>
+        <item name="android:textAppearance">@style/TextAppearance.StudyHub.Label</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="Widget.StudyHub.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">@dimen/ui_button_min_height</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.StudyHub.Pill</item>
+        <item name="backgroundTint">?attr/colorPrimaryContainer</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textAppearance">@style/TextAppearance.StudyHub.Label</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="Widget.StudyHub.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/ui_button_min_height</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.StudyHub.Pill</item>
+        <item name="strokeColor">?attr/colorOutline</item>
+        <item name="strokeWidth">@dimen/ui_stroke_thin</item>
+        <item name="android:textAppearance">@style/TextAppearance.StudyHub.Label</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="Widget.StudyHub.Button.OnPrimaryPill" parent="Widget.Material3.Button">
+        <item name="android:minHeight">40dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.StudyHub.Pill</item>
+        <item name="backgroundTint">?attr/uiOnHero</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textAppearance">@style/TextAppearance.StudyHub.Label</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="Widget.StudyHub.IconButton.Outlined" parent="">
+        <item name="android:layout_width">@dimen/ui_icon_button_size</item>
+        <item name="android:layout_height">@dimen/ui_icon_button_size</item>
+        <item name="android:background">@drawable/ui_bg_circle_button_outlined</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:padding">10dp</item>
+        <item name="tint">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Widget.StudyHub.IconButton.CircleFilled" parent="Widget.Material3.Button.IconButton.Filled">
+        <item name="android:minWidth">@dimen/ui_button_min_height</item>
+        <item name="android:minHeight">@dimen/ui_button_min_height</item>
+        <item name="iconSize">@dimen/ui_icon_size</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.StudyHub.Pill</item>
+    </style>
+
+    <style name="Widget.StudyHub.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">?attr/colorSurface</item>
+        <item name="boxStrokeColor">?attr/colorOutline</item>
+        <item name="boxStrokeWidth">@dimen/ui_stroke_thin</item>
+        <item name="boxStrokeWidthFocused">1.5dp</item>
+        <item name="boxCornerRadiusTopStart">@dimen/ui_radius_input</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/ui_radius_input</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/ui_radius_input</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/ui_radius_input</item>
+        <item name="hintTextColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.StudyHub.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/ui_color_chip_bg</item>
+        <item name="android:textColor">@color/ui_color_chip_text</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipMinHeight">38dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.StudyHub.Pill</item>
+        <item name="android:textAppearance">@style/TextAppearance.StudyHub.Label</item>
+    </style>
+
+    <style name="Widget.StudyHub.BottomNavigationView" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">?attr/colorSurface</item>
+        <item name="elevation">@dimen/ui_nav_elevation</item>
+        <item name="itemIconTint">@color/ui_color_nav_item</item>
+        <item name="itemTextColor">@color/ui_color_nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.StudyHub.BottomNavigationView.ActiveIndicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.StudyHub.Caption</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.StudyHub.Caption</item>
+        <item name="android:minHeight">72dp</item>
+    </style>
+
+    <style name="Widget.StudyHub.BottomNavigationView.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">?attr/colorPrimaryContainer</item>
+        <item name="android:width">@dimen/ui_nav_indicator_width</item>
+        <item name="android:height">@dimen/ui_nav_indicator_height</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.StudyHub.Pill</item>
+    </style>
+
+    <style name="Widget.StudyHub.LinearProgressIndicator" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="trackThickness">@dimen/ui_progress_height</item>
+        <item name="trackCornerRadius">@dimen/ui_progress_corner</item>
+        <item name="indicatorColor">?attr/colorPrimary</item>
+        <item name="trackColor">?attr/colorSurfaceContainer</item>
+    </style>
+
+    <style name="Widget.StudyHub.CircularProgressIndicator" parent="Widget.Material3.CircularProgressIndicator">
+        <item name="trackThickness">@dimen/ui_timer_ring_thickness</item>
+        <item name="trackCornerRadius">7dp</item>
+        <item name="indicatorColor">?attr/colorPrimary</item>
+        <item name="trackColor">?attr/colorPrimaryContainer</item>
+    </style>
+
+    <style name="Widget.StudyHub.Slider" parent="Widget.Material3.Slider">
+        <item name="thumbColor">?attr/colorPrimary</item>
+        <item name="trackColorActive">?attr/colorPrimary</item>
+        <item name="trackColorInactive">?attr/colorPrimaryContainer</item>
+    </style>
+
+    <style name="Widget.StudyHub.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch" />
+
+    <style name="Widget.StudyHub.RadioButton" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="android:minHeight">@dimen/ui_touch_target</item>
+        <item name="android:textAppearance">@style/TextAppearance.StudyHub.BodyLarge</item>
+    </style>
+
+    <style name="Widget.StudyHub.Snackbar" parent="Widget.Material3.Snackbar">
+        <item name="backgroundTint">?attr/uiPromoCard</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.StudyHub.Input</item>
+    </style>
+
+    <style name="ThemeOverlay.StudyHub.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">?attr/colorSurface</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.StudyHub.Card</item>
+    </style>
+
+    <style name="Widget.StudyHub.ListRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">72dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">@dimen/ui_space_lg</item>
+        <item name="android:paddingEnd">@dimen/ui_space_lg</item>
+        <item name="android:paddingTop">@dimen/ui_space_md</item>
+        <item name="android:paddingBottom">@dimen/ui_space_md</item>
+    </style>
+</resources>

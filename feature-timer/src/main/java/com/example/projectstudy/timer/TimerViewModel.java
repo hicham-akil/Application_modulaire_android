@@ -1,7 +1,5 @@
 package com.example.projectstudy.timer;
 
-import android.os.CountDownTimer;
-
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
@@ -27,6 +25,7 @@ public class TimerViewModel extends ViewModel {
 
     private final SettingsRepository settingsRepository;
     private final StudyLogRepository studyLogRepository;
+    private final TimerTicker ticker;
 
     private final MutableLiveData<Integer> remainingSecondsLiveData = new MutableLiveData<>();
     private final MutableLiveData<TimerState> stateLiveData = new MutableLiveData<>(TimerState.IDLE);
@@ -34,15 +33,19 @@ public class TimerViewModel extends ViewModel {
     private final MutableLiveData<Integer> completedSessionsLiveData = new MutableLiveData<>(0);
     private final MutableLiveData<FinishEventType> finishEventLiveData = new MutableLiveData<>(FinishEventType.NONE);
 
-    private CountDownTimer countDownTimer;
     private long totalSeconds;
     private long remainingMillis;
     private int currentSessionMinutes;
 
     @Inject
     public TimerViewModel(SettingsRepository settingsRepository, StudyLogRepository studyLogRepository) {
+        this(settingsRepository, studyLogRepository, new CountDownTimerTicker());
+    }
+
+    TimerViewModel(SettingsRepository settingsRepository, StudyLogRepository studyLogRepository, TimerTicker ticker) {
         this.settingsRepository = settingsRepository;
         this.studyLogRepository = studyLogRepository;
+        this.ticker = ticker;
         resetDuration();
     }
 
@@ -58,6 +61,10 @@ public class TimerViewModel extends ViewModel {
 
     public LiveData<Integer> getRemainingSeconds() {
         return remainingSecondsLiveData;
+    }
+
+    public int getTotalSeconds() {
+        return (int) totalSeconds;
     }
 
     public LiveData<TimerState> getState() {
@@ -78,6 +85,13 @@ public class TimerViewModel extends ViewModel {
 
     public void clearFinishEvent() {
         finishEventLiveData.setValue(FinishEventType.NONE);
+    }
+
+    public boolean isSessionInProgress() {
+        TimerMode mode = modeLiveData.getValue();
+        TimerState state = stateLiveData.getValue();
+        return mode == TimerMode.FOCUS
+                && (state == TimerState.RUNNING || state == TimerState.PAUSED);
     }
 
     public void start() {
@@ -104,11 +118,9 @@ public class TimerViewModel extends ViewModel {
 
         stateLiveData.setValue(TimerState.RUNNING);
 
-        if (countDownTimer != null) {
-            countDownTimer.cancel();
-        }
+        ticker.cancel();
 
-        countDownTimer = new CountDownTimer(remainingMillis, 1000) {
+        ticker.start(remainingMillis, new TimerTicker.Listener() {
             @Override
             public void onTick(long millisUntilFinished) {
                 remainingMillis = millisUntilFinished;
@@ -149,30 +161,24 @@ public class TimerViewModel extends ViewModel {
                     remainingSecondsLiveData.setValue((int) totalSeconds);
                 }
             }
-        }.start();
+        });
     }
 
     public void pause() {
         if (stateLiveData.getValue() == TimerState.RUNNING) {
-            if (countDownTimer != null) {
-                countDownTimer.cancel();
-            }
+            ticker.cancel();
             stateLiveData.setValue(TimerState.PAUSED);
         }
     }
 
     public void reset() {
-        if (countDownTimer != null) {
-            countDownTimer.cancel();
-        }
+        ticker.cancel();
         resetDuration();
     }
 
     @Override
     protected void onCleared() {
         super.onCleared();
-        if (countDownTimer != null) {
-            countDownTimer.cancel();
-        }
+        ticker.cancel();
     }
 }

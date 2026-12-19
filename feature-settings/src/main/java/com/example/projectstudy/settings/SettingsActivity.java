@@ -1,5 +1,8 @@
 package com.example.projectstudy.settings;
 
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.RadioGroup;
@@ -29,6 +32,7 @@ public class SettingsActivity extends AppCompatActivity {
     Provider<SettingsViewModel> viewModelProvider;
 
     private SettingsViewModel viewModel;
+    private boolean isUpdatingThemeSwitches;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,11 +47,6 @@ public class SettingsActivity extends AppCompatActivity {
                 v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
                 return insets;
             });
-        }
-
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle(R.string.settings_title);
         }
 
         SettingsComponentProvider provider = (SettingsComponentProvider) getApplicationContext();
@@ -67,7 +66,13 @@ public class SettingsActivity extends AppCompatActivity {
 
         viewModel = new ViewModelProvider(this, factory).get(SettingsViewModel.class);
 
-        RadioGroup radioGroupTheme = findViewById(R.id.radio_group_theme);
+        View buttonBack = findViewById(R.id.button_back);
+        if (buttonBack != null) {
+            buttonBack.setOnClickListener(v -> finish());
+        }
+
+        MaterialSwitch switchDarkMode = findViewById(R.id.switch_dark_mode);
+        MaterialSwitch switchFollowSystem = findViewById(R.id.switch_follow_system);
         RadioGroup radioGroupSort = findViewById(R.id.radio_group_sort);
         MaterialSwitch switchHideDone = findViewById(R.id.switch_hide_done);
         Slider sliderSessionMinutes = findViewById(R.id.slider_session_minutes);
@@ -76,16 +81,16 @@ public class SettingsActivity extends AppCompatActivity {
         TextView textDailyGoalValue = findViewById(R.id.text_daily_goal_value);
         Slider sliderBreakMinutes = findViewById(R.id.slider_break_minutes);
         TextView textBreakDurationValue = findViewById(R.id.text_break_duration_value);
+        TextView textAppVersion = findViewById(R.id.text_app_version);
 
-        // Initialize theme UI
+        // Initialize theme switches BEFORE attaching listeners
         ThemeMode currentTheme = viewModel.getThemeMode();
-        if (currentTheme == ThemeMode.LIGHT) {
-            radioGroupTheme.check(R.id.radio_theme_light);
-        } else if (currentTheme == ThemeMode.DARK) {
-            radioGroupTheme.check(R.id.radio_theme_dark);
-        } else {
-            radioGroupTheme.check(R.id.radio_theme_system);
-        }
+        boolean followSystem = (currentTheme == ThemeMode.SYSTEM);
+        boolean isSystemNight = isSystemNightActive();
+        boolean isDarkEffective = (currentTheme == ThemeMode.DARK) || (followSystem && isSystemNight);
+        switchFollowSystem.setChecked(followSystem);
+        switchDarkMode.setChecked(isDarkEffective);
+        switchDarkMode.setEnabled(!followSystem);
 
         // Initialize sort UI
         NoteSort currentSort = viewModel.getNoteSort();
@@ -117,18 +122,41 @@ public class SettingsActivity extends AppCompatActivity {
         sliderBreakMinutes.setValue(validBreak);
         textBreakDurationValue.setText(getString(R.string.break_duration_value, (int) validBreak));
 
+        // Version footer
+        if (textAppVersion != null) {
+            textAppVersion.setText(getString(R.string.settings_version_format, resolveVersionName()));
+        }
+
         // Listeners for immediate saving
-        radioGroupTheme.setOnCheckedChangeListener((group, checkedId) -> {
-            ThemeMode mode;
-            if (checkedId == R.id.radio_theme_light) {
-                mode = ThemeMode.LIGHT;
-            } else if (checkedId == R.id.radio_theme_dark) {
-                mode = ThemeMode.DARK;
-            } else {
-                mode = ThemeMode.SYSTEM;
+        switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isUpdatingThemeSwitches) {
+                return;
             }
+            ThemeMode mode = isChecked ? ThemeMode.DARK : ThemeMode.LIGHT;
             viewModel.setThemeMode(mode);
             applyThemeMode(mode);
+        });
+
+        switchFollowSystem.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isUpdatingThemeSwitches) {
+                return;
+            }
+            isUpdatingThemeSwitches = true;
+            try {
+                if (isChecked) {
+                    viewModel.setThemeMode(ThemeMode.SYSTEM);
+                    switchDarkMode.setEnabled(false);
+                    switchDarkMode.setChecked(isSystemNightActive());
+                    applyThemeMode(ThemeMode.SYSTEM);
+                } else {
+                    ThemeMode mode = switchDarkMode.isChecked() ? ThemeMode.DARK : ThemeMode.LIGHT;
+                    viewModel.setThemeMode(mode);
+                    switchDarkMode.setEnabled(true);
+                    applyThemeMode(mode);
+                }
+            } finally {
+                isUpdatingThemeSwitches = false;
+            }
         });
 
         radioGroupSort.setOnCheckedChangeListener((group, checkedId) -> {
@@ -162,6 +190,23 @@ public class SettingsActivity extends AppCompatActivity {
             viewModel.setBreakMinutes(minutes);
             textBreakDurationValue.setText(getString(R.string.break_duration_value, minutes));
         });
+    }
+
+    private boolean isSystemNightActive() {
+        return (getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    private String resolveVersionName() {
+        try {
+            PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            if (info.versionName != null && !info.versionName.isEmpty()) {
+                return info.versionName;
+            }
+        } catch (PackageManager.NameNotFoundException ignored) {
+            // Fall through to default version string
+        }
+        return getString(R.string.settings_version_unknown);
     }
 
     private void applyThemeMode(ThemeMode mode) {

@@ -77,6 +77,7 @@ public class TasksAdapter extends RecyclerView.Adapter<TasksAdapter.TaskViewHold
 
             checkBox.setOnCheckedChangeListener(null);
             checkBox.setChecked(task.isDone());
+            checkBox.setContentDescription(task.getTitle());
             checkBox.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onToggle(task);

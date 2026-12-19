@@ -8,6 +8,7 @@ import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 
 public class InMemoryNoteRepositoryTest {
@@ -95,5 +96,45 @@ public class InMemoryNoteRepositoryTest {
 
         List<Note> list2 = repository.getAll();
         assertEquals(1, list2.size());
+    }
+
+    @Test
+    public void testCount() {
+        assertEquals(0, repository.count());
+        Note n1 = repository.add("Note 1");
+        assertEquals(1, repository.count());
+        repository.add("Note 2");
+        assertEquals(2, repository.count());
+        repository.delete(n1.getId());
+        assertEquals(1, repository.count());
+    }
+
+    @Test
+    public void testRestoreKeepsIdOrderAndNextId() {
+        Note n1 = repository.add("First");
+        Note n2 = repository.add("Second");
+        Note n3 = repository.add("Third");
+
+        repository.delete(n2.getId());
+        assertEquals(2, repository.count());
+
+        Note restored = repository.restore(n2);
+        assertEquals(n2, restored);
+
+        List<Note> all = repository.getAll();
+        assertEquals(3, all.size());
+        assertEquals(n1, all.get(0));
+        assertEquals(n2, all.get(1));
+        assertEquals(n3, all.get(2));
+
+        // Duplicate id is ignored
+        assertNull(repository.restore(new Note(n2.getId(), "Other")));
+        assertEquals("Second", repository.getAll().get(1).getTitle());
+
+        // Restoring higher id advances nextId
+        Note high = repository.restore(new Note(10L, "High"));
+        assertNotNull(high);
+        Note next = repository.add("Next");
+        assertEquals(11L, next.getId());
     }
 }

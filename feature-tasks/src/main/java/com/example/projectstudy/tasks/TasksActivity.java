@@ -18,8 +18,12 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.projectstudy.core.Destination;
+import com.example.projectstudy.core.Navigator;
 import com.example.projectstudy.core.Task;
+import com.example.projectstudy.ui.BottomNavBinder;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 
 import javax.inject.Inject;
@@ -29,6 +33,9 @@ public class TasksActivity extends AppCompatActivity {
 
     @Inject
     Provider<TasksViewModel> viewModelProvider;
+
+    @Inject
+    Navigator navigator;
 
     private TasksViewModel viewModel;
     private TasksAdapter adapter;
@@ -43,18 +50,20 @@ public class TasksActivity extends AppCompatActivity {
         if (mainView != null) {
             ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {
                 Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                v.setPadding(
+                        getResources().getDimensionPixelSize(com.example.projectstudy.ui.R.dimen.ui_screen_padding) + systemBars.left,
+                        getResources().getDimensionPixelSize(com.example.projectstudy.ui.R.dimen.ui_space_lg) + systemBars.top,
+                        getResources().getDimensionPixelSize(com.example.projectstudy.ui.R.dimen.ui_screen_padding) + systemBars.right,
+                        0
+                );
                 return insets;
             });
         }
 
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle(R.string.tasks_title);
-        }
-
         TasksComponentProvider provider = (TasksComponentProvider) getApplicationContext();
         provider.tasksComponentFactory().create().inject(this);
+
+        BottomNavBinder.bind(this, Destination.TASKS, navigator);
 
         ViewModelProvider.Factory factory = new ViewModelProvider.Factory() {
             @NonNull
@@ -74,9 +83,9 @@ public class TasksActivity extends AppCompatActivity {
         Button buttonClearCompleted = findViewById(R.id.button_clear_completed);
         ChipGroup chipGroupFilter = findViewById(R.id.chip_group_filter);
         EditText editTaskTitle = findViewById(R.id.edit_task_title);
-        Button buttonAdd = findViewById(R.id.button_add_task);
+        View buttonAdd = findViewById(R.id.button_add_task);
         RecyclerView recyclerTasks = findViewById(R.id.recycler_tasks);
-        TextView textEmptyTasks = findViewById(R.id.text_empty_tasks);
+        View emptyState = findViewById(R.id.text_empty_tasks);
 
         if (chipGroupFilter != null) {
             chipGroupFilter.setOnCheckedStateChangeListener((group, checkedIds) -> {
@@ -113,10 +122,10 @@ public class TasksActivity extends AppCompatActivity {
         viewModel.getTasks().observe(this, tasks -> {
             adapter.setTasks(tasks);
             if (tasks == null || tasks.isEmpty()) {
-                if (textEmptyTasks != null) textEmptyTasks.setVisibility(View.VISIBLE);
+                if (emptyState != null) emptyState.setVisibility(View.VISIBLE);
                 recyclerTasks.setVisibility(View.GONE);
             } else {
-                if (textEmptyTasks != null) textEmptyTasks.setVisibility(View.GONE);
+                if (emptyState != null) emptyState.setVisibility(View.GONE);
                 recyclerTasks.setVisibility(View.VISIBLE);
             }
         });
@@ -133,14 +142,17 @@ public class TasksActivity extends AppCompatActivity {
             }
         });
 
+        viewModel.getClearedCompletedEvent().observe(this, count -> {
+            if (count == null || count <= 0) return;
+            if (mainView != null) {
+                Snackbar.make(mainView, getString(R.string.snackbar_tasks_cleared, count), Snackbar.LENGTH_LONG)
+                        .show();
+            }
+            viewModel.clearCompletedEvent();
+        });
+
         if (buttonClearCompleted != null) {
-            buttonClearCompleted.setOnClickListener(v -> {
-                int count = viewModel.clearCompleted();
-                if (mainView != null && count > 0) {
-                    Snackbar.make(mainView, getString(R.string.snackbar_tasks_cleared, count), Snackbar.LENGTH_LONG)
-                            .show();
-                }
-            });
+            buttonClearCompleted.setOnClickListener(v -> showClearCompletedDialog());
         }
 
         buttonAdd.setOnClickListener(v -> {
@@ -152,6 +164,15 @@ public class TasksActivity extends AppCompatActivity {
                 Toast.makeText(TasksActivity.this, R.string.error_invalid_task, Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void showClearCompletedDialog() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_clear_completed_title)
+                .setMessage(R.string.dialog_clear_completed_message)
+                .setPositiveButton(R.string.dialog_confirm_delete, (dialog, which) -> viewModel.clearCompleted())
+                .setNegativeButton(R.string.dialog_cancel, null)
+                .show();
     }
 
     @Override

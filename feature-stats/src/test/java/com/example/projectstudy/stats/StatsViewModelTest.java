@@ -86,4 +86,48 @@ public class StatsViewModelTest {
         assertEquals(0, summary.getTotal7DaysSessions());
         assertNull(summary.getBestDay());
     }
+
+    @Test
+    public void testLoadMonthReturnsAllDaysInMonthAscending() {
+        fakeStudyLogRepository.putDay(new DayStudy("2024-02-01", 25, 1));
+        fakeStudyLogRepository.putDay(new DayStudy("2024-02-29", 60, 2));
+
+        List<DayStudy> feb2024 = viewModel.loadMonth(2024, 2);
+
+        assertEquals(29, feb2024.size());
+        assertEquals("2024-02-01", feb2024.get(0).getDateKey());
+        assertEquals(25, feb2024.get(0).getMinutes());
+        assertEquals("2024-02-29", feb2024.get(28).getDateKey());
+        assertEquals(60, feb2024.get(28).getMinutes());
+    }
+
+    @Test
+    public void testLoadDayReturnsStoredOrZero() {
+        fakeStudyLogRepository.putDay(new DayStudy("2026-03-15", 45, 2));
+
+        DayStudy found = viewModel.loadDay("2026-03-15");
+        assertEquals(45, found.getMinutes());
+        assertEquals(2, found.getSessions());
+
+        DayStudy empty = viewModel.loadDay("2026-03-16");
+        assertEquals(0, empty.getMinutes());
+        assertEquals(0, empty.getSessions());
+    }
+
+    @Test
+    public void testSelectedDateAndDisplayedMonthRetention() {
+        viewModel.setSelectedDateKey("2026-02-14");
+        viewModel.setDisplayedMonth(2026, 2);
+
+        assertEquals("2026-02-14", viewModel.getSelectedDateKey());
+        assertEquals(2026, viewModel.getDisplayedYear());
+        assertEquals(2, viewModel.getDisplayedMonth());
+
+        // Invalid values are ignored
+        viewModel.setSelectedDateKey("invalid");
+        viewModel.setDisplayedMonth(2026, 13);
+        assertEquals("2026-02-14", viewModel.getSelectedDateKey());
+        assertEquals(2026, viewModel.getDisplayedYear());
+        assertEquals(2, viewModel.getDisplayedMonth());
+    }
 }

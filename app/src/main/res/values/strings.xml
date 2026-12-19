@@ -1,21 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">projectstudy</string>
-    <string name="app_title">StudyHub</string>
-    <string name="home_subtitle">Gérez vos notes et vos tâches au même endroit</string>
+    <string name="app_name">StudyHub</string>
+    <string name="home_avatar_initials">SH</string>
+    <string name="home_greeting_caption">Bonjour 👋</string>
+    <string name="home_greeting_title">Prêt à étudier ?</string>
+    <string name="cd_open_settings">Ouvrir les paramètres</string>
+
+    <string name="home_hero_pill">Objectif du jour</string>
+    <string name="text_today_study_format">%1$d / %2$d min</string>
+
+    <string name="home_section_week">Cette semaine</string>
+    <string name="home_section_see_all">Voir tout</string>
+
+    <string name="home_promo_title">Prêt pour une session ?</string>
+    <string name="home_promo_duration">%d min</string>
+    <string name="home_promo_subtitle">de concentration sans distraction</string>
+    <string name="home_promo_start">Démarrer</string>
+
+    <string name="home_section_spaces">Mes espaces</string>
     <string name="btn_notes">Notes</string>
     <string name="desc_notes">Consultez et ajoutez vos notes de cours</string>
     <string name="btn_tasks">Tâches</string>
     <string name="desc_tasks">Organisez et suivez vos tâches quotidiennes</string>
+    <string name="btn_stats">Statistiques</string>
+    <string name="desc_stats">Visualisez vos temps d\'étude et statistiques</string>
+
     <string name="count_note_single">%d note</string>
     <string name="count_notes_plural">%d notes</string>
     <string name="count_task_single">%d tâche à faire</string>
     <string name="count_tasks_plural">%d tâches à faire</string>
-    <string name="btn_settings">Paramètres</string>
-    <string name="desc_settings">Préférences et configuration</string>
-    <string name="btn_timer">Minuteur</string>
-    <string name="desc_timer">Restez concentré avec le minuteur Pomodoro</string>
-    <string name="btn_stats">Statistiques</string>
-    <string name="desc_stats">Visualisez vos temps d\'étude et statistiques</string>
-    <string name="text_today_study_format">Aujourd\'hui : %1$d / %2$d min</string>
 </resources>

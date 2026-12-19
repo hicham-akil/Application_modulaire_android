@@ -1,0 +1,62 @@
+package com.example.projectstudy.timer;
+
+import com.example.projectstudy.core.NoteSort;
+import com.example.projectstudy.core.SettingsRepository;
+import com.example.projectstudy.core.ThemeMode;
+
+class FakeSettingsRepository implements SettingsRepository {
+    private int sessionMinutes = 25;
+    private int breakMinutes = 5;
+
+    @Override
+    public NoteSort getNoteSort() {
+        return NoteSort.NEWEST;
+    }
+
+    @Override
+    public void setNoteSort(NoteSort sort) {}
+
+    @Override
+    public boolean isHideDoneTasks() {
+        return false;
+    }
+
+    @Override
+    public void setHideDoneTasks(boolean hide) {}
+
+    @Override
+    public int getSessionMinutes() {
+        return sessionMinutes;
+    }
+
+    @Override
+    public void setSessionMinutes(int minutes) {
+        this.sessionMinutes = minutes;
+    }
+
+    @Override
+    public ThemeMode getThemeMode() {
+        return ThemeMode.SYSTEM;
+    }
+
+    @Override
+    public void setThemeMode(ThemeMode mode) {}
+
+    @Override
+    public int getDailyGoalMinutes() {
+        return 60;
+    }
+
+    @Override
+    public void setDailyGoalMinutes(int minutes) {}
+
+    @Override
+    public int getBreakMinutes() {
+        return breakMinutes;
+    }
+
+    @Override
+    public void setBreakMinutes(int minutes) {
+        this.breakMinutes = minutes;
+    }
+}

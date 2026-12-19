@@ -29,6 +29,11 @@ public class RoomTaskRepository implements TaskRepository {
     }
 
     @Override
+    public int countPending() {
+        return database.taskDao().countPending();
+    }
+
+    @Override
     public Task add(String title) {
         if (title == null || title.trim().isEmpty()) {
             throw new IllegalArgumentException("Title cannot be null or blank");
@@ -47,5 +52,25 @@ public class RoomTaskRepository implements TaskRepository {
     @Override
     public void delete(long id) {
         database.taskDao().delete(id);
+    }
+
+    @Override
+    public Task restore(Task task) {
+        if (task == null || task.getId() <= 0) {
+            throw new IllegalArgumentException("Task and positive id are required");
+        }
+        if (task.getTitle() == null || task.getTitle().trim().isEmpty()) {
+            throw new IllegalArgumentException("Title cannot be null or blank");
+        }
+        String trimmedTitle = task.getTitle().trim();
+        TaskEntity entity = new TaskEntity(trimmedTitle, task.isDone());
+        entity.id = task.getId();
+        long rowId = database.taskDao().insertIgnore(entity);
+        return rowId == -1L ? null : new Task(rowId, trimmedTitle, task.isDone());
+    }
+
+    @Override
+    public int deleteCompleted() {
+        return database.taskDao().deleteCompleted();
     }
 }

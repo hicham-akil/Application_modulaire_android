@@ -1,44 +1,53 @@
 package com.example.projectstudy;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelProvider;
 
-import com.example.projectstudy.core.NoteRepository;
+import com.example.projectstudy.core.DayStudy;
+import com.example.projectstudy.core.Destination;
+import com.example.projectstudy.core.Navigator;
 import com.example.projectstudy.core.SettingsRepository;
+import com.example.projectstudy.core.StudyDates;
 import com.example.projectstudy.core.StudyLogRepository;
-import com.example.projectstudy.core.Task;
-import com.example.projectstudy.core.TaskRepository;
-import com.example.projectstudy.notes.NotesActivity;
-import com.example.projectstudy.settings.SettingsActivity;
-import com.example.projectstudy.stats.StatsActivity;
-import com.example.projectstudy.tasks.TasksActivity;
-import com.example.projectstudy.timer.TimerActivity;
+import com.example.projectstudy.ui.BottomNavBinder;
+import com.example.projectstudy.ui.DayDetailBinder;
+import com.example.projectstudy.ui.StudyCalendarView;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import java.util.List;
+import java.util.Locale;
+
 import javax.inject.Inject;
+import javax.inject.Provider;
 
 public class HomeActivity extends AppCompatActivity {
 
     @Inject
-    NoteRepository noteRepository;
-
-    @Inject
-    TaskRepository taskRepository;
+    Provider<HomeViewModel> viewModelProvider;
 
     @Inject
     StudyLogRepository studyLogRepository;
 
     @Inject
     SettingsRepository settingsRepository;
+
+    @Inject
+    Navigator navigator;
+
+    private HomeViewModel viewModel;
+    private StudyCalendarView calendarWeek;
+    private View weekDayDetail;
+    private String lastTodayKey;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,9 +61,54 @@ public class HomeActivity extends AppCompatActivity {
         if (mainView != null) {
             ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {
                 Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
                 return insets;
             });
+        }
+
+        BottomNavBinder.bind(this, Destination.HOME, navigator);
+
+        ViewModelProvider.Factory factory = new ViewModelProvider.Factory() {
+            @NonNull
+            @Override
+            @SuppressWarnings("unchecked")
+            public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
+                if (modelClass.isAssignableFrom(HomeViewModel.class)) {
+                    return (T) viewModelProvider.get();
+                }
+                throw new IllegalArgumentException("Unknown ViewModel class: " + modelClass.getName());
+            }
+        };
+
+        viewModel = new ViewModelProvider(this, factory).get(HomeViewModel.class);
+
+        TextView textNotesCount = findViewById(R.id.text_notes_count);
+        TextView textTasksCount = findViewById(R.id.text_tasks_count);
+
+        viewModel.getNoteCount().observe(this, noteCount -> {
+            if (textNotesCount != null && noteCount != null) {
+                String notesText = noteCount == 1
+                        ? getString(R.string.count_note_single, noteCount)
+                        : getString(R.string.count_notes_plural, noteCount);
+                textNotesCount.setText(notesText);
+            }
+        });
+
+        viewModel.getPendingTaskCount().observe(this, todoCount -> {
+            if (textTasksCount != null && todoCount != null) {
+                String tasksText = todoCount == 1
+                        ? getString(R.string.count_task_single, todoCount)
+                        : getString(R.string.count_tasks_plural, todoCount);
+                textTasksCount.setText(tasksText);
+            }
+        });
+
+        calendarWeek = findViewById(R.id.calendar_week);
+        weekDayDetail = findViewById(R.id.week_day_detail);
+        lastTodayKey = StudyDates.todayKey();
+        if (calendarWeek != null) {
+            calendarWeek.setMode(StudyCalendarView.Mode.WEEK);
+            calendarWeek.setOnDateSelectedListener(this::updateDayDetail);
         }
 
         View buttonNotes = findViewById(R.id.button_notes);
@@ -62,78 +116,37 @@ public class HomeActivity extends AppCompatActivity {
         View buttonSettings = findViewById(R.id.button_settings);
         View buttonTimer = findViewById(R.id.button_timer);
         View buttonStats = findViewById(R.id.button_stats);
+        View linkSeeAllStats = findViewById(R.id.link_see_all_stats);
 
         if (buttonNotes != null) {
-            buttonNotes.setOnClickListener(v -> {
-                Intent intent = new Intent(this, NotesActivity.class);
-                startActivity(intent);
-            });
+            buttonNotes.setOnClickListener(v -> navigator.navigate(Destination.NOTES));
         }
-
         if (buttonTasks != null) {
-            buttonTasks.setOnClickListener(v -> {
-                Intent intent = new Intent(this, TasksActivity.class);
-                startActivity(intent);
-            });
+            buttonTasks.setOnClickListener(v -> navigator.navigate(Destination.TASKS));
         }
-
         if (buttonSettings != null) {
-            buttonSettings.setOnClickListener(v -> {
-                Intent intent = new Intent(this, SettingsActivity.class);
-                startActivity(intent);
-            });
+            buttonSettings.setOnClickListener(v -> navigator.navigate(Destination.SETTINGS));
         }
-
         if (buttonTimer != null) {
-            buttonTimer.setOnClickListener(v -> {
-                Intent intent = new Intent(this, TimerActivity.class);
-                startActivity(intent);
-            });
+            buttonTimer.setOnClickListener(v -> navigator.navigate(Destination.TIMER));
         }
-
         if (buttonStats != null) {
-            buttonStats.setOnClickListener(v -> {
-                Intent intent = new Intent(this, StatsActivity.class);
-                startActivity(intent);
-            });
+            buttonStats.setOnClickListener(v -> navigator.navigate(Destination.STATS));
+        }
+        if (linkSeeAllStats != null) {
+            linkSeeAllStats.setOnClickListener(v -> navigator.navigate(Destination.STATS));
         }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        updateCounts();
-        updateStudyProgress();
-    }
-
-    private void updateCounts() {
-        if (noteRepository != null && taskRepository != null) {
-            int noteCount = noteRepository.getAll().size();
-            List<Task> tasks = taskRepository.getAll();
-            int todoCount = 0;
-            for (Task task : tasks) {
-                if (!task.isDone()) {
-                    todoCount++;
-                }
-            }
-
-            TextView textNotesCount = findViewById(R.id.text_notes_count);
-            TextView textTasksCount = findViewById(R.id.text_tasks_count);
-
-            if (textNotesCount != null) {
-                String notesText = noteCount == 1
-                        ? getString(R.string.count_note_single, noteCount)
-                        : getString(R.string.count_notes_plural, noteCount);
-                textNotesCount.setText(notesText);
-            }
-
-            if (textTasksCount != null) {
-                String tasksText = todoCount == 1
-                        ? getString(R.string.count_task_single, todoCount)
-                        : getString(R.string.count_tasks_plural, todoCount);
-                textTasksCount.setText(tasksText);
-            }
+        if (viewModel != null) {
+            viewModel.refresh();
         }
+        updateStudyProgress();
+        updatePromoDuration();
+        updateWeekCalendar();
     }
 
     private void updateStudyProgress() {
@@ -155,5 +168,36 @@ public class HomeActivity extends AppCompatActivity {
                 progressTodayStudy.setProgress(progress);
             }
         }
+    }
+
+    private void updatePromoDuration() {
+        TextView textPromoDuration = findViewById(R.id.text_promo_duration);
+        if (textPromoDuration != null && settingsRepository != null) {
+            textPromoDuration.setText(getString(R.string.home_promo_duration, settingsRepository.getSessionMinutes()));
+        }
+    }
+
+    private void updateWeekCalendar() {
+        if (studyLogRepository == null || settingsRepository == null || calendarWeek == null) {
+            return;
+        }
+        String todayKey = StudyDates.todayKey();
+        if (lastTodayKey == null || !lastTodayKey.equals(todayKey)) {
+            lastTodayKey = todayKey;
+            calendarWeek.setSelectedDateKey(todayKey);
+        }
+        String weekStart = StudyDates.weekStartKey(todayKey, Locale.getDefault());
+        List<DayStudy> weekDays = studyLogRepository.getRange(weekStart, 7);
+        int goal = settingsRepository.getDailyGoalMinutes();
+        calendarWeek.setData(weekDays, goal);
+        updateDayDetail(calendarWeek.getSelectedDateKey());
+    }
+
+    private void updateDayDetail(String dateKey) {
+        if (studyLogRepository == null || settingsRepository == null || weekDayDetail == null) {
+            return;
+        }
+        DayStudy day = studyLogRepository.getDay(dateKey);
+        DayDetailBinder.bind(weekDayDetail, day, settingsRepository.getDailyGoalMinutes());
     }
 }

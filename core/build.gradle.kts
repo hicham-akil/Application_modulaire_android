@@ -9,4 +9,5 @@ java {
 
 dependencies {
     api(libs.dagger)
+    testImplementation(libs.junit)
 }

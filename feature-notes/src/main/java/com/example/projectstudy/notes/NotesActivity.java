@@ -6,7 +6,6 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -19,10 +18,13 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.projectstudy.core.Destination;
+import com.example.projectstudy.core.Navigator;
 import com.example.projectstudy.core.Note;
+import com.example.projectstudy.ui.BottomNavBinder;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
@@ -34,6 +36,9 @@ public class NotesActivity extends AppCompatActivity {
 
     @Inject
     Provider<NotesViewModel> viewModelProvider;
+
+    @Inject
+    Navigator navigator;
 
     private NotesViewModel viewModel;
     private NotesAdapter adapter;
@@ -48,18 +53,20 @@ public class NotesActivity extends AppCompatActivity {
         if (mainView != null) {
             ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {
                 Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                v.setPadding(
+                        getResources().getDimensionPixelSize(com.example.projectstudy.ui.R.dimen.ui_screen_padding) + systemBars.left,
+                        getResources().getDimensionPixelSize(com.example.projectstudy.ui.R.dimen.ui_space_lg) + systemBars.top,
+                        getResources().getDimensionPixelSize(com.example.projectstudy.ui.R.dimen.ui_screen_padding) + systemBars.right,
+                        0
+                );
                 return insets;
             });
         }
 
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle(R.string.notes_title);
-        }
-
         NotesComponentProvider provider = (NotesComponentProvider) getApplicationContext();
         provider.notesComponentFactory().create().inject(this);
+
+        BottomNavBinder.bind(this, Destination.NOTES, navigator);
 
         ViewModelProvider.Factory factory = new ViewModelProvider.Factory() {
             @NonNull
@@ -77,10 +84,11 @@ public class NotesActivity extends AppCompatActivity {
 
         EditText editSearchNote = findViewById(R.id.edit_search_note);
         EditText editNoteTitle = findViewById(R.id.edit_note_title);
-        Button buttonAdd = findViewById(R.id.button_add);
-        Button buttonShare = findViewById(R.id.button_share);
+        View buttonAdd = findViewById(R.id.button_add);
+        View buttonShare = findViewById(R.id.button_share);
         RecyclerView recyclerNotes = findViewById(R.id.recycler_notes);
-        TextView textEmptyNotes = findViewById(R.id.text_empty_notes);
+        View emptyState = findViewById(R.id.text_empty_notes);
+        TextView textNotesSummary = findViewById(R.id.text_notes_summary);
 
         if (editSearchNote != null) {
             editSearchNote.addTextChangedListener(new TextWatcher() {
@@ -108,16 +116,22 @@ public class NotesActivity extends AppCompatActivity {
                     }
                 }
         );
-        recyclerNotes.setLayoutManager(new LinearLayoutManager(this));
+        recyclerNotes.setLayoutManager(new GridLayoutManager(this, 2));
         recyclerNotes.setAdapter(adapter);
 
         viewModel.getNotes().observe(this, notes -> {
             adapter.setNotes(notes);
-            if (notes == null || notes.isEmpty()) {
-                if (textEmptyNotes != null) textEmptyNotes.setVisibility(View.VISIBLE);
+            int count = notes != null ? notes.size() : 0;
+            if (textNotesSummary != null) {
+                textNotesSummary.setText(count == 1
+                        ? getString(R.string.notes_summary_single, count)
+                        : getString(R.string.notes_summary_plural, count));
+            }
+            if (count == 0) {
+                if (emptyState != null) emptyState.setVisibility(View.VISIBLE);
                 recyclerNotes.setVisibility(View.GONE);
             } else {
-                if (textEmptyNotes != null) textEmptyNotes.setVisibility(View.GONE);
+                if (emptyState != null) emptyState.setVisibility(View.GONE);
                 recyclerNotes.setVisibility(View.VISIBLE);
             }
         });
