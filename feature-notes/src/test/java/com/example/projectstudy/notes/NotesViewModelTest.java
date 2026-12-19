@@ -11,6 +11,7 @@ import org.junit.Rule;
 import org.junit.Test;
 
 import java.util.List;
+import java.util.Locale;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -112,5 +113,26 @@ public class NotesViewModelTest {
 
         assertEquals(0, fakeNoteRepository.getCallCount());
         assertEquals("My Notes\n- Alpha\n- Beta\n- Gamma", shareText);
+    }
+
+    @Test
+    public void setQueryFiltersCaseInsensitivelyWithLocaleAndResetsOnBlank() {
+        Locale previous = Locale.getDefault();
+        try {
+            Locale.setDefault(Locale.FRANCE);
+            viewModel.add("Mathématiques");
+            viewModel.add("Histoire");
+            viewModel.add("Physique");
+
+            viewModel.setQuery("MATH");
+            List<Note> filtered = viewModel.getNotes().getValue();
+            assertEquals(1, filtered.size());
+            assertEquals("Mathématiques", filtered.get(0).getTitle());
+
+            viewModel.setQuery("   ");
+            assertEquals(3, viewModel.getNotes().getValue().size());
+        } finally {
+            Locale.setDefault(previous);
+        }
     }
 }

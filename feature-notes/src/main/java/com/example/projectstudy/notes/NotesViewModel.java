@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.Executor;
 import javax.inject.Inject;
 
@@ -162,10 +163,10 @@ public class NotesViewModel extends ViewModel {
         if (query == null || query.trim().isEmpty()) {
             filteredNotesLiveData.setValue(notes);
         } else {
-            String lowerQuery = query.trim().toLowerCase();
+            String lowerQuery = query.trim().toLowerCase(Locale.getDefault());
             List<Note> filtered = new ArrayList<>();
             for (Note note : notes) {
-                if (note.getTitle() != null && note.getTitle().toLowerCase().contains(lowerQuery)) {
+                if (note.getTitle() != null && note.getTitle().toLowerCase(Locale.getDefault()).contains(lowerQuery)) {
                     filtered.add(note);
                 }
             }
