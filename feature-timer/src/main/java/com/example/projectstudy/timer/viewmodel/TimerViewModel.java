@@ -1,4 +1,4 @@
-package com.example.projectstudy.timer;
+package com.example.projectstudy.timer.viewmodel;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;

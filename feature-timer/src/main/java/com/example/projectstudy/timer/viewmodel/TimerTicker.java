@@ -1,6 +1,6 @@
-package com.example.projectstudy.timer;
+package com.example.projectstudy.timer.viewmodel;
 
-interface TimerTicker {
+public interface TimerTicker {
     interface Listener {
         void onTick(long millisUntilFinished);
         void onFinish();

@@ -3,7 +3,7 @@
 
     <application>
         <activity
-            android:name=".TimerActivity"
+            android:name=".ui.TimerActivity"
             android:exported="false" />
     </application>
 

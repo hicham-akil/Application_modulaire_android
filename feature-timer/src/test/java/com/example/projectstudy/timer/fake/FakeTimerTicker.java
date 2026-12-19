@@ -1,6 +1,8 @@
-package com.example.projectstudy.timer;
+package com.example.projectstudy.timer.fake;
 
-class FakeTimerTicker implements TimerTicker {
+import com.example.projectstudy.timer.viewmodel.TimerTicker;
+
+public class FakeTimerTicker implements TimerTicker {
     private Listener currentListener;
     private long lastStartedDurationMillis;
     private boolean running;
@@ -18,21 +20,21 @@ class FakeTimerTicker implements TimerTicker {
         this.currentListener = null;
     }
 
-    boolean isRunning() {
+    public boolean isRunning() {
         return running;
     }
 
-    long getLastStartedDurationMillis() {
+    public long getLastStartedDurationMillis() {
         return lastStartedDurationMillis;
     }
 
-    void tick(long millisUntilFinished) {
+    public void tick(long millisUntilFinished) {
         if (running && currentListener != null) {
             currentListener.onTick(millisUntilFinished);
         }
     }
 
-    void finish() {
+    public void finish() {
         if (running && currentListener != null) {
             Listener listener = currentListener;
             running = false;

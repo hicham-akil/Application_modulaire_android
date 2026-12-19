@@ -9,7 +9,7 @@ import com.example.projectstudy.notes.ui.NotesActivity;
 import com.example.projectstudy.settings.ui.SettingsActivity;
 import com.example.projectstudy.stats.StatsActivity;
 import com.example.projectstudy.tasks.ui.TasksActivity;
-import com.example.projectstudy.timer.TimerActivity;
+import com.example.projectstudy.timer.ui.TimerActivity;
 
 import java.lang.ref.WeakReference;
 

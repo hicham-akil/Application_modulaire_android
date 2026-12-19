@@ -1,6 +1,10 @@
-package com.example.projectstudy.timer;
+package com.example.projectstudy.timer.viewmodel;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
+
+import com.example.projectstudy.timer.fake.FakeSettingsRepository;
+import com.example.projectstudy.timer.fake.FakeStudyLogRepository;
+import com.example.projectstudy.timer.fake.FakeTimerTicker;
 
 import org.junit.Before;
 import org.junit.Rule;

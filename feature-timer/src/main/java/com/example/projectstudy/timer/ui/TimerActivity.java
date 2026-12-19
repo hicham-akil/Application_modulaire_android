@@ -1,4 +1,8 @@
-package com.example.projectstudy.timer;
+package com.example.projectstudy.timer.ui;
+
+import com.example.projectstudy.timer.R;
+import com.example.projectstudy.timer.di.TimerComponentProvider;
+import com.example.projectstudy.timer.viewmodel.TimerViewModel;
 
 import android.os.Bundle;
 import android.view.View;

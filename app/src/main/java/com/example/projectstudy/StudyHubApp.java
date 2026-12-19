@@ -15,8 +15,8 @@ import com.example.projectstudy.settings.di.SettingsComponent;
 import com.example.projectstudy.settings.di.SettingsComponentProvider;
 import com.example.projectstudy.tasks.di.TasksComponent;
 import com.example.projectstudy.tasks.di.TasksComponentProvider;
-import com.example.projectstudy.timer.TimerComponent;
-import com.example.projectstudy.timer.TimerComponentProvider;
+import com.example.projectstudy.timer.di.TimerComponent;
+import com.example.projectstudy.timer.di.TimerComponentProvider;
 import com.example.projectstudy.stats.StatsComponent;
 import com.example.projectstudy.stats.StatsComponentProvider;
 

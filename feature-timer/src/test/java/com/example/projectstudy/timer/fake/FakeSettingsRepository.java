@@ -1,10 +1,10 @@
-package com.example.projectstudy.timer;
+package com.example.projectstudy.timer.fake;
 
 import com.example.projectstudy.core.model.NoteSort;
 import com.example.projectstudy.core.repository.SettingsRepository;
 import com.example.projectstudy.core.model.ThemeMode;
 
-class FakeSettingsRepository implements SettingsRepository {
+public class FakeSettingsRepository implements SettingsRepository {
     private int sessionMinutes = 25;
     private int breakMinutes = 5;
 
