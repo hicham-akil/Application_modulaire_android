@@ -1,4 +1,7 @@
-package com.example.projectstudy.ui;
+package com.example.projectstudy.ui.view;
+
+import com.example.projectstudy.ui.R;
+import com.example.projectstudy.ui.util.DayDetailBinder;
 
 import android.content.Context;
 import android.content.res.ColorStateList;

@@ -19,9 +19,9 @@ import com.example.projectstudy.core.navigation.Navigator;
 import com.example.projectstudy.core.repository.SettingsRepository;
 import com.example.projectstudy.core.util.StudyDates;
 import com.example.projectstudy.core.repository.StudyLogRepository;
-import com.example.projectstudy.ui.BottomNavBinder;
-import com.example.projectstudy.ui.DayDetailBinder;
-import com.example.projectstudy.ui.StudyCalendarView;
+import com.example.projectstudy.ui.nav.BottomNavBinder;
+import com.example.projectstudy.ui.util.DayDetailBinder;
+import com.example.projectstudy.ui.view.StudyCalendarView;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import java.util.List;

@@ -1,4 +1,6 @@
-package com.example.projectstudy.ui;
+package com.example.projectstudy.ui.util;
+
+import com.example.projectstudy.ui.R;
 
 import android.content.Context;
 import android.view.View;

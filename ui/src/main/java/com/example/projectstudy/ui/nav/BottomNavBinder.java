@@ -1,4 +1,6 @@
-package com.example.projectstudy.ui;
+package com.example.projectstudy.ui.nav;
+
+import com.example.projectstudy.ui.R;
 
 import android.view.MenuItem;
 

@@ -43,7 +43,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/ui_space_xl">
 
-                <com.example.projectstudy.ui.StudyCalendarView
+                <com.example.projectstudy.ui.view.StudyCalendarView
                     android:id="@+id/calendar_month"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

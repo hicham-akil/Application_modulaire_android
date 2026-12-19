@@ -24,9 +24,9 @@ import com.example.projectstudy.core.model.DayStudy;
 import com.example.projectstudy.core.model.Destination;
 import com.example.projectstudy.core.navigation.Navigator;
 import com.example.projectstudy.core.util.StudyDates;
-import com.example.projectstudy.ui.BottomNavBinder;
-import com.example.projectstudy.ui.DayDetailBinder;
-import com.example.projectstudy.ui.StudyCalendarView;
+import com.example.projectstudy.ui.nav.BottomNavBinder;
+import com.example.projectstudy.ui.util.DayDetailBinder;
+import com.example.projectstudy.ui.view.StudyCalendarView;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
