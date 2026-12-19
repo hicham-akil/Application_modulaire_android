@@ -361,10 +361,7 @@
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.StudyHub.Input</item>
     </style>
 
-    <style name="ThemeOverlay.StudyHub.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorSurface">?attr/colorSurface</item>
-        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.StudyHub.Card</item>
-    </style>
+    <style name="ThemeOverlay.StudyHub.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog" />
 
     <style name="Widget.StudyHub.ListRow" parent="">
         <item name="android:layout_width">match_parent</item>
