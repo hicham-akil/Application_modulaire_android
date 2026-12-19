@@ -9,6 +9,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -39,6 +40,7 @@ public class TasksActivity extends AppCompatActivity {
 
     private TasksViewModel viewModel;
     private TasksAdapter adapter;
+    private AlertDialog activeDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -167,12 +169,25 @@ public class TasksActivity extends AppCompatActivity {
     }
 
     private void showClearCompletedDialog() {
-        new MaterialAlertDialogBuilder(this)
+        if (activeDialog != null && activeDialog.isShowing()) {
+            activeDialog.dismiss();
+        }
+        activeDialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.dialog_clear_completed_title)
                 .setMessage(R.string.dialog_clear_completed_message)
                 .setPositiveButton(R.string.dialog_confirm_delete, (dialog, which) -> viewModel.clearCompleted())
                 .setNegativeButton(R.string.dialog_cancel, null)
-                .show();
+                .create();
+        activeDialog.show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (activeDialog != null && activeDialog.isShowing()) {
+            activeDialog.dismiss();
+        }
+        activeDialog = null;
+        super.onDestroy();
     }
 
     @Override

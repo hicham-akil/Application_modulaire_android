@@ -12,6 +12,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -42,6 +43,7 @@ public class NotesActivity extends AppCompatActivity {
 
     private NotesViewModel viewModel;
     private NotesAdapter adapter;
+    private AlertDialog activeDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -170,7 +172,10 @@ public class NotesActivity extends AppCompatActivity {
         editText.setText(note.getTitle());
         editText.setSelection(editText.getText().length());
 
-        new MaterialAlertDialogBuilder(this)
+        if (activeDialog != null && activeDialog.isShowing()) {
+            activeDialog.dismiss();
+        }
+        activeDialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.dialog_edit_title)
                 .setView(dialogView)
                 .setPositiveButton(R.string.dialog_save, (dialog, which) -> {
@@ -181,7 +186,17 @@ public class NotesActivity extends AppCompatActivity {
                     }
                 })
                 .setNegativeButton(R.string.dialog_cancel, null)
-                .show();
+                .create();
+        activeDialog.show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (activeDialog != null && activeDialog.isShowing()) {
+            activeDialog.dismiss();
+        }
+        activeDialog = null;
+        super.onDestroy();
     }
 
     @Override

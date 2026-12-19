@@ -10,6 +10,7 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -39,6 +40,7 @@ public class TimerActivity extends AppCompatActivity {
 
     private TimerViewModel viewModel;
     private CircularProgressIndicator progressTimer;
+    private AlertDialog activeDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -199,12 +201,25 @@ public class TimerActivity extends AppCompatActivity {
     }
 
     private void showExitConfirmation(Runnable onConfirm) {
-        new MaterialAlertDialogBuilder(this)
+        if (activeDialog != null && activeDialog.isShowing()) {
+            activeDialog.dismiss();
+        }
+        activeDialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.dialog_quit_session_title)
                 .setMessage(R.string.dialog_quit_session_message)
                 .setPositiveButton(R.string.dialog_quit_confirm, (dialog, which) -> onConfirm.run())
                 .setNegativeButton(R.string.dialog_quit_cancel, null)
-                .show();
+                .create();
+        activeDialog.show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (activeDialog != null && activeDialog.isShowing()) {
+            activeDialog.dismiss();
+        }
+        activeDialog = null;
+        super.onDestroy();
     }
 
     private void handleExitAttempt() {
