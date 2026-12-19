@@ -24,9 +24,20 @@
     <string name="desc_tasks">Organisez et suivez vos tâches quotidiennes</string>
     <string name="btn_stats">Statistiques</string>
     <string name="desc_stats">Visualisez vos temps d\'étude et statistiques</string>
+    <string name="error_generic">Une erreur est survenue</string>
 
     <string name="count_note_single">%d note</string>
     <string name="count_notes_plural">%d notes</string>
     <string name="count_task_single">%d tâche à faire</string>
     <string name="count_tasks_plural">%d tâches à faire</string>
+
+    <plurals name="count_notes">
+        <item quantity="one">%d note</item>
+        <item quantity="other">%d notes</item>
+    </plurals>
+
+    <plurals name="count_pending_tasks">
+        <item quantity="one">%d tâche à faire</item>
+        <item quantity="other">%d tâches à faire</item>
+    </plurals>
 </resources>

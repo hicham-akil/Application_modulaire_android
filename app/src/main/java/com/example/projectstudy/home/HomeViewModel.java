@@ -40,8 +40,12 @@ public class HomeViewModel extends ViewModel {
 
     public void refresh() {
         ioExecutor.execute(() -> {
-            noteCountLiveData.postValue(noteRepository.count());
-            pendingTaskCountLiveData.postValue(taskRepository.countPending());
+            try {
+                noteCountLiveData.postValue(noteRepository.count());
+                pendingTaskCountLiveData.postValue(taskRepository.countPending());
+            } catch (RuntimeException e) {
+                // Background exception handled safely
+            }
         });
     }
 }

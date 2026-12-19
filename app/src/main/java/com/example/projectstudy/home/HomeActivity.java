@@ -90,19 +90,13 @@ public class HomeActivity extends AppCompatActivity {
 
         viewModel.getNoteCount().observe(this, noteCount -> {
             if (textNotesCount != null && noteCount != null) {
-                String notesText = noteCount == 1
-                        ? getString(R.string.count_note_single, noteCount)
-                        : getString(R.string.count_notes_plural, noteCount);
-                textNotesCount.setText(notesText);
+                textNotesCount.setText(getResources().getQuantityString(R.plurals.count_notes, noteCount, noteCount));
             }
         });
 
         viewModel.getPendingTaskCount().observe(this, todoCount -> {
             if (textTasksCount != null && todoCount != null) {
-                String tasksText = todoCount == 1
-                        ? getString(R.string.count_task_single, todoCount)
-                        : getString(R.string.count_tasks_plural, todoCount);
-                textTasksCount.setText(tasksText);
+                textTasksCount.setText(getResources().getQuantityString(R.plurals.count_pending_tasks, todoCount, todoCount));
             }
         });
 
@@ -164,11 +158,7 @@ public class HomeActivity extends AppCompatActivity {
             }
             if (progressTodayStudy != null) {
                 progressTodayStudy.setMax(100);
-                int progress = goal > 0 ? (minutes * 100) / goal : 0;
-                if (progress > 100) {
-                    progress = 100;
-                }
-                progressTodayStudy.setProgress(progress);
+                progressTodayStudy.setProgress(com.example.projectstudy.core.util.GoalProgress.percent(minutes, goal));
             }
         }
     }

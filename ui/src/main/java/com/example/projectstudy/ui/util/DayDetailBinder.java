@@ -51,7 +51,7 @@ public final class DayDetailBinder {
         }
         if (progressView != null) {
             progressView.setMax(100);
-            int percent = goal > 0 ? Math.min(100, Math.round((minutes * 100f) / goal)) : 0;
+            int percent = com.example.projectstudy.core.util.GoalProgress.percent(minutes, goal);
             progressView.setProgress(percent);
         }
     }

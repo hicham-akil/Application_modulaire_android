@@ -82,8 +82,7 @@ public class StatsViewModel extends ViewModel {
         int todayMinutes = today != null ? today.getMinutes() : 0;
         int dailyGoal = settingsRepository.getDailyGoalMinutes();
 
-        int rawPercent = (dailyGoal > 0) ? (int) Math.round((todayMinutes * 100.0) / dailyGoal) : 0;
-        int goalProgressPercent = Math.min(100, Math.max(0, rawPercent));
+        int goalProgressPercent = com.example.projectstudy.core.util.GoalProgress.percent(todayMinutes, dailyGoal);
 
         List<DayStudy> last7Days = studyLogRepository.getLastDays(7);
 

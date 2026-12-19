@@ -3,4 +3,6 @@
     <include domain="sharedpref" path="studyhub_settings.xml" />
     <include domain="sharedpref" path="studyhub_study_log.xml" />
     <include domain="database" path="studyhub.db" />
+    <include domain="database" path="studyhub.db-wal" />
+    <include domain="database" path="studyhub.db-shm" />
 </full-backup-content>

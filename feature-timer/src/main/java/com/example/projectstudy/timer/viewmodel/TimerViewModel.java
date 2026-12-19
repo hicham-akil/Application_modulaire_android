@@ -36,6 +36,8 @@ public class TimerViewModel extends ViewModel {
     private long totalSeconds;
     private long remainingMillis;
     private int currentSessionMinutes;
+    private long startSystemTime;
+    private long startRemainingMillis;
 
     @Inject
     public TimerViewModel(SettingsRepository settingsRepository, StudyLogRepository studyLogRepository) {
@@ -117,6 +119,8 @@ public class TimerViewModel extends ViewModel {
         }
 
         stateLiveData.setValue(TimerState.RUNNING);
+        startSystemTime = System.currentTimeMillis();
+        startRemainingMillis = remainingMillis;
 
         ticker.cancel();
 
@@ -166,6 +170,12 @@ public class TimerViewModel extends ViewModel {
 
     public void pause() {
         if (stateLiveData.getValue() == TimerState.RUNNING) {
+            long elapsed = System.currentTimeMillis() - startSystemTime;
+            if (elapsed > 0 && elapsed < startRemainingMillis) {
+                remainingMillis = startRemainingMillis - elapsed;
+            }
+            int secs = (int) Math.ceil(remainingMillis / 1000.0);
+            remainingSecondsLiveData.setValue(Math.max(0, secs));
             ticker.cancel();
             stateLiveData.setValue(TimerState.PAUSED);
         }

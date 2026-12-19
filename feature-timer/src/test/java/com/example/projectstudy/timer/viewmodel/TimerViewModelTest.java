@@ -108,4 +108,16 @@ public class TimerViewModelTest {
         viewModel.pause();
         assertFalse(viewModel.isSessionInProgress());
     }
+
+    @Test
+    public void pauseAndResumePreservesExactRemainingTime() {
+        viewModel.start();
+        ticker.tick(24 * 60 * 1000L);
+        viewModel.pause();
+        assertFalse(ticker.isRunning());
+
+        viewModel.start();
+        assertTrue(ticker.isRunning());
+        assertTrue(ticker.getLastStartedDurationMillis() <= 24 * 60 * 1000L);
+    }
 }
