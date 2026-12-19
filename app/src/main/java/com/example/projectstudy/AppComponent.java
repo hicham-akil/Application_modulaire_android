@@ -2,7 +2,7 @@ package com.example.projectstudy;
 
 import android.content.Context;
 
-import com.example.projectstudy.core.SettingsRepository;
+import com.example.projectstudy.core.repository.SettingsRepository;
 import com.example.projectstudy.data.DataModule;
 import com.example.projectstudy.notes.NotesComponent;
 import com.example.projectstudy.settings.SettingsComponent;

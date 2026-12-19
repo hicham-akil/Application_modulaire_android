@@ -1,7 +1,7 @@
 package com.example.projectstudy.timer;
 
-import com.example.projectstudy.core.DayStudy;
-import com.example.projectstudy.core.StudyLogRepository;
+import com.example.projectstudy.core.model.DayStudy;
+import com.example.projectstudy.core.repository.StudyLogRepository;
 
 import java.util.ArrayList;
 import java.util.Collections;

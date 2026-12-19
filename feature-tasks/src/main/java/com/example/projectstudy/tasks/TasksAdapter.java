@@ -10,7 +10,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.projectstudy.core.Task;
+import com.example.projectstudy.core.model.Task;
 
 import java.util.ArrayList;
 import java.util.List;

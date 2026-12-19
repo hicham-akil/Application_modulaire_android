@@ -5,11 +5,11 @@ import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.example.projectstudy.core.IoExecutor;
-import com.example.projectstudy.core.Note;
-import com.example.projectstudy.core.NoteRepository;
-import com.example.projectstudy.core.NoteSort;
-import com.example.projectstudy.core.SettingsRepository;
+import com.example.projectstudy.core.scope.IoExecutor;
+import com.example.projectstudy.core.model.Note;
+import com.example.projectstudy.core.repository.NoteRepository;
+import com.example.projectstudy.core.model.NoteSort;
+import com.example.projectstudy.core.repository.SettingsRepository;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;

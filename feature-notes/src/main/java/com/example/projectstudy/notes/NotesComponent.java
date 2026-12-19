@@ -1,6 +1,6 @@
 package com.example.projectstudy.notes;
 
-import com.example.projectstudy.core.ActivityScope;
+import com.example.projectstudy.core.scope.ActivityScope;
 
 import dagger.Subcomponent;
 

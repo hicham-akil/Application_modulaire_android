@@ -1,4 +1,6 @@
-package com.example.projectstudy.core;
+package com.example.projectstudy.core.repository;
+
+import com.example.projectstudy.core.model.Note;
 
 import java.util.List;
 

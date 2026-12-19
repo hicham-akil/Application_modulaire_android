@@ -21,9 +21,9 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.core.content.res.ResourcesCompat;
 
-import com.example.projectstudy.core.ActivityLevel;
-import com.example.projectstudy.core.DayStudy;
-import com.example.projectstudy.core.StudyDates;
+import com.example.projectstudy.core.util.ActivityLevel;
+import com.example.projectstudy.core.model.DayStudy;
+import com.example.projectstudy.core.util.StudyDates;
 import com.google.android.material.color.MaterialColors;
 
 import java.text.SimpleDateFormat;

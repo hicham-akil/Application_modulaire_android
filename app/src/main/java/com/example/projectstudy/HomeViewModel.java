@@ -4,9 +4,9 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.example.projectstudy.core.IoExecutor;
-import com.example.projectstudy.core.NoteRepository;
-import com.example.projectstudy.core.TaskRepository;
+import com.example.projectstudy.core.scope.IoExecutor;
+import com.example.projectstudy.core.repository.NoteRepository;
+import com.example.projectstudy.core.repository.TaskRepository;
 
 import java.util.concurrent.Executor;
 

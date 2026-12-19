@@ -1,4 +1,7 @@
-package com.example.projectstudy.core;
+package com.example.projectstudy.core.repository;
+
+import com.example.projectstudy.core.model.NoteSort;
+import com.example.projectstudy.core.model.ThemeMode;
 
 public interface SettingsRepository {
     NoteSort getNoteSort();

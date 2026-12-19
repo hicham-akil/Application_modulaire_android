@@ -1,6 +1,6 @@
 package com.example.projectstudy.data;
 
-import com.example.projectstudy.core.Note;
+import com.example.projectstudy.core.model.Note;
 import org.junit.Before;
 import org.junit.Test;
 

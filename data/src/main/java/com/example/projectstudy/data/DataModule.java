@@ -4,11 +4,11 @@ import android.content.Context;
 
 import androidx.room.Room;
 
-import com.example.projectstudy.core.IoExecutor;
-import com.example.projectstudy.core.NoteRepository;
-import com.example.projectstudy.core.SettingsRepository;
-import com.example.projectstudy.core.StudyLogRepository;
-import com.example.projectstudy.core.TaskRepository;
+import com.example.projectstudy.core.scope.IoExecutor;
+import com.example.projectstudy.core.repository.NoteRepository;
+import com.example.projectstudy.core.repository.SettingsRepository;
+import com.example.projectstudy.core.repository.StudyLogRepository;
+import com.example.projectstudy.core.repository.TaskRepository;
 
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;

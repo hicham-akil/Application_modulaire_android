@@ -4,8 +4,8 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.example.projectstudy.core.SettingsRepository;
-import com.example.projectstudy.core.StudyLogRepository;
+import com.example.projectstudy.core.repository.SettingsRepository;
+import com.example.projectstudy.core.repository.StudyLogRepository;
 
 import javax.inject.Inject;
 

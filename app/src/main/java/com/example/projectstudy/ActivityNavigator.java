@@ -3,8 +3,8 @@ package com.example.projectstudy;
 import android.app.Activity;
 import android.content.Intent;
 
-import com.example.projectstudy.core.Destination;
-import com.example.projectstudy.core.Navigator;
+import com.example.projectstudy.core.model.Destination;
+import com.example.projectstudy.core.navigation.Navigator;
 import com.example.projectstudy.notes.NotesActivity;
 import com.example.projectstudy.settings.SettingsActivity;
 import com.example.projectstudy.stats.StatsActivity;

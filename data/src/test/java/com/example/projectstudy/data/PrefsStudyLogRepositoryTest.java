@@ -2,8 +2,8 @@ package com.example.projectstudy.data;
 
 import android.content.SharedPreferences;
 
-import com.example.projectstudy.core.DayStudy;
-import com.example.projectstudy.core.StudyDates;
+import com.example.projectstudy.core.model.DayStudy;
+import com.example.projectstudy.core.util.StudyDates;
 
 import org.junit.Before;
 import org.junit.Test;

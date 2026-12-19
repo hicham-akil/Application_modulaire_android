@@ -5,10 +5,10 @@ import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.example.projectstudy.core.IoExecutor;
-import com.example.projectstudy.core.SettingsRepository;
-import com.example.projectstudy.core.Task;
-import com.example.projectstudy.core.TaskRepository;
+import com.example.projectstudy.core.scope.IoExecutor;
+import com.example.projectstudy.core.repository.SettingsRepository;
+import com.example.projectstudy.core.model.Task;
+import com.example.projectstudy.core.repository.TaskRepository;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;

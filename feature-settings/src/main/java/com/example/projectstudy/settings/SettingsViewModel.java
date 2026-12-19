@@ -2,9 +2,9 @@ package com.example.projectstudy.settings;
 
 import androidx.lifecycle.ViewModel;
 
-import com.example.projectstudy.core.NoteSort;
-import com.example.projectstudy.core.SettingsRepository;
-import com.example.projectstudy.core.ThemeMode;
+import com.example.projectstudy.core.model.NoteSort;
+import com.example.projectstudy.core.repository.SettingsRepository;
+import com.example.projectstudy.core.model.ThemeMode;
 
 import javax.inject.Inject;
 

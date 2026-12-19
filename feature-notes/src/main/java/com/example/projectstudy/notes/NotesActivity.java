@@ -22,9 +22,9 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.projectstudy.core.Destination;
-import com.example.projectstudy.core.Navigator;
-import com.example.projectstudy.core.Note;
+import com.example.projectstudy.core.model.Destination;
+import com.example.projectstudy.core.navigation.Navigator;
+import com.example.projectstudy.core.model.Note;
 import com.example.projectstudy.ui.BottomNavBinder;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;

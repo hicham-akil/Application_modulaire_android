@@ -1,7 +1,7 @@
 package com.example.projectstudy.data;
 
-import com.example.projectstudy.core.Task;
-import com.example.projectstudy.core.TaskRepository;
+import com.example.projectstudy.core.model.Task;
+import com.example.projectstudy.core.repository.TaskRepository;
 
 import java.util.ArrayList;
 import java.util.List;

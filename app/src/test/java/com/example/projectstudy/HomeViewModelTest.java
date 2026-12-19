@@ -2,10 +2,10 @@ package com.example.projectstudy;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 
-import com.example.projectstudy.core.Note;
-import com.example.projectstudy.core.NoteRepository;
-import com.example.projectstudy.core.Task;
-import com.example.projectstudy.core.TaskRepository;
+import com.example.projectstudy.core.model.Note;
+import com.example.projectstudy.core.repository.NoteRepository;
+import com.example.projectstudy.core.model.Task;
+import com.example.projectstudy.core.repository.TaskRepository;
 
 import org.junit.Rule;
 import org.junit.Test;

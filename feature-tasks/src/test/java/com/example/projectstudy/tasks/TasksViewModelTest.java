@@ -2,7 +2,7 @@ package com.example.projectstudy.tasks;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 
-import com.example.projectstudy.core.Task;
+import com.example.projectstudy.core.model.Task;
 
 import org.junit.Before;
 import org.junit.Rule;

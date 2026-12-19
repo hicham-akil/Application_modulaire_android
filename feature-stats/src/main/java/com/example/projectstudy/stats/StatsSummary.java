@@ -1,6 +1,6 @@
 package com.example.projectstudy.stats;
 
-import com.example.projectstudy.core.DayStudy;
+import com.example.projectstudy.core.model.DayStudy;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.example.projectstudy.core;
+package com.example.projectstudy.core.util;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;

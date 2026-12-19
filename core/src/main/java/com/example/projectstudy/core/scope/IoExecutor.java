@@ -1,10 +1,10 @@
-package com.example.projectstudy.core;
+package com.example.projectstudy.core.scope;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-import javax.inject.Scope;
+import javax.inject.Qualifier;
 
-@Scope
+@Qualifier
 @Retention(RetentionPolicy.RUNTIME)
-public @interface ActivityScope {
+public @interface IoExecutor {
 }

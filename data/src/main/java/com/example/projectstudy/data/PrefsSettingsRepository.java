@@ -3,9 +3,9 @@ package com.example.projectstudy.data;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import com.example.projectstudy.core.NoteSort;
-import com.example.projectstudy.core.SettingsRepository;
-import com.example.projectstudy.core.ThemeMode;
+import com.example.projectstudy.core.model.NoteSort;
+import com.example.projectstudy.core.repository.SettingsRepository;
+import com.example.projectstudy.core.model.ThemeMode;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;

@@ -3,8 +3,8 @@ package com.example.projectstudy.notes;
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 import androidx.lifecycle.Observer;
 
-import com.example.projectstudy.core.Note;
-import com.example.projectstudy.core.NoteSort;
+import com.example.projectstudy.core.model.Note;
+import com.example.projectstudy.core.model.NoteSort;
 
 import org.junit.Before;
 import org.junit.Rule;

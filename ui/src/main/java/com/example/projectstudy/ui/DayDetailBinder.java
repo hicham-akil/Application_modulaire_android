@@ -4,8 +4,8 @@ import android.content.Context;
 import android.view.View;
 import android.widget.TextView;
 
-import com.example.projectstudy.core.DayStudy;
-import com.example.projectstudy.core.StudyDates;
+import com.example.projectstudy.core.model.DayStudy;
+import com.example.projectstudy.core.util.StudyDates;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import java.text.SimpleDateFormat;

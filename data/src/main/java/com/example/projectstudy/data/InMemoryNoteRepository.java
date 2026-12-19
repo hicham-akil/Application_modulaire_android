@@ -1,7 +1,7 @@
 package com.example.projectstudy.data;
 
-import com.example.projectstudy.core.Note;
-import com.example.projectstudy.core.NoteRepository;
+import com.example.projectstudy.core.model.Note;
+import com.example.projectstudy.core.repository.NoteRepository;
 
 import java.util.ArrayList;
 import java.util.List;

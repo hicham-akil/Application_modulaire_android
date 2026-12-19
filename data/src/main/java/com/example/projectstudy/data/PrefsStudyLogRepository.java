@@ -3,9 +3,9 @@ package com.example.projectstudy.data;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import com.example.projectstudy.core.DayStudy;
-import com.example.projectstudy.core.StudyDates;
-import com.example.projectstudy.core.StudyLogRepository;
+import com.example.projectstudy.core.model.DayStudy;
+import com.example.projectstudy.core.util.StudyDates;
+import com.example.projectstudy.core.repository.StudyLogRepository;
 
 import java.util.ArrayList;
 import java.util.Collections;

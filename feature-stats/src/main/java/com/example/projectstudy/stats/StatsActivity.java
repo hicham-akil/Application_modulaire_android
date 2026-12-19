@@ -20,10 +20,10 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.example.projectstudy.core.DayStudy;
-import com.example.projectstudy.core.Destination;
-import com.example.projectstudy.core.Navigator;
-import com.example.projectstudy.core.StudyDates;
+import com.example.projectstudy.core.model.DayStudy;
+import com.example.projectstudy.core.model.Destination;
+import com.example.projectstudy.core.navigation.Navigator;
+import com.example.projectstudy.core.util.StudyDates;
 import com.example.projectstudy.ui.BottomNavBinder;
 import com.example.projectstudy.ui.DayDetailBinder;
 import com.example.projectstudy.ui.StudyCalendarView;

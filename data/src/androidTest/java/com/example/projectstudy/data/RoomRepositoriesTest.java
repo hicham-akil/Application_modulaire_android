@@ -6,8 +6,8 @@ import androidx.room.Room;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 
-import com.example.projectstudy.core.Note;
-import com.example.projectstudy.core.Task;
+import com.example.projectstudy.core.model.Note;
+import com.example.projectstudy.core.model.Task;
 
 import org.junit.After;
 import org.junit.Before;
