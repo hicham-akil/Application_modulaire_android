@@ -21,6 +21,7 @@ public class TasksAdapter extends RecyclerView.Adapter<TasksAdapter.TaskViewHold
 
     public interface OnTaskActionListener {
         void onToggle(Task task);
+        void onEdit(Task task);
         void onDelete(Task task);
     }
 
@@ -83,6 +84,18 @@ public class TasksAdapter extends RecyclerView.Adapter<TasksAdapter.TaskViewHold
             checkBox.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onToggle(task);
+                }
+            });
+
+            titleTextView.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onEdit(task);
+                }
+            });
+
+            itemView.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onEdit(task);
                 }
             });
 

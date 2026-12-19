@@ -24,17 +24,22 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.projectstudy.core.model.Destination;
-import com.example.projectstudy.core.navigation.Navigator;
 import com.example.projectstudy.core.model.Task;
+import com.example.projectstudy.core.navigation.Navigator;
 import com.example.projectstudy.ui.nav.BottomNavBinder;
+import com.example.projectstudy.ui.util.EditTextDialog;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.textfield.TextInputEditText;
 
 import javax.inject.Inject;
 import javax.inject.Provider;
 
 public class TasksActivity extends AppCompatActivity {
+
+    private static final String KEY_EDITING_ID = "key_editing_task_id";
+    private static final String KEY_EDITING_DRAFT = "key_editing_task_draft";
 
     @Inject
     Provider<TasksViewModel> viewModelProvider;
@@ -45,6 +50,9 @@ public class TasksActivity extends AppCompatActivity {
     private TasksViewModel viewModel;
     private TasksAdapter adapter;
     private AlertDialog activeDialog;
+
+    private long editingTaskId = -1L;
+    private String editingTaskDraft = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -112,6 +120,11 @@ public class TasksActivity extends AppCompatActivity {
             }
 
             @Override
+            public void onEdit(Task task) {
+                showEditDialog(task.getId(), task.getTitle());
+            }
+
+            @Override
             public void onDelete(Task task) {
                 viewModel.delete(task.getId());
                 if (mainView != null) {
@@ -136,9 +149,9 @@ public class TasksActivity extends AppCompatActivity {
             }
         });
 
-        viewModel.getCounter().observe(this, counterText -> {
-            if (textTaskCounter != null) {
-                textTaskCounter.setText(counterText);
+        viewModel.getCounter().observe(this, counter -> {
+            if (textTaskCounter != null && counter != null) {
+                textTaskCounter.setText(getString(R.string.tasks_counter_format, counter.done, counter.total));
             }
         });
 
@@ -151,10 +164,21 @@ public class TasksActivity extends AppCompatActivity {
         viewModel.getClearedCompletedEvent().observe(this, count -> {
             if (count == null || count <= 0) return;
             if (mainView != null) {
-                Snackbar.make(mainView, getString(R.string.snackbar_tasks_cleared, count), Snackbar.LENGTH_LONG)
-                        .show();
+                String message = getResources().getQuantityString(R.plurals.snackbar_tasks_cleared, count, count);
+                Snackbar.make(mainView, message, Snackbar.LENGTH_LONG).show();
             }
             viewModel.clearCompletedEvent();
+        });
+
+        viewModel.getErrorEvent().observe(this, errorResId -> {
+            if (errorResId != null && errorResId != 0) {
+                if (mainView != null) {
+                    Snackbar.make(mainView, errorResId, Snackbar.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(this, errorResId, Toast.LENGTH_SHORT).show();
+                }
+                viewModel.clearErrorEvent();
+            }
         });
 
         if (buttonClearCompleted != null) {
@@ -170,6 +194,40 @@ public class TasksActivity extends AppCompatActivity {
                 Toast.makeText(TasksActivity.this, R.string.error_invalid_task, Toast.LENGTH_SHORT).show();
             }
         });
+
+        if (savedInstanceState != null) {
+            editingTaskId = savedInstanceState.getLong(KEY_EDITING_ID, -1L);
+            editingTaskDraft = savedInstanceState.getString(KEY_EDITING_DRAFT, null);
+            if (editingTaskId > 0) {
+                showEditDialog(editingTaskId, editingTaskDraft);
+            }
+        }
+    }
+
+    private void showEditDialog(long id, String initialText) {
+        if (id <= 0) {
+            return;
+        }
+        editingTaskId = id;
+        editingTaskDraft = initialText;
+
+        if (activeDialog != null && activeDialog.isShowing()) {
+            activeDialog.dismiss();
+        }
+
+        activeDialog = EditTextDialog.show(
+                this,
+                R.string.dialog_edit_task_title,
+                id,
+                initialText,
+                R.string.hint_enter_task,
+                R.string.error_invalid_task,
+                (taskId, newTitle) -> {
+                    editingTaskId = -1L;
+                    editingTaskDraft = null;
+                    viewModel.update(taskId, newTitle);
+                }
+        );
     }
 
     private void showClearCompletedDialog() {
@@ -186,20 +244,23 @@ public class TasksActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (activeDialog != null && activeDialog.isShowing() && editingTaskId > 0) {
+            TextInputEditText input = activeDialog.findViewById(com.example.projectstudy.ui.R.id.ui_edit_text_input);
+            String currentDraft = input != null && input.getText() != null ? input.getText().toString() : editingTaskDraft;
+            outState.putLong(KEY_EDITING_ID, editingTaskId);
+            outState.putString(KEY_EDITING_DRAFT, currentDraft);
+        }
+    }
+
+    @Override
     protected void onDestroy() {
         if (activeDialog != null && activeDialog.isShowing()) {
             activeDialog.dismiss();
         }
         activeDialog = null;
         super.onDestroy();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (viewModel != null) {
-            viewModel.reload();
-        }
     }
 
     @Override

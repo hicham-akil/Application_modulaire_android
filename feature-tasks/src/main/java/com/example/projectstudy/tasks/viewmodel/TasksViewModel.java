@@ -5,10 +5,12 @@ import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.example.projectstudy.core.scope.IoExecutor;
-import com.example.projectstudy.core.repository.SettingsRepository;
 import com.example.projectstudy.core.model.Task;
+import com.example.projectstudy.core.model.TitleRules;
+import com.example.projectstudy.core.repository.SettingsRepository;
 import com.example.projectstudy.core.repository.TaskRepository;
+import com.example.projectstudy.core.scope.IoExecutor;
+import com.example.projectstudy.tasks.R;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -26,15 +28,26 @@ public class TasksViewModel extends ViewModel {
         ALL, TODO, DONE
     }
 
+    public static final class TaskCounter {
+        public final int done;
+        public final int total;
+
+        public TaskCounter(int done, int total) {
+            this.done = done;
+            this.total = total;
+        }
+    }
+
     private final TaskRepository repository;
     private final SettingsRepository settingsRepository;
     private final Executor ioExecutor;
     private final MutableLiveData<List<Task>> allTasksLiveData = new MutableLiveData<>();
     private final MutableLiveData<FilterMode> filterLiveData = new MutableLiveData<>(FilterMode.ALL);
     private final MediatorLiveData<List<Task>> filteredTasksLiveData = new MediatorLiveData<>();
-    private final MediatorLiveData<String> counterLiveData = new MediatorLiveData<>();
+    private final MediatorLiveData<TaskCounter> counterLiveData = new MediatorLiveData<>();
     private final MediatorLiveData<Boolean> hasCompletedLiveData = new MediatorLiveData<>();
     private final MutableLiveData<Integer> clearedCompletedEventLiveData = new MutableLiveData<>(0);
+    private final MutableLiveData<Integer> errorEventLiveData = new MutableLiveData<>(0);
 
     // Accessed only on ioExecutor
     private final Deque<Task> deletedStack = new ArrayDeque<>();
@@ -61,7 +74,7 @@ public class TasksViewModel extends ViewModel {
         return filteredTasksLiveData;
     }
 
-    public LiveData<String> getCounter() {
+    public LiveData<TaskCounter> getCounter() {
         return counterLiveData;
     }
 
@@ -71,6 +84,14 @@ public class TasksViewModel extends ViewModel {
 
     public LiveData<Integer> getClearedCompletedEvent() {
         return clearedCompletedEventLiveData;
+    }
+
+    public LiveData<Integer> getErrorEvent() {
+        return errorEventLiveData;
+    }
+
+    public void clearErrorEvent() {
+        errorEventLiveData.setValue(0);
     }
 
     public void clearCompletedEvent() {
@@ -84,47 +105,90 @@ public class TasksViewModel extends ViewModel {
     }
 
     public boolean add(String title) {
-        if (title == null || title.trim().isEmpty()) {
+        String normalized = TitleRules.normalize(title);
+        if (normalized == null) {
             return false;
         }
-        String trimmed = title.trim();
         ioExecutor.execute(() -> {
-            repository.add(trimmed);
-            refreshInternal();
+            try {
+                repository.add(normalized);
+                refreshInternal();
+            } catch (RuntimeException e) {
+                refreshInternal();
+                errorEventLiveData.postValue(R.string.error_generic);
+            }
+        });
+        return true;
+    }
+
+    public boolean update(long id, String title) {
+        String normalized = TitleRules.normalize(title);
+        if (normalized == null || id <= 0) {
+            return false;
+        }
+        ioExecutor.execute(() -> {
+            try {
+                repository.update(id, normalized);
+                refreshInternal();
+            } catch (RuntimeException e) {
+                refreshInternal();
+                errorEventLiveData.postValue(R.string.error_generic);
+            }
         });
         return true;
     }
 
     public void toggle(Task task) {
+        if (task == null || task.getId() <= 0) {
+            return;
+        }
         ioExecutor.execute(() -> {
-            repository.setDone(task.getId(), !task.isDone());
-            refreshInternal();
+            try {
+                repository.setDone(task.getId(), !task.isDone());
+                refreshInternal();
+            } catch (RuntimeException e) {
+                refreshInternal();
+                errorEventLiveData.postValue(R.string.error_generic);
+            }
         });
     }
 
     public void delete(long id) {
+        if (id <= 0) {
+            return;
+        }
         ioExecutor.execute(() -> {
-            List<Task> currentTasks = repository.getAll();
-            for (Task t : currentTasks) {
-                if (t.getId() == id) {
-                    if (deletedStack.size() >= MAX_UNDO_STACK) {
-                        deletedStack.removeLast();
+            try {
+                List<Task> currentTasks = repository.getAll();
+                for (Task t : currentTasks) {
+                    if (t.getId() == id) {
+                        if (deletedStack.size() >= MAX_UNDO_STACK) {
+                            deletedStack.removeLast();
+                        }
+                        deletedStack.push(t);
+                        break;
                     }
-                    deletedStack.push(t);
-                    break;
                 }
+                repository.delete(id);
+                refreshInternal();
+            } catch (RuntimeException e) {
+                refreshInternal();
+                errorEventLiveData.postValue(R.string.error_generic);
             }
-            repository.delete(id);
-            refreshInternal();
         });
     }
 
     public void undo() {
         ioExecutor.execute(() -> {
-            if (!deletedStack.isEmpty()) {
-                Task task = deletedStack.pop();
-                repository.restore(task);
+            try {
+                if (!deletedStack.isEmpty()) {
+                    Task task = deletedStack.pop();
+                    repository.restore(task);
+                    refreshInternal();
+                }
+            } catch (RuntimeException e) {
                 refreshInternal();
+                errorEventLiveData.postValue(R.string.error_generic);
             }
         });
     }
@@ -138,8 +202,12 @@ public class TasksViewModel extends ViewModel {
     }
 
     private void refreshInternal() {
-        hideDoneTasks = settingsRepository.isHideDoneTasks();
-        allTasksLiveData.postValue(repository.getAll());
+        try {
+            hideDoneTasks = settingsRepository.isHideDoneTasks();
+            allTasksLiveData.postValue(repository.getAll());
+        } catch (RuntimeException e) {
+            errorEventLiveData.postValue(R.string.error_generic);
+        }
     }
 
     private void updateFilteredTasks() {
@@ -172,7 +240,7 @@ public class TasksViewModel extends ViewModel {
     private void updateCounter() {
         List<Task> tasks = allTasksLiveData.getValue();
         if (tasks == null || tasks.isEmpty()) {
-            counterLiveData.setValue("0 / 0 terminées");
+            counterLiveData.setValue(new TaskCounter(0, 0));
             return;
         }
         int total = tasks.size();
@@ -182,7 +250,7 @@ public class TasksViewModel extends ViewModel {
                 doneCount++;
             }
         }
-        counterLiveData.setValue(doneCount + " / " + total + " terminées");
+        counterLiveData.setValue(new TaskCounter(doneCount, total));
     }
 
     private void updateHasCompleted() {
@@ -203,9 +271,14 @@ public class TasksViewModel extends ViewModel {
 
     public void clearCompleted() {
         ioExecutor.execute(() -> {
-            int count = repository.deleteCompleted();
-            clearedCompletedEventLiveData.postValue(count);
-            refreshInternal();
+            try {
+                int count = repository.deleteCompleted();
+                clearedCompletedEventLiveData.postValue(count);
+                refreshInternal();
+            } catch (RuntimeException e) {
+                refreshInternal();
+                errorEventLiveData.postValue(R.string.error_generic);
+            }
         });
     }
 }
