@@ -1,4 +1,8 @@
-package com.example.projectstudy.settings;
+package com.example.projectstudy.settings.ui;
+
+import com.example.projectstudy.settings.R;
+import com.example.projectstudy.settings.di.SettingsComponentProvider;
+import com.example.projectstudy.settings.viewmodel.SettingsViewModel;
 
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;

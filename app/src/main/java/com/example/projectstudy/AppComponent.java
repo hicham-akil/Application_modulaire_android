@@ -5,7 +5,7 @@ import android.content.Context;
 import com.example.projectstudy.core.repository.SettingsRepository;
 import com.example.projectstudy.data.di.DataModule;
 import com.example.projectstudy.notes.di.NotesComponent;
-import com.example.projectstudy.settings.SettingsComponent;
+import com.example.projectstudy.settings.di.SettingsComponent;
 import com.example.projectstudy.stats.StatsComponent;
 import com.example.projectstudy.tasks.di.TasksComponent;
 import com.example.projectstudy.timer.TimerComponent;

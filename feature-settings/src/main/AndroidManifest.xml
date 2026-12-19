@@ -3,7 +3,7 @@
 
     <application>
         <activity
-            android:name=".SettingsActivity"
+            android:name=".ui.SettingsActivity"
             android:exported="false" />
     </application>
 

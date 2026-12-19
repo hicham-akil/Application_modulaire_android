@@ -1,4 +1,4 @@
-package com.example.projectstudy.settings;
+package com.example.projectstudy.settings.viewmodel;
 
 import androidx.lifecycle.ViewModel;
 
