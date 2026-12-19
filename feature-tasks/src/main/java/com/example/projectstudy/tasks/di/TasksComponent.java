@@ -1,6 +1,7 @@
-package com.example.projectstudy.tasks;
+package com.example.projectstudy.tasks.di;
 
 import com.example.projectstudy.core.scope.ActivityScope;
+import com.example.projectstudy.tasks.ui.TasksActivity;
 
 import dagger.Subcomponent;
 

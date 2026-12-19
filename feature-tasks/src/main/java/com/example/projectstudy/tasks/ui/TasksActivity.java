@@ -1,4 +1,8 @@
-package com.example.projectstudy.tasks;
+package com.example.projectstudy.tasks.ui;
+
+import com.example.projectstudy.tasks.R;
+import com.example.projectstudy.tasks.di.TasksComponentProvider;
+import com.example.projectstudy.tasks.viewmodel.TasksViewModel;
 
 import android.os.Bundle;
 import android.view.View;

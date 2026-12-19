@@ -1,4 +1,6 @@
-package com.example.projectstudy.tasks;
+package com.example.projectstudy.tasks.ui;
+
+import com.example.projectstudy.tasks.R;
 
 import android.graphics.Paint;
 import android.view.LayoutInflater;

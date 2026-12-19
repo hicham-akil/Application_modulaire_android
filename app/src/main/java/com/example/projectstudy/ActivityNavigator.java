@@ -8,7 +8,7 @@ import com.example.projectstudy.core.navigation.Navigator;
 import com.example.projectstudy.notes.ui.NotesActivity;
 import com.example.projectstudy.settings.SettingsActivity;
 import com.example.projectstudy.stats.StatsActivity;
-import com.example.projectstudy.tasks.TasksActivity;
+import com.example.projectstudy.tasks.ui.TasksActivity;
 import com.example.projectstudy.timer.TimerActivity;
 
 import java.lang.ref.WeakReference;

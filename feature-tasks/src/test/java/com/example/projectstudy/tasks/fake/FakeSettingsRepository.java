@@ -1,10 +1,10 @@
-package com.example.projectstudy.tasks;
+package com.example.projectstudy.tasks.fake;
 
 import com.example.projectstudy.core.model.NoteSort;
 import com.example.projectstudy.core.repository.SettingsRepository;
 import com.example.projectstudy.core.model.ThemeMode;
 
-class FakeSettingsRepository implements SettingsRepository {
+public class FakeSettingsRepository implements SettingsRepository {
     private boolean hideDoneTasks = false;
 
     @Override

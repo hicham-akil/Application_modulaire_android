@@ -1,8 +1,10 @@
-package com.example.projectstudy.tasks;
+package com.example.projectstudy.tasks.viewmodel;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 
 import com.example.projectstudy.core.model.Task;
+import com.example.projectstudy.tasks.fake.FakeSettingsRepository;
+import com.example.projectstudy.tasks.fake.FakeTaskRepository;
 
 import org.junit.Before;
 import org.junit.Rule;

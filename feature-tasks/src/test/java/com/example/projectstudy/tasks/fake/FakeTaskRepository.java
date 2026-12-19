@@ -1,4 +1,4 @@
-package com.example.projectstudy.tasks;
+package com.example.projectstudy.tasks.fake;
 
 import com.example.projectstudy.core.model.Task;
 import com.example.projectstudy.core.repository.TaskRepository;
@@ -6,16 +6,16 @@ import com.example.projectstudy.core.repository.TaskRepository;
 import java.util.ArrayList;
 import java.util.List;
 
-class FakeTaskRepository implements TaskRepository {
+public class FakeTaskRepository implements TaskRepository {
     private final List<Task> tasks = new ArrayList<>();
     private long nextId = 1;
     private int callCount = 0;
 
-    int getCallCount() {
+    public int getCallCount() {
         return callCount;
     }
 
-    void resetCallCount() {
+    public void resetCallCount() {
         callCount = 0;
     }
 
