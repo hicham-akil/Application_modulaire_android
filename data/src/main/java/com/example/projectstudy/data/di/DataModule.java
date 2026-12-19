@@ -1,4 +1,10 @@
-package com.example.projectstudy.data;
+package com.example.projectstudy.data.di;
+
+import com.example.projectstudy.data.local.db.AppDatabase;
+import com.example.projectstudy.data.local.prefs.PrefsSettingsRepository;
+import com.example.projectstudy.data.local.prefs.PrefsStudyLogRepository;
+import com.example.projectstudy.data.repository.RoomNoteRepository;
+import com.example.projectstudy.data.repository.RoomTaskRepository;
 
 import android.content.Context;
 

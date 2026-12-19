@@ -1,4 +1,7 @@
-package com.example.projectstudy.data;
+package com.example.projectstudy.data.repository;
+
+import com.example.projectstudy.data.local.db.AppDatabase;
+import com.example.projectstudy.data.local.db.TaskEntity;
 
 import com.example.projectstudy.core.model.Task;
 import com.example.projectstudy.core.repository.TaskRepository;

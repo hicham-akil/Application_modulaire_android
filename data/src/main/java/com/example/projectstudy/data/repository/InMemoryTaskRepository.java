@@ -1,4 +1,4 @@
-package com.example.projectstudy.data;
+package com.example.projectstudy.data.repository;
 
 import com.example.projectstudy.core.model.Task;
 import com.example.projectstudy.core.repository.TaskRepository;

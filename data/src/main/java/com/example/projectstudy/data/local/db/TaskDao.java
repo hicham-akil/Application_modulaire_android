@@ -1,4 +1,4 @@
-package com.example.projectstudy.data;
+package com.example.projectstudy.data.local.db;
 
 import androidx.room.Dao;
 import androidx.room.Insert;

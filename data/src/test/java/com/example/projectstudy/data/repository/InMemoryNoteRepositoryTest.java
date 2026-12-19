@@ -1,4 +1,4 @@
-package com.example.projectstudy.data;
+package com.example.projectstudy.data.repository;
 
 import com.example.projectstudy.core.model.Note;
 import org.junit.Before;

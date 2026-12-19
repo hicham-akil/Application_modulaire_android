@@ -1,4 +1,4 @@
-package com.example.projectstudy.data;
+package com.example.projectstudy.data.repository;
 
 import com.example.projectstudy.core.model.Note;
 import com.example.projectstudy.core.repository.NoteRepository;
@@ -9,28 +9,22 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 @Singleton
-public class RoomNoteRepository implements NoteRepository {
-
-    private final AppDatabase database;
+public class InMemoryNoteRepository implements NoteRepository {
+    private final List<Note> notes = new ArrayList<>();
+    private long nextId = 1;
 
     @Inject
-    public RoomNoteRepository(AppDatabase database) {
-        this.database = database;
+    public InMemoryNoteRepository() {
     }
 
     @Override
     public List<Note> getAll() {
-        List<NoteEntity> entities = database.noteDao().getAll();
-        List<Note> notes = new ArrayList<>(entities.size());
-        for (NoteEntity entity : entities) {
-            notes.add(new Note(entity.id, entity.title));
-        }
-        return notes;
+        return new ArrayList<>(notes);
     }
 
     @Override
     public int count() {
-        return database.noteDao().count();
+        return notes.size();
     }
 
     @Override
@@ -39,9 +33,9 @@ public class RoomNoteRepository implements NoteRepository {
             throw new IllegalArgumentException("Title cannot be null or blank");
         }
         String trimmedTitle = title.trim();
-        NoteEntity entity = new NoteEntity(trimmedTitle);
-        long id = database.noteDao().insert(entity);
-        return new Note(id, trimmedTitle);
+        Note note = new Note(nextId++, trimmedTitle);
+        notes.add(note);
+        return note;
     }
 
     @Override
@@ -50,12 +44,18 @@ public class RoomNoteRepository implements NoteRepository {
             throw new IllegalArgumentException("Title cannot be null or blank");
         }
         String trimmedTitle = title.trim();
-        database.noteDao().updateTitle(id, trimmedTitle);
+        for (int i = 0; i < notes.size(); i++) {
+            Note note = notes.get(i);
+            if (note.getId() == id) {
+                notes.set(i, new Note(id, trimmedTitle));
+                break;
+            }
+        }
     }
 
     @Override
     public void delete(long id) {
-        database.noteDao().delete(id);
+        notes.removeIf(note -> note.getId() == id);
     }
 
     @Override
@@ -67,9 +67,23 @@ public class RoomNoteRepository implements NoteRepository {
             throw new IllegalArgumentException("Title cannot be null or blank");
         }
         String trimmedTitle = note.getTitle().trim();
-        NoteEntity entity = new NoteEntity(trimmedTitle);
-        entity.id = note.getId();
-        long rowId = database.noteDao().insertIgnore(entity);
-        return rowId == -1L ? null : new Note(rowId, trimmedTitle);
+        long targetId = note.getId();
+        int insertIndex = notes.size();
+        for (int i = 0; i < notes.size(); i++) {
+            long existingId = notes.get(i).getId();
+            if (existingId == targetId) {
+                return null;
+            }
+            if (existingId > targetId) {
+                insertIndex = i;
+                break;
+            }
+        }
+        Note restored = new Note(targetId, trimmedTitle);
+        notes.add(insertIndex, restored);
+        if (targetId >= nextId) {
+            nextId = targetId + 1;
+        }
+        return restored;
     }
 }

@@ -1,4 +1,4 @@
-package com.example.projectstudy.data;
+package com.example.projectstudy.data.local.db;
 
 import androidx.room.Database;
 import androidx.room.RoomDatabase;

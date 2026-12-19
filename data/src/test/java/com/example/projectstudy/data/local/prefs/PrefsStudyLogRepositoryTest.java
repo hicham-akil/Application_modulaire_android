@@ -1,4 +1,4 @@
-package com.example.projectstudy.data;
+package com.example.projectstudy.data.local.prefs;
 
 import android.content.SharedPreferences;
 
