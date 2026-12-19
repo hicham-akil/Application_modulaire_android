@@ -1,4 +1,9 @@
-package com.example.projectstudy.stats;
+package com.example.projectstudy.stats.ui;
+
+import com.example.projectstudy.stats.R;
+import com.example.projectstudy.stats.di.StatsComponentProvider;
+import com.example.projectstudy.stats.model.StatsSummary;
+import com.example.projectstudy.stats.viewmodel.StatsViewModel;
 
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;

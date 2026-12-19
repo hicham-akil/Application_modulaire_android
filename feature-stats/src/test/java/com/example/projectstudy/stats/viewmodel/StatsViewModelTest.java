@@ -1,6 +1,9 @@
-package com.example.projectstudy.stats;
+package com.example.projectstudy.stats.viewmodel;
 
 import com.example.projectstudy.core.model.DayStudy;
+import com.example.projectstudy.stats.fake.FakeSettingsRepository;
+import com.example.projectstudy.stats.fake.FakeStudyLogRepository;
+import com.example.projectstudy.stats.model.StatsSummary;
 
 import org.junit.Before;
 import org.junit.Test;

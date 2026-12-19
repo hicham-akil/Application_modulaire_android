@@ -17,8 +17,8 @@ import com.example.projectstudy.tasks.di.TasksComponent;
 import com.example.projectstudy.tasks.di.TasksComponentProvider;
 import com.example.projectstudy.timer.di.TimerComponent;
 import com.example.projectstudy.timer.di.TimerComponentProvider;
-import com.example.projectstudy.stats.StatsComponent;
-import com.example.projectstudy.stats.StatsComponentProvider;
+import com.example.projectstudy.stats.di.StatsComponent;
+import com.example.projectstudy.stats.di.StatsComponentProvider;
 
 public class StudyHubApp extends Application implements NotesComponentProvider, TasksComponentProvider, SettingsComponentProvider, TimerComponentProvider, StatsComponentProvider {
 

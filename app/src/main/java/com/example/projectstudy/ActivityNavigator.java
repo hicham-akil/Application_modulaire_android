@@ -7,7 +7,7 @@ import com.example.projectstudy.core.model.Destination;
 import com.example.projectstudy.core.navigation.Navigator;
 import com.example.projectstudy.notes.ui.NotesActivity;
 import com.example.projectstudy.settings.ui.SettingsActivity;
-import com.example.projectstudy.stats.StatsActivity;
+import com.example.projectstudy.stats.ui.StatsActivity;
 import com.example.projectstudy.tasks.ui.TasksActivity;
 import com.example.projectstudy.timer.ui.TimerActivity;
 

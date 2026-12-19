@@ -1,4 +1,4 @@
-package com.example.projectstudy.stats;
+package com.example.projectstudy.stats.model;
 
 import com.example.projectstudy.core.model.DayStudy;
 
