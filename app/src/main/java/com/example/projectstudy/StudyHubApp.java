@@ -1,20 +1,27 @@
 package com.example.projectstudy;
 
+import android.app.Activity;
 import android.app.Application;
+import android.os.Bundle;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
 
-import com.example.projectstudy.core.ThemeMode;
-import com.example.projectstudy.notes.NotesComponent;
-import com.example.projectstudy.notes.NotesComponentProvider;
-import com.example.projectstudy.settings.SettingsComponent;
-import com.example.projectstudy.settings.SettingsComponentProvider;
-import com.example.projectstudy.tasks.TasksComponent;
-import com.example.projectstudy.tasks.TasksComponentProvider;
-import com.example.projectstudy.timer.TimerComponent;
-import com.example.projectstudy.timer.TimerComponentProvider;
-import com.example.projectstudy.stats.StatsComponent;
-import com.example.projectstudy.stats.StatsComponentProvider;
+import com.example.projectstudy.core.model.ThemeMode;
+import com.example.projectstudy.di.AppComponent;
+import com.example.projectstudy.di.DaggerAppComponent;
+import com.example.projectstudy.navigation.ActivityNavigator;
+import com.example.projectstudy.notes.di.NotesComponent;
+import com.example.projectstudy.notes.di.NotesComponentProvider;
+import com.example.projectstudy.settings.di.SettingsComponent;
+import com.example.projectstudy.settings.di.SettingsComponentProvider;
+import com.example.projectstudy.tasks.di.TasksComponent;
+import com.example.projectstudy.tasks.di.TasksComponentProvider;
+import com.example.projectstudy.timer.di.TimerComponent;
+import com.example.projectstudy.timer.di.TimerComponentProvider;
+import com.example.projectstudy.stats.di.StatsComponent;
+import com.example.projectstudy.stats.di.StatsComponentProvider;
 
 public class StudyHubApp extends Application implements NotesComponentProvider, TasksComponentProvider, SettingsComponentProvider, TimerComponentProvider, StatsComponentProvider {
 
@@ -25,6 +32,33 @@ public class StudyHubApp extends Application implements NotesComponentProvider, 
         super.onCreate();
         appComponent = DaggerAppComponent.factory().create(this);
         applyThemeMode(appComponent.settingsRepository().getThemeMode());
+        ActivityNavigator navigator = appComponent.activityNavigator();
+        registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
+            @Override
+            public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {}
+
+            @Override
+            public void onActivityStarted(@NonNull Activity activity) {}
+
+            @Override
+            public void onActivityResumed(@NonNull Activity activity) {
+                navigator.setCurrentActivity(activity);
+            }
+
+            @Override
+            public void onActivityPaused(@NonNull Activity activity) {}
+
+            @Override
+            public void onActivityStopped(@NonNull Activity activity) {}
+
+            @Override
+            public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle outState) {}
+
+            @Override
+            public void onActivityDestroyed(@NonNull Activity activity) {
+                navigator.clearCurrentActivity(activity);
+            }
+        });
     }
 
     private void applyThemeMode(ThemeMode mode) {

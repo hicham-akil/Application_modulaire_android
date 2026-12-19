@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tasks_title">Tâches</string>
+    <string name="tasks_overline">Organisation</string>
+    <string name="tasks_title">Mes tâches</string>
     <string name="filter_all">Toutes</string>
     <string name="filter_todo">À faire</string>
     <string name="filter_done">Terminées</string>
-    <string name="hint_enter_task">Nouvelle tâche...</string>
-    <string name="button_add_task">Ajouter</string>
+    <string name="hint_enter_task">Nouvelle tâche…</string>
+    <string name="cd_add_task">Ajouter une tâche</string>
     <string name="empty_tasks">Aucune tâche pour l\'instant.</string>
     <string name="snackbar_task_deleted">Tâche supprimée</string>
     <string name="action_undo">Annuler</string>
     <string name="error_invalid_task">Le titre ne peut pas être vide.</string>
     <string name="button_clear_completed">Supprimer les terminées</string>
     <string name="snackbar_tasks_cleared">%d tâche(s) supprimée(s)</string>
+    <string name="dialog_clear_completed_title">Supprimer les tâches terminées ?</string>
+    <string name="dialog_clear_completed_message">Toutes les tâches terminées seront définitivement supprimées.</string>
+    <string name="dialog_confirm_delete">Supprimer</string>
+    <string name="dialog_cancel">Annuler</string>
 </resources>

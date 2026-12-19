@@ -1,18 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.StudyHub.Card.Note"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="4dp"
-    android:layout_marginVertical="6dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="1dp">
+    android:layout_margin="@dimen/ui_space_xs"
+    android:clickable="true"
+    android:focusable="true">
 
-    <TextView
-        android:id="@+id/text_note_title"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp"
-        android:textAppearance="?attr/textAppearanceBodyLarge" />
+        android:minHeight="@dimen/ui_note_card_min_height">
 
+        <ImageView
+            android:layout_width="@dimen/ui_fold_size"
+            android:layout_height="@dimen/ui_fold_size"
+            android:layout_gravity="top|end"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ui_bg_note_fold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/ui_note_card_min_height"
+            android:orientation="vertical"
+            android:padding="@dimen/ui_space_lg">
+
+            <FrameLayout
+                android:layout_width="@dimen/ui_tile_size_sm"
+                android:layout_height="@dimen/ui_tile_size_sm"
+                android:background="@drawable/ui_bg_icon_tile">
+
+                <ImageView
+                    android:layout_width="@dimen/ui_icon_size_sm"
+                    android:layout_height="@dimen/ui_icon_size_sm"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ui_ic_notes"
+                    app:tint="?attr/colorPrimary" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/text_note_title"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/ui_space_md"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="3"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorOnSurface" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/ui_space_sm"
+                android:text="@string/notes_card_footer"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+    </FrameLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -1,18 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notes_title">Mes Notes</string>
-    <string name="button_add">Ajouter</string>
+    <string name="notes_overline">Matériel d\'étude</string>
+    <string name="notes_title">Mes notes</string>
+    <string name="notes_summary_single">%d note affichée</string>
+    <string name="notes_summary_plural">%d notes affichées</string>
+    <string name="notes_card_footer">Appuyer pour modifier</string>
+    <string name="cd_add_note">Ajouter une note</string>
+    <string name="cd_share_notes">Partager les notes</string>
     <string name="hint_enter_title">Entrez un titre</string>
     <string name="error_invalid_title">Titre invalide</string>
     <string name="hint_search">Rechercher une note…</string>
-    <string name="empty_notes">Aucune note</string>
+    <string name="empty_notes">Aucune note pour l\'instant</string>
     <string name="snackbar_note_deleted">Note supprimée</string>
     <string name="action_undo">Annuler</string>
     <string name="dialog_edit_title">Modifier la note</string>
     <string name="dialog_save">Enregistrer</string>
     <string name="dialog_cancel">Annuler</string>
     <string name="share_header">Mes notes StudyHub</string>
-    <string name="btn_share">Partager</string>
     <string name="share_chooser_title">Partager les notes via</string>
     <string name="share_empty">Aucune note à partager</string>
 </resources>

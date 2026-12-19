@@ -18,9 +18,12 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    implementation(project(":ui"))
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.lifecycle.livedata)
     annotationProcessor(libs.dagger.compiler)
+    testImplementation(libs.junit)
+    testImplementation(libs.core.testing)
 }

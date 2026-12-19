@@ -1,174 +1,328 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main_settings_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingStart="@dimen/ui_screen_padding"
+        android:paddingTop="@dimen/ui_space_lg"
+        android:paddingEnd="@dimen/ui_screen_padding"
+        android:paddingBottom="@dimen/ui_content_bottom_padding">
 
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/button_back"
+                style="@style/Widget.StudyHub.IconButton.Outlined"
+                android:contentDescription="@string/cd_back"
+                android:src="@drawable/ui_ic_arrow_back" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/ui_space_md"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_overline"
+                    android:textAppearance="?attr/textAppearanceLabelMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/settings_title"
+                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                    android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Apparence -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/theme_title"
+            android:layout_marginTop="@dimen/ui_space_xl"
+            android:layout_marginBottom="@dimen/ui_space_sm"
+            android:text="@string/section_appearance"
             android:textAppearance="?attr/textAppearanceTitleMedium"
-            android:textColor="?attr/colorPrimary"
-            android:layout_marginBottom="8dp" />
+            android:textColor="?attr/colorOnSurface" />
 
-        <RadioGroup
-            android:id="@+id/radio_group_theme"
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="24dp">
+            android:layout_height="wrap_content">
 
-            <RadioButton
-                android:id="@+id/radio_theme_system"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/theme_system"
-                android:padding="8dp" />
+                android:orientation="vertical">
 
-            <RadioButton
-                android:id="@+id/radio_theme_light"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/theme_light"
-                android:padding="8dp" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switch_dark_mode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/ui_touch_target"
+                    android:paddingStart="@dimen/ui_space_lg"
+                    android:paddingTop="@dimen/ui_space_md"
+                    android:paddingEnd="@dimen/ui_space_lg"
+                    android:paddingBottom="@dimen/ui_space_md"
+                    android:text="@string/setting_dark_mode"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurface" />
 
-            <RadioButton
-                android:id="@+id/radio_theme_dark"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/theme_dark"
-                android:padding="8dp" />
-        </RadioGroup>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/ui_stroke_thin"
+                    android:layout_marginStart="@dimen/ui_space_lg"
+                    android:layout_marginEnd="@dimen/ui_space_lg"
+                    android:background="?attr/colorOutlineVariant" />
 
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switch_follow_system"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/ui_touch_target"
+                    android:paddingStart="@dimen/ui_space_lg"
+                    android:paddingTop="@dimen/ui_space_md"
+                    android:paddingEnd="@dimen/ui_space_lg"
+                    android:paddingBottom="@dimen/ui_space_md"
+                    android:text="@string/setting_follow_system"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Notes -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/sort_notes_title"
+            android:layout_marginTop="@dimen/ui_space_xl"
+            android:layout_marginBottom="@dimen/ui_space_sm"
+            android:text="@string/section_notes"
             android:textAppearance="?attr/textAppearanceTitleMedium"
-            android:textColor="?attr/colorPrimary"
-            android:layout_marginBottom="8dp" />
+            android:textColor="?attr/colorOnSurface" />
 
-        <RadioGroup
-            android:id="@+id/radio_group_sort"
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="24dp">
+            android:layout_height="wrap_content">
 
-            <RadioButton
-                android:id="@+id/radio_newest"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/sort_newest"
-                android:padding="8dp" />
+                android:orientation="vertical"
+                android:padding="@dimen/ui_space_lg">
 
-            <RadioButton
-                android:id="@+id/radio_oldest"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/ui_space_xs"
+                    android:text="@string/sort_notes_title"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <RadioGroup
+                    android:id="@+id/radio_group_sort"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/radio_newest"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sort_newest" />
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/radio_oldest"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sort_oldest" />
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/radio_alphabetical"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sort_alphabetical" />
+                </RadioGroup>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Tâches -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/ui_space_xl"
+            android:layout_marginBottom="@dimen/ui_space_sm"
+            android:text="@string/section_tasks"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorOnSurface" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_hide_done"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/sort_oldest"
-                android:padding="8dp" />
+                android:minHeight="@dimen/ui_touch_target"
+                android:paddingStart="@dimen/ui_space_lg"
+                android:paddingTop="@dimen/ui_space_md"
+                android:paddingEnd="@dimen/ui_space_lg"
+                android:paddingBottom="@dimen/ui_space_md"
+                android:text="@string/hide_done_tasks"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:textColor="?attr/colorOnSurface" />
+        </com.google.android.material.card.MaterialCardView>
 
-            <RadioButton
-                android:id="@+id/radio_alphabetical"
+        <!-- Minuteur -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/ui_space_xl"
+            android:layout_marginBottom="@dimen/ui_space_sm"
+            android:text="@string/section_timer"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorOnSurface" />
+
+        <!-- Slider 1: Session duration -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/ui_space_md">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/sort_alphabetical"
-                android:padding="8dp" />
-        </RadioGroup>
+                android:orientation="vertical"
+                android:padding="@dimen/ui_space_lg">
 
-        <com.google.android.material.materialswitch.MaterialSwitch
-            android:id="@+id/switch_hide_done"
+                <TextView
+                    android:id="@+id/text_session_duration_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/session_duration_label"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="?attr/colorOnSurface" />
+
+                <TextView
+                    android:id="@+id/text_session_duration_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/ui_space_xs"
+                    android:textAppearance="?attr/textAppearanceLabelLarge"
+                    android:textColor="?attr/colorPrimary" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/slider_session_minutes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/ui_space_sm"
+                    android:stepSize="1.0"
+                    android:valueFrom="1.0"
+                    android:valueTo="120.0" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Slider 2: Daily goal -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/hide_done_tasks"
-            android:textAppearance="?attr/textAppearanceBodyLarge"
-            android:layout_marginBottom="24dp"
-            android:padding="8dp" />
+            android:layout_marginBottom="@dimen/ui_space_md">
 
-        <TextView
-            android:id="@+id/text_session_duration_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/session_duration_label"
-            android:textAppearance="?attr/textAppearanceTitleMedium"
-            android:textColor="?attr/colorPrimary"
-            android:layout_marginBottom="8dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/ui_space_lg">
 
-        <TextView
-            android:id="@+id/text_session_duration_value"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceBodyLarge"
-            android:layout_marginBottom="8dp" />
+                <TextView
+                    android:id="@+id/text_daily_goal_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/daily_goal_label"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="?attr/colorOnSurface" />
 
-        <com.google.android.material.slider.Slider
-            android:id="@+id/slider_session_minutes"
+                <TextView
+                    android:id="@+id/text_daily_goal_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/ui_space_xs"
+                    android:textAppearance="?attr/textAppearanceLabelLarge"
+                    android:textColor="?attr/colorPrimary" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/slider_daily_goal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/ui_space_sm"
+                    android:stepSize="5.0"
+                    android:valueFrom="10.0"
+                    android:valueTo="240.0" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Slider 3: Break duration -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:valueFrom="1.0"
-            android:valueTo="120.0"
-            android:stepSize="1.0"
-            android:layout_marginBottom="24dp" />
+            android:layout_height="wrap_content">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/ui_space_lg">
+
+                <TextView
+                    android:id="@+id/text_break_duration_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/break_duration_label"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="?attr/colorOnSurface" />
+
+                <TextView
+                    android:id="@+id/text_break_duration_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/ui_space_xs"
+                    android:textAppearance="?attr/textAppearanceLabelLarge"
+                    android:textColor="?attr/colorPrimary" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/slider_break_minutes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/ui_space_sm"
+                    android:stepSize="1.0"
+                    android:valueFrom="1.0"
+                    android:valueTo="60.0" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Footer version -->
         <TextView
-            android:id="@+id/text_daily_goal_label"
+            android:id="@+id/text_app_version"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/daily_goal_label"
-            android:textAppearance="?attr/textAppearanceTitleMedium"
-            android:textColor="?attr/colorPrimary"
-            android:layout_marginBottom="8dp" />
-
-        <TextView
-            android:id="@+id/text_daily_goal_value"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceBodyLarge"
-            android:layout_marginBottom="8dp" />
-
-        <com.google.android.material.slider.Slider
-            android:id="@+id/slider_daily_goal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:valueFrom="10.0"
-            android:valueTo="240.0"
-            android:stepSize="5.0"
-            android:layout_marginBottom="24dp" />
-
-        <TextView
-            android:id="@+id/text_break_duration_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/break_duration_label"
-            android:textAppearance="?attr/textAppearanceTitleMedium"
-            android:textColor="?attr/colorPrimary"
-            android:layout_marginBottom="8dp" />
-
-        <TextView
-            android:id="@+id/text_break_duration_value"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceBodyLarge"
-            android:layout_marginBottom="8dp" />
-
-        <com.google.android.material.slider.Slider
-            android:id="@+id/slider_break_minutes"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:valueFrom="1.0"
-            android:valueTo="60.0"
-            android:stepSize="1.0"
-            android:layout_marginBottom="24dp" />
-
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/ui_space_xxl"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
 </ScrollView>

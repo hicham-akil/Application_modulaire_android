@@ -3,7 +3,7 @@
 
     <application>
         <activity
-            android:name=".TasksActivity"
+            android:name=".ui.TasksActivity"
             android:exported="false" />
     </application>
 

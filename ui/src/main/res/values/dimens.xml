@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="ui_card_stroke_width">0dp</dimen>
+    <dimen name="ui_card_elevation">2dp</dimen>
+    <dimen name="ui_nav_elevation">8dp</dimen>
+
+    <dimen name="ui_space_xs">4dp</dimen>
+    <dimen name="ui_space_sm">8dp</dimen>
+    <dimen name="ui_space_md">12dp</dimen>
+    <dimen name="ui_space_lg">16dp</dimen>
+    <dimen name="ui_space_xl">20dp</dimen>
+    <dimen name="ui_space_xxl">24dp</dimen>
+    <dimen name="ui_space_xxxl">32dp</dimen>
+
+    <dimen name="ui_screen_padding">20dp</dimen>
+    <dimen name="ui_content_bottom_padding">24dp</dimen>
+
+    <dimen name="ui_radius_sm">12dp</dimen>
+    <dimen name="ui_radius_tile">14dp</dimen>
+    <dimen name="ui_radius_input">16dp</dimen>
+    <dimen name="ui_radius_note_card">20dp</dimen>
+    <dimen name="ui_radius_card">24dp</dimen>
+    <dimen name="ui_radius_hero">28dp</dimen>
+    <dimen name="ui_radius_pill">999dp</dimen>
+
+    <dimen name="ui_touch_target">48dp</dimen>
+    <dimen name="ui_icon_button_size">44dp</dimen>
+    <dimen name="ui_avatar_size">44dp</dimen>
+    <dimen name="ui_tile_size">48dp</dimen>
+    <dimen name="ui_tile_size_sm">40dp</dimen>
+    <dimen name="ui_fold_size">18dp</dimen>
+    <dimen name="ui_icon_size">24dp</dimen>
+    <dimen name="ui_icon_size_sm">18dp</dimen>
+    <dimen name="ui_stroke_thin">1dp</dimen>
+    <dimen name="ui_stroke_today">1.5dp</dimen>
+    <dimen name="ui_dot_size">4dp</dimen>
+    <dimen name="ui_hero_min_height">188dp</dimen>
+    <dimen name="ui_hero_circle_lg">180dp</dimen>
+    <dimen name="ui_hero_circle_sm">130dp</dimen>
+    <dimen name="ui_timer_ring_size">260dp</dimen>
+    <dimen name="ui_timer_ring_thickness">14dp</dimen>
+    <dimen name="ui_chart_height">148dp</dimen>
+    <dimen name="ui_chart_bar_width">22dp</dimen>
+    <dimen name="ui_chart_bar_max_height">100dp</dimen>
+    <dimen name="ui_chart_bar_min_height">6dp</dimen>
+    <dimen name="ui_chart_bar_zero_height">4dp</dimen>
+    <dimen name="ui_progress_height">8dp</dimen>
+    <dimen name="ui_progress_corner">4dp</dimen>
+    <dimen name="ui_note_card_min_height">136dp</dimen>
+    <dimen name="ui_calendar_day_min_height">56dp</dimen>
+    <dimen name="ui_calendar_week_day_height">68dp</dimen>
+    <dimen name="ui_calendar_cell_size">40dp</dimen>
+    <dimen name="ui_nav_indicator_width">56dp</dimen>
+    <dimen name="ui_nav_indicator_height">32dp</dimen>
+    <dimen name="ui_button_min_height">48dp</dimen>
+</resources>
