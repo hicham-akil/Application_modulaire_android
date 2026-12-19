@@ -9,6 +9,9 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
 
 import com.example.projectstudy.core.model.ThemeMode;
+import com.example.projectstudy.di.AppComponent;
+import com.example.projectstudy.di.DaggerAppComponent;
+import com.example.projectstudy.navigation.ActivityNavigator;
 import com.example.projectstudy.notes.di.NotesComponent;
 import com.example.projectstudy.notes.di.NotesComponentProvider;
 import com.example.projectstudy.settings.di.SettingsComponent;

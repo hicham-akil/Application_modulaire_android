@@ -1,4 +1,4 @@
-package com.example.projectstudy;
+package com.example.projectstudy.home;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 

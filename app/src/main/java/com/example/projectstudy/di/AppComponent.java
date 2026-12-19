@@ -1,9 +1,11 @@
-package com.example.projectstudy;
+package com.example.projectstudy.di;
 
 import android.content.Context;
 
 import com.example.projectstudy.core.repository.SettingsRepository;
 import com.example.projectstudy.data.di.DataModule;
+import com.example.projectstudy.home.HomeActivity;
+import com.example.projectstudy.navigation.ActivityNavigator;
 import com.example.projectstudy.notes.di.NotesComponent;
 import com.example.projectstudy.settings.di.SettingsComponent;
 import com.example.projectstudy.stats.di.StatsComponent;

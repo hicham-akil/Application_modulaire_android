@@ -1,6 +1,7 @@
-package com.example.projectstudy;
+package com.example.projectstudy.di;
 
 import com.example.projectstudy.core.navigation.Navigator;
+import com.example.projectstudy.navigation.ActivityNavigator;
 
 import javax.inject.Singleton;
 

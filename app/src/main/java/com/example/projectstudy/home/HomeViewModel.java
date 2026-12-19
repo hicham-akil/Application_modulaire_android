@@ -1,4 +1,4 @@
-package com.example.projectstudy;
+package com.example.projectstudy.home;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;

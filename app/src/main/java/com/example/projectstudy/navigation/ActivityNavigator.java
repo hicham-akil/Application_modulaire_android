@@ -1,10 +1,11 @@
-package com.example.projectstudy;
+package com.example.projectstudy.navigation;
 
 import android.app.Activity;
 import android.content.Intent;
 
 import com.example.projectstudy.core.model.Destination;
 import com.example.projectstudy.core.navigation.Navigator;
+import com.example.projectstudy.home.HomeActivity;
 import com.example.projectstudy.notes.ui.NotesActivity;
 import com.example.projectstudy.settings.ui.SettingsActivity;
 import com.example.projectstudy.stats.ui.StatsActivity;

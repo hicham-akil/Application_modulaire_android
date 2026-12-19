@@ -1,4 +1,7 @@
-package com.example.projectstudy;
+package com.example.projectstudy.home;
+
+import com.example.projectstudy.R;
+import com.example.projectstudy.StudyHubApp;
 
 import android.os.Bundle;
 import android.view.View;
