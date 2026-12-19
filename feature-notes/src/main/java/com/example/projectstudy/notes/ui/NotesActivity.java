@@ -1,4 +1,8 @@
-package com.example.projectstudy.notes;
+package com.example.projectstudy.notes.ui;
+
+import com.example.projectstudy.notes.R;
+import com.example.projectstudy.notes.di.NotesComponentProvider;
+import com.example.projectstudy.notes.viewmodel.NotesViewModel;
 
 import android.content.Intent;
 import android.os.Bundle;

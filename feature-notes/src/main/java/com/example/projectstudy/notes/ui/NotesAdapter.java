@@ -1,4 +1,6 @@
-package com.example.projectstudy.notes;
+package com.example.projectstudy.notes.ui;
+
+import com.example.projectstudy.notes.R;
 
 import android.view.LayoutInflater;
 import android.view.View;

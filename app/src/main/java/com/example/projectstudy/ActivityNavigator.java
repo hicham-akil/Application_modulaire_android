@@ -5,7 +5,7 @@ import android.content.Intent;
 
 import com.example.projectstudy.core.model.Destination;
 import com.example.projectstudy.core.navigation.Navigator;
-import com.example.projectstudy.notes.NotesActivity;
+import com.example.projectstudy.notes.ui.NotesActivity;
 import com.example.projectstudy.settings.SettingsActivity;
 import com.example.projectstudy.stats.StatsActivity;
 import com.example.projectstudy.tasks.TasksActivity;

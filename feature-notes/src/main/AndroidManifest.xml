@@ -3,7 +3,7 @@
 
     <application>
         <activity
-            android:name=".NotesActivity"
+            android:name=".ui.NotesActivity"
             android:exported="false" />
     </application>
 

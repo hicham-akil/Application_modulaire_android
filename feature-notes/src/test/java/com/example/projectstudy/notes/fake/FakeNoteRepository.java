@@ -1,4 +1,4 @@
-package com.example.projectstudy.notes;
+package com.example.projectstudy.notes.fake;
 
 import com.example.projectstudy.core.model.Note;
 import com.example.projectstudy.core.repository.NoteRepository;
@@ -6,16 +6,16 @@ import com.example.projectstudy.core.repository.NoteRepository;
 import java.util.ArrayList;
 import java.util.List;
 
-class FakeNoteRepository implements NoteRepository {
+public class FakeNoteRepository implements NoteRepository {
     private final List<Note> notes = new ArrayList<>();
     private long nextId = 1;
     private int callCount = 0;
 
-    int getCallCount() {
+    public int getCallCount() {
         return callCount;
     }
 
-    void resetCallCount() {
+    public void resetCallCount() {
         callCount = 0;
     }
 

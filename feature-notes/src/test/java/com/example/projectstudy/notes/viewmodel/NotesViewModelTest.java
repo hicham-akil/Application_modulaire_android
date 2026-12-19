@@ -1,10 +1,12 @@
-package com.example.projectstudy.notes;
+package com.example.projectstudy.notes.viewmodel;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 import androidx.lifecycle.Observer;
 
 import com.example.projectstudy.core.model.Note;
 import com.example.projectstudy.core.model.NoteSort;
+import com.example.projectstudy.notes.fake.FakeNoteRepository;
+import com.example.projectstudy.notes.fake.FakeSettingsRepository;
 
 import org.junit.Before;
 import org.junit.Rule;

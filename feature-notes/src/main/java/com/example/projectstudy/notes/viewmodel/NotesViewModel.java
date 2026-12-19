@@ -1,4 +1,4 @@
-package com.example.projectstudy.notes;
+package com.example.projectstudy.notes.viewmodel;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MediatorLiveData;
